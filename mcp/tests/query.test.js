@@ -87,6 +87,24 @@ test('dated FX becomes stale after its reference window', () => {
   assert.ok(converted.length);assert.ok(converted.every(o=>o.conversion.date==='2026-11-13' && o.conversion.stale));
 });
 
+test('December publication carries reviewed Malaysian renewal conditions without refreshing old FX', () => {
+  const now = new Date('2026-12-01T00:00:00Z');
+  const result = query(snapshot, 'nomads_get_entry_rules', {country:'MY',passport:'CN'}, {now});
+  const tech = result.data.rules.find(row=>row.id==='MY-DERANTAU-TECH');
+  const nontech = result.data.rules.find(row=>row.id==='MY-DERANTAU-NONTECH');
+  assert.match(tech.financial_rule,/36,000/);assert.match(nontech.financial_rule,/60,000/);
+  for (const row of [tech,nontech]) {
+    assert.match(row.stay_text,/48个月/);assert.match(row.restriction,/第二次续签.*RER/);
+    assert.equal(row.effective_at,'2026-12-01');assert.equal(row.checked_at,'2026-12-01');
+  }
+  assert.equal(result.data.qualification_verified,false);
+  assert.ok(result.sources.some(source=>source.url.includes('Enhanced-DERantau')));
+  const costs = query(snapshot,'nomads_get_costs',{place:'东京',currency:'CNY'},{now});
+  const converted = costs.data.observations.filter(row=>row.conversion&&row.currency!=='CNY');
+  assert.ok(converted.length);
+  assert.ok(converted.every(row=>row.conversion.date==='2026-11-13'&&row.conversion.stale));
+});
+
 test('entry applicability never assumes CN and unsupported passports retain the actual gap', () => {
   assert.equal(run('get_entry_rules', {country: '泰国', passport: 'US'}).data.applicability, 'passport_not_supported');
   assert.equal(run('get_entry_rules', {country: '泰国', passport: 'CN'}).data.applicability, 'requires_individual_verification');

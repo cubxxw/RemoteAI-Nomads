@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_on": "2026-11-14",
+  "updated_on": "2026-12-01",
   "recommendations_are": "带条件的编辑建议，不是现场验证或全球排名",
   "destinations": [
     {
@@ -9,7 +9,7 @@
       "country": "泰国",
       "timezone": "Asia/Bangkok",
       "recommendation_for": "2026-10_to_2026-12",
-      "seasonal_choice": "11–12月候选；11月至次年1月官方展望北部转凉少雨，仍须查短期预报",
+      "seasonal_choice": "12月候选；官方展望泰北转凉，山地寒冷和有雾，短期雷雨仍需复核",
       "areas_to_compare": "Nimman / Santitham / Old City",
       "good_fit": "咖啡馆与持续停留的工作同伴",
       "caveats": "10月14日核读的洪水材料仅作历史风险提示，当前影响需出发前复核；航线噪音、年初空气污染、旺季工位；大陆普通护照短访免签单次最多30日、每180日累计90日，工作手续另核",
@@ -22,7 +22,11 @@
         "N1101-TH-ENTRY",
         "N1114-TH-SEASON",
         "N1114-TH-WEEK",
-        "N1114-BAANNOI"
+        "N1114-BAANNOI",
+        "D1201-TH-MONTH",
+        "D1201-TH-ENTRY",
+        "D1201-BAANNOI",
+        "D1201-PUNSPACE"
       ],
       "monthly_total_budget": null,
       "budget_gap": "尚无同人数/房型/租期/季节的完整可比月预算",
@@ -55,7 +59,7 @@
       "country": "泰国",
       "timezone": "Asia/Bangkok",
       "recommendation_for": "2026-10_to_2026-12",
-      "seasonal_choice": "11–12月候选；十一月区域预测少雨但偏热，街区预警出发前另查",
+      "seasonal_choice": "12月少雨候选，白天仍可能偏热，按具体日期查预报",
       "areas_to_compare": "BTS/MRT附近",
       "good_fit": "城市设施与交通",
       "caveats": "通勤、热湿、社交需主动；大陆普通护照短访免签单次最多30日、每180日累计90日，工作手续另核",
@@ -65,7 +69,9 @@
         "N1101-TH-CLIMATE",
         "N1101-TH-ENTRY",
         "N1114-TH-SEASON",
-        "N1114-TH-WEEK"
+        "N1114-TH-WEEK",
+        "D1201-TH-MONTH",
+        "D1201-TH-ENTRY"
       ],
       "monthly_total_budget": null,
       "budget_gap": "尚无同人数/房型/租期/季节的完整可比月预算",
@@ -229,11 +235,14 @@
       "seasonal_choice": "全年工作便利候选，热湿有雨",
       "areas_to_compare": "轨道站 / Bangsar / TTDI",
       "good_fit": "英语与同一时区",
-      "caveats": "不能把两人餐费账本当单人总预算；DE Rantau新申请11月暂停、计划12月1日恢复，科技类届时年收入门槛升至3.6万美元；免签与工作许可分别判断",
+      "caveats": "不能把两人餐费账本当单人总预算；DE Rantau科技类新申请及续签年收入门槛12月1日起为3.6万美元，非科技类仍6万美元；官方列12月1日恢复新申请，未实测提交；免签与工作许可分别判断",
       "source_ids": [
         "X-2102054171465981996",
         "N1114-MY-TRANSITION",
-        "N1114-MY-FRAMEWORK"
+        "N1114-MY-FRAMEWORK",
+        "D1201-MY-V11",
+        "D1201-MY-FRAMEWORK",
+        "D1201-MY-TRANSITION"
       ],
       "monthly_total_budget": null,
       "budget_gap": "尚无同人数/房型/租期/季节的完整可比月预算",
@@ -259,12 +268,16 @@
       "seasonal_choice": "全年热湿，按天气安排",
       "areas_to_compare": "George Town",
       "good_fit": "美食、老城与固定工位",
-      "caveats": "海滩期待、月房租待核；DE Rantau新申请11月暂停、计划12月1日恢复，科技类届时年收入门槛升至3.6万美元；免签与工作许可分别判断",
+      "caveats": "海滩期待、月房租待核；DE Rantau科技类新申请及续签年收入门槛12月1日起为3.6万美元，非科技类仍6万美元；官方列12月1日恢复新申请，未实测提交；免签与工作许可分别判断",
       "source_ids": [
         "O07",
         "R-1dt0y7a",
         "N1114-MY-TRANSITION",
-        "N1114-MY-FRAMEWORK"
+        "N1114-MY-FRAMEWORK",
+        "D1201-MY-V11",
+        "D1201-MY-FRAMEWORK",
+        "D1201-MY-TRANSITION",
+        "D1201-SETTLEMENTS"
       ],
       "monthly_total_budget": null,
       "budget_gap": "尚无同人数/房型/租期/季节的完整可比月预算",

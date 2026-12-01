@@ -2013,6 +2013,149 @@
       "read_scope": "运营方首页状态与设施正文；未读取价格页、未实测",
       "editorial_summary": "首页显示开放，营业季每年11月1日至次年4月30日；列有通话间与全天开放，现场可用性和预约另核，不刷新旧工位价格日期。",
       "use": "used_with_limits"
+    },
+    {
+      "id": "D1201-TH-MONTH",
+      "platform": "Official",
+      "url": "https://www.tmd.go.th/forecast/monthly",
+      "published_at": "2026-11-03",
+      "retrieved_on": "2026-12-01",
+      "author": "泰国气象局2026年12月分区展望",
+      "read_scope": "opened_official_thai_monthly_body",
+      "editorial_summary": "十二月北部转凉、山区寒冷有雾；南部尤其东岸仍多雨。月展望另提醒局地雷雨；不外推具体街区或出发日。",
+      "use": "used_with_limits"
+    },
+    {
+      "id": "D1201-TH-ENTRY",
+      "platform": "Official",
+      "url": "https://th.china-embassy.gov.cn/zgqz/1w1/202609/t20260902_12014754.html",
+      "published_at": "2026-09-02",
+      "retrieved_on": "2026-12-01",
+      "author": "驻泰国使馆",
+      "read_scope": "opened_official_body",
+      "editorial_summary": "中国普通及公务普通护照按双边协定短访单次最多30日、每180日累计90日；工作等须事先办理相应手续。",
+      "use": "used_with_limits"
+    },
+    {
+      "id": "D1201-MY-V11",
+      "platform": "Official",
+      "url": "https://www.mdec.my/api/media/file/DE-Rantau_Pass_FAQ_Version-11_%2029102026.pdf",
+      "published_at": "2026-11-01",
+      "retrieved_on": "2026-12-01",
+      "author": "MDEC DE Rantau FAQ v11",
+      "read_scope": "opened_official_pdf_pages_1_5_text",
+      "editorial_summary": "科技类最低年收入36,000美元、非科技类60,000美元；首期3–12个月，最多三次续签、合计至多48个月；国籍及半岛/纳闽范围保留。",
+      "use": "used_with_limits"
+    },
+    {
+      "id": "D1201-MY-FRAMEWORK",
+      "platform": "Official",
+      "url": "https://www.mdec.my/api/media/file/Enhanced-DERantau-Pass%20Framework-FAQ-v1_%20NM.pdf",
+      "published_at": null,
+      "retrieved_on": "2026-12-01",
+      "author": "MDEC增强框架",
+      "read_scope": "opened_official_pdf_Q1_23_Q41_43_text",
+      "editorial_summary": "12月1日起新申请及续签适用新收入门槛；续签逐次审批，既有准证保留至到期。第二次续签须RER。",
+      "use": "used_with_limits"
+    },
+    {
+      "id": "D1201-MY-TRANSITION",
+      "platform": "Official",
+      "url": "https://www.mdec.my/expats-announcements/enhanced-de-rantau-nomad-pass-framework-and-temporary-closure-of-new-application-submissions",
+      "published_at": "2026-10-29",
+      "retrieved_on": "2026-12-01",
+      "author": "MDEC新申请过渡及12月1日恢复公告",
+      "read_scope": "opened_official_body",
+      "editorial_summary": "公告列11月暂停新申请、12月1日按新框架恢复。本轮未实测登录、申请提交或审批，不把公告日期当系统验收。",
+      "use": "used_with_limits"
+    },
+    {
+      "id": "D1201-PH-ENTRY",
+      "platform": "Official",
+      "url": "https://evisa.gov.ph/page/policy",
+      "published_at": null,
+      "retrieved_on": "2026-12-01",
+      "author": "菲律宾外交部",
+      "read_scope": "opened_official_chinese_nationals_policy_body",
+      "editorial_summary": "中国公民14日旅游/商务免签不可延期或转换，指定马尼拉/宿务机场，须备停留结束后仍有效至少6个月的护照、住宿及离境票。与7日另一路径分开。",
+      "use": "used_with_limits"
+    },
+    {
+      "id": "D1201-PH-EXTENSION",
+      "platform": "Official",
+      "url": "https://www.tourism.gov.ph/dot/news/statement-of-the-department-of-tourism-on-the-extension-of-visa-free-entry-for-chinese-nationals/",
+      "published_at": "2026-11-23",
+      "retrieved_on": "2026-12-01",
+      "author": "菲律宾旅游部",
+      "read_scope": "opened_official_body",
+      "editorial_summary": "2026-11-23旅游部公告延长14日免签待遇，有效期2027-01-16至2028-01-15；不等于延长单次停留或证明2027全部执行条件。",
+      "use": "used_with_limits"
+    },
+    {
+      "id": "D1201-NP-VISA",
+      "platform": "Official",
+      "url": "https://cn.nepalembassy.gov.np/pages/visa/",
+      "published_at": null,
+      "retrieved_on": "2026-12-01",
+      "author": "尼泊尔驻华使馆",
+      "read_scope": "opened_official_body",
+      "editorial_summary": "中国公民旅游签免签证费；旅游签类别禁止就业，不外推远程工作资格。",
+      "use": "used_with_limits"
+    },
+    {
+      "id": "D1201-BAANNOI",
+      "platform": "web",
+      "url": "https://www.baannoinornmuan.com/en/monthly-stay/",
+      "published_at": null,
+      "retrieved_on": "2026-12-01",
+      "author": "Baannoi月租旺季价格与另付费用",
+      "read_scope": "opened_operator_monthly_rates_terms_no_inventory_or_speed_test",
+      "editorial_summary": "11–2月标准房15,000泰铢/月、较大房18,000；水200泰铢/人/月、电8泰铢/度，押金一个月，清洁洗衣早餐另付；日期库存未查。",
+      "use": "used_with_limits"
+    },
+    {
+      "id": "D1201-PUNSPACE",
+      "platform": "web",
+      "url": "https://www.punspace.com/",
+      "published_at": null,
+      "retrieved_on": "2026-12-01",
+      "author": "Punspace古城两址、会员时段与通话间",
+      "read_scope": "opened_operator_body_no_site_visit_or_speed_test",
+      "editorial_summary": "官网列清迈古城两址、会员24小时使用和Skype rooms；不是现场营业或网络可靠性的实测。",
+      "use": "used_with_limits"
+    },
+    {
+      "id": "D1201-SETTLEMENTS",
+      "platform": "web",
+      "url": "https://settlements.work/coworking/",
+      "published_at": null,
+      "retrieved_on": "2026-12-01",
+      "author": "Settlements共享工位320令吉与使用时段",
+      "read_scope": "opened_operator_rates_terms_no_inventory_or_speed_test",
+      "editorial_summary": "共享月票320令吉、固定月票400、日票30；月会员24小时，日票和5日票工作日9–17；不含住房，不保证库存。",
+      "use": "used_with_limits"
+    },
+    {
+      "id": "D1201-MY-MONSOON",
+      "platform": "Official",
+      "url": "https://www.mkn.gov.my/web/ms/2026/11/04/monsun-timur-laut-2026-2027/",
+      "published_at": "2026-11-04",
+      "retrieved_on": "2026-12-01",
+      "author": "马来西亚国家安全理事会",
+      "read_scope": "opened_official_malay_body",
+      "editorial_summary": "东北季风2026-10-27至2027年3月，重点提醒半岛东岸、砂拉越西部、沙巴北部和东部雨洪风险；不作亚庇逐日预报。",
+      "use": "used_with_limits"
+    },
+    {
+      "id": "D1201-JP-ADVISORY",
+      "platform": "Official",
+      "url": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/aqtx/202603/t20260326_11881693.html",
+      "published_at": "2026-03-26",
+      "retrieved_on": "2026-12-01",
+      "author": "外交部",
+      "read_scope": "opened_official_body",
+      "editorial_summary": "重新读到2026-03-26近期避免赴日提醒，本期继续排除日本；不宣称完成全部国家风险复核。",
+      "use": "used_with_limits"
     }
   ]
 }
