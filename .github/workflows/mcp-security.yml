@@ -1,0 +1,32 @@
+name: MCP security regression
+
+on:
+  push:
+    branches: [main, 'codex/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  security-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mcp/package-lock.json
+      - run: npm ci
+      - name: Verify public-data and MCP request security boundaries
+        run: >-
+          node --test
+          --test-name-pattern='public projection|unpublished city|typed query boundary|origins and overload|damaged snapshot|without auth or sessions|schema and data versions'
+          tests/query.test.js tests/transport.test.js
