@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "month": "2026-12",
+  "checked_at": "2026-12-01",
+  "source_boundary": "本期实际复核8城的官方政策、季节或运营方正文；目录其他结果仅用既有公开数值，不补造实住、测速、空房或整月预算。十月、十一月观察与日期保留。消费与FX例行同步留在15日，未重复导入11月批次。",
+  "cities": [
+    {
+      "slug": "chiang-mai",
+      "name_zh": "清迈",
+      "summary": "十二月北部转凉，山区有雾与寒冷时段，仍查短期预报。Baannoi标准房旺季列15,000泰铢/月，水电与押金另计；Punspace列会员24小时使用及通话间。未实测房间网络或日期库存。",
+      "read_at": "2026-12-01",
+      "checked_at": "2026-12-01",
+      "sources": [
+        {
+          "url": "https://www.tmd.go.th/forecast/monthly",
+          "title": "泰国气象局2026年12月分区展望",
+          "read_scope": "opened_official_thai_monthly_body",
+          "read_at": "2026-12-01",
+          "published_at": "2026-11-03"
+        },
+        {
+          "url": "https://th.china-embassy.gov.cn/zgqz/1w1/202609/t20260902_12014754.html",
+          "title": "驻泰国使馆：30日及90/180日免签边界",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-01",
+          "published_at": "2026-09-02"
+        },
+        {
+          "url": "https://www.baannoinornmuan.com/en/monthly-stay/",
+          "title": "Baannoi月租旺季价格与另付费用",
+          "read_scope": "opened_operator_monthly_rates_terms_no_inventory_or_speed_test",
+          "read_at": "2026-12-01"
+        },
+        {
+          "url": "https://www.punspace.com/",
+          "title": "Punspace古城两址、会员时段与通话间",
+          "read_scope": "opened_operator_body_no_site_visit_or_speed_test",
+          "read_at": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "chiang-rai",
+      "name_zh": "清莱",
+      "summary": "十二月泰北有转凉、雾与山区寒冷时段；具体出发日另查预报。大陆普通护照短访单次最多30日、每180日累计90日，旅游免签不能替代工作手续。没有新房租或网络实测。",
+      "read_at": "2026-12-01",
+      "checked_at": "2026-12-01",
+      "sources": [
+        {
+          "url": "https://www.tmd.go.th/forecast/monthly",
+          "title": "泰国气象局2026年12月分区展望",
+          "read_scope": "opened_official_thai_monthly_body",
+          "read_at": "2026-12-01",
+          "published_at": "2026-11-03"
+        },
+        {
+          "url": "https://th.china-embassy.gov.cn/zgqz/1w1/202609/t20260902_12014754.html",
+          "title": "驻泰国使馆：30日及90/180日免签边界",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-01",
+          "published_at": "2026-09-02"
+        }
+      ]
+    },
+    {
+      "slug": "bangkok",
+      "name_zh": "曼谷",
+      "summary": "十二月官方展望中部少雨、部分时段转凉，但不能据此保证城区白天凉爽；仍有局地雷雨风险。大陆普通护照短访单次最多30日、每180日累计90日，工作许可另核。",
+      "read_at": "2026-12-01",
+      "checked_at": "2026-12-01",
+      "sources": [
+        {
+          "url": "https://www.tmd.go.th/forecast/monthly",
+          "title": "泰国气象局2026年12月分区展望",
+          "read_scope": "opened_official_thai_monthly_body",
+          "read_at": "2026-12-01",
+          "published_at": "2026-11-03"
+        },
+        {
+          "url": "https://th.china-embassy.gov.cn/zgqz/1w1/202609/t20260902_12014754.html",
+          "title": "驻泰国使馆：30日及90/180日免签边界",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-01",
+          "published_at": "2026-09-02"
+        }
+      ]
+    },
+    {
+      "slug": "baguio",
+      "name_zh": "碧瑶",
+      "summary": "大陆普通护照14日旅游或商务免签不可延期或转换，仅限马尼拉和宿务指定机场，护照在拟停留结束后仍须有效至少6个月，另备住宿与离境票。旅游部宣布该待遇延长至2028年1月15日；延长政策有效期不等于单次可多住。",
+      "read_at": "2026-12-01",
+      "checked_at": "2026-12-01",
+      "sources": [
+        {
+          "url": "https://evisa.gov.ph/page/policy",
+          "title": "菲律宾外交部：中国公民14日免签与7日通道",
+          "read_scope": "opened_official_chinese_nationals_policy_body",
+          "read_at": "2026-12-01"
+        },
+        {
+          "url": "https://www.tourism.gov.ph/dot/news/statement-of-the-department-of-tourism-on-the-extension-of-visa-free-entry-for-chinese-nationals/",
+          "title": "菲律宾旅游部：14日免签延长至2028年1月15日",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-01",
+          "published_at": "2026-11-23"
+        }
+      ]
+    },
+    {
+      "slug": "kathmandu",
+      "name_zh": "加德满都",
+      "summary": "目录十二月历史均温约12°C，不能当出发日预报。中国公民旅游签证免签证费，但旅游签类别禁止就业。未取得本月住房或供暖报价，订房前需确认夜间保暖与实际工作条件。",
+      "read_at": "2026-12-01",
+      "checked_at": "2026-12-01",
+      "sources": [
+        {
+          "url": "https://cn.nepalembassy.gov.np/pages/visa/",
+          "title": "尼泊尔驻华使馆：旅游签免签证费及禁止就业",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "penang",
+      "name_zh": "槟城",
+      "summary": "DE Rantau科技类年收入36,000美元门槛自12月1日起适用于新申请和续签；官方列当日恢复新申请，未实测提交。Settlements共享月票仍列320令吉，月会员24小时、日票仅工作日9至17时。",
+      "read_at": "2026-12-01",
+      "checked_at": "2026-12-01",
+      "sources": [
+        {
+          "url": "https://www.mdec.my/api/media/file/DE-Rantau_Pass_FAQ_Version-11_%2029102026.pdf",
+          "title": "MDEC DE Rantau FAQ v11：收入、期限、国籍与地域",
+          "read_scope": "opened_official_pdf_pages_1_5_text",
+          "read_at": "2026-12-01",
+          "published_at": "2026-11-01"
+        },
+        {
+          "url": "https://www.mdec.my/api/media/file/Enhanced-DERantau-Pass%20Framework-FAQ-v1_%20NM.pdf",
+          "title": "MDEC增强框架：生效日、收入及续签报告",
+          "read_scope": "opened_official_pdf_Q1_23_Q41_43_text",
+          "read_at": "2026-12-01"
+        },
+        {
+          "url": "https://www.mdec.my/expats-announcements/enhanced-de-rantau-nomad-pass-framework-and-temporary-closure-of-new-application-submissions",
+          "title": "MDEC新申请过渡及12月1日恢复公告",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-01",
+          "published_at": "2026-10-29"
+        },
+        {
+          "url": "https://settlements.work/coworking/",
+          "title": "Settlements共享工位320令吉与使用时段",
+          "read_scope": "opened_operator_rates_terms_no_inventory_or_speed_test",
+          "read_at": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "kuala-lumpur",
+      "name_zh": "吉隆坡",
+      "summary": "DE Rantau科技类年收入36,000美元、非科技类60,000美元；合资格逐次续签最多合计48个月。官方列12月1日恢复新申请，未实测提交。旅游免签、工作许可与准证审批分别判断。",
+      "read_at": "2026-12-01",
+      "checked_at": "2026-12-01",
+      "sources": [
+        {
+          "url": "https://www.mdec.my/api/media/file/DE-Rantau_Pass_FAQ_Version-11_%2029102026.pdf",
+          "title": "MDEC DE Rantau FAQ v11：收入、期限、国籍与地域",
+          "read_scope": "opened_official_pdf_pages_1_5_text",
+          "read_at": "2026-12-01",
+          "published_at": "2026-11-01"
+        },
+        {
+          "url": "https://www.mdec.my/api/media/file/Enhanced-DERantau-Pass%20Framework-FAQ-v1_%20NM.pdf",
+          "title": "MDEC增强框架：生效日、收入及续签报告",
+          "read_scope": "opened_official_pdf_Q1_23_Q41_43_text",
+          "read_at": "2026-12-01"
+        },
+        {
+          "url": "https://www.mdec.my/expats-announcements/enhanced-de-rantau-nomad-pass-framework-and-temporary-closure-of-new-application-submissions",
+          "title": "MDEC新申请过渡及12月1日恢复公告",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-01",
+          "published_at": "2026-10-29"
+        }
+      ]
+    },
+    {
+      "slug": "kota-kinabalu",
+      "name_zh": "亚庇",
+      "summary": "半岛DE Rantau准证覆盖半岛与纳闽，赴沙巴按旅游准证入境，不能据此安排长期远程工作。东北季风持续至次年3月，官方特别提醒沙巴北部和东部雨洪风险，不把它当亚庇逐日预报。",
+      "read_at": "2026-12-01",
+      "checked_at": "2026-12-01",
+      "sources": [
+        {
+          "url": "https://www.mdec.my/api/media/file/DE-Rantau_Pass_FAQ_Version-11_%2029102026.pdf",
+          "title": "MDEC DE Rantau FAQ v11：收入、期限、国籍与地域",
+          "read_scope": "opened_official_pdf_pages_1_5_text",
+          "read_at": "2026-12-01",
+          "published_at": "2026-11-01"
+        },
+        {
+          "url": "https://www.mkn.gov.my/web/ms/2026/11/04/monsun-timur-laut-2026-2027/",
+          "title": "马来西亚国家安全理事会：东北季风影响区域",
+          "read_scope": "opened_official_malay_body",
+          "read_at": "2026-12-01",
+          "published_at": "2026-11-04"
+        }
+      ]
+    }
+  ]
+}

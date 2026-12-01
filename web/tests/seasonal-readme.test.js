@@ -51,7 +51,7 @@ test('unresearched new results use only their existing numeric data',()=>{
  for(const c of cities){assert.match(c.reason,/°C，月参考\$/);assert.ok(c.reason.includes(Math.round(c.budget).toLocaleString('en-US')));}
 });
 test('invalid supplied copy and fabricated source facts stop publication',()=>{
- const city=catalog.find(c=>c.slug==='ubud'),profile=editorial.cities.find(c=>c.slug==='ubud');
+ const city=catalog.find(c=>c.slug==='chiang-mai'),profile=editorial.cities.find(c=>c.slug==='chiang-mai');
  for(const reasons of [
   [{text:'适合每个人的完美城市',facts:[]}],
   [{text:'乌布999°C适合出发',facts:[{kind:'climate'}]}],

@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "month": "2026-12",
+  "updated_at": "2026-12-01",
+  "city_notes": [
+    {
+      "slug": "chiang-mai",
+      "reasons": [
+        {
+          "text": "{temperature}，旺季房租另算水电",
+          "facts": [
+            {
+              "kind": "climate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chiang-rai",
+      "reasons": [
+        {
+          "text": "{temperature}，山地早晚添衣",
+          "facts": [
+            {
+              "kind": "climate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bangkok",
+      "reasons": [
+        {
+          "text": "{temperature}，少雨月份仍偏热",
+          "facts": [
+            {
+              "kind": "climate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "baguio",
+      "reasons": [
+        {
+          "text": "{temperature}，14日免签不能续期",
+          "facts": [
+            {
+              "kind": "climate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kathmandu",
+      "reasons": [
+        {
+          "text": "{temperature}，旅游签禁止就业",
+          "facts": [
+            {
+              "kind": "climate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "penang",
+      "reasons": [
+        {
+          "text": "{temperature}，准证新门槛已生效",
+          "facts": [
+            {
+              "kind": "climate"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "changes": []
+}
