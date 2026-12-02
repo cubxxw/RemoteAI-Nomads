@@ -4,6 +4,8 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {rankingPageFromData} from '../src/rank-pages.js';
 import {shell} from '../src/render.js';
+import {publishedArticles} from '../src/article-catalog.js';
+import {SEASONAL_VIEW} from '../public/modules/ranking.js';
 
 const startupPath=new URL('../public/ranking-startup.js',import.meta.url);
 async function startupFixture({records={},search='',compact=false,denied=false}={}){
@@ -43,6 +45,16 @@ test('ranking includes a blocking same-origin startup before its markup and name
   assert.ok(html.indexOf(script)<html.indexOf('id="ranking-root"'));
   assert.match(html,/href="\/nomads\/ranking-presentation\.css"/);
   for(const layout of ['cards','list'])assert.match(html,new RegExp('data-ranking-layout="'+layout+'"[^>]*aria-pressed="(?:true|false)"'));
+});
+
+test('homepage features the published guide for the current recommendation edition',()=>{
+  const guide=publishedArticles().find(article=>article.slug===SEASONAL_VIEW.guideSlug);
+  assert.ok(guide?.path.startsWith('/guides/'));
+  const page=rankingPageFromData([],new URL('https://roamorrow.com/nomads/'));
+  const html=shell({...page,env:{SITE_ORIGIN:'https://roamorrow.com/nomads'}});
+  const topic=html.match(/<a class="scene-topic scene-topic-wide"[^>]*>.*?<\/a>/s)?.[0];
+  assert.ok(topic?.includes(`href="/nomads${guide.path}"`));
+  assert.ok(topic.includes(`<strong>${SEASONAL_VIEW.month} 月去哪旅居</strong>`));
 });
 
 test('an entry-module fetch failure reveals the public fallback independently of app.js',async()=>{
