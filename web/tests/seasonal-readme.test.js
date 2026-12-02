@@ -39,6 +39,8 @@ test('main table keeps ten five-column rows, concise factual reasons and month c
  const rows=block.split('\n').filter(line=>/^<tr><td nowrap>/.test(line));
  assert.equal(rows.length,10);assert.equal((block.match(/<td nowrap/g)||[]).length,50);
  assert.ok(block.includes(`${SEASONAL_VIEW.month}月舒适度`));assert.ok(!block.includes('10月均温'));
+ assert.ok(block.includes(`https://roamorrow.com/nomads/?month=${SEASONAL_VIEW.month}&season=${SEASONAL_VIEW.id}`));
+ assert.ok(block.includes(`https://roamorrow.com/nomads/guides/${SEASONAL_VIEW.guideSlug}/`));
  for(const row of rows){const reason=row.match(/<td nowrap>([^<]+)<\/td><\/tr>$/)[1];assert.ok([...reason].length<=25);assert.ok(reason.length);}
  assertReaderCopy(block);
  const changed=clone(catalog),first=seasonalTopTen(catalog,editorial,edition)[0].slug;
@@ -64,10 +66,14 @@ test('invalid supplied copy and fabricated source facts stop publication',()=>{
 });
 test('domestic discovery retains all fourteen cities and unknowns after the scored results',()=>{
  const group=domesticRecommendations(catalog);
+ const linkedState=parseState(new URL(group.url));
+ assert.equal(linkedState.country,'CN');
+ assert.equal(linkedState.month,SEASONAL_VIEW.month);
+ assert.equal(linkedState.season,'');
  assert.equal(group.total,14);assert.equal(group.cities.length,5);
  assert.equal(group.other.length,9);assert.equal(group.other[0].slug,'dali');
  assert.ok(group.other.every(c=>c.score===null&&c.rank===null));
- assert.deepEqual(group.cities,rankCities(catalog,parseState(new URL(group.url))).filter(c=>c.score!==null).slice(0,5));
+ assert.deepEqual(group.cities,rankCities(catalog,linkedState).filter(c=>c.score!==null).slice(0,5));
  const block=renderDomesticBlock(catalog);assert.ok(block.includes(`${SEASONAL_VIEW.month}月舒适度`));assert.ok(!block.includes('$0'));
 });
 test('need-based views enforce their budgets, passport and seasonal conditions',()=>{

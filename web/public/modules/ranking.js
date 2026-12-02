@@ -8,6 +8,7 @@ import {referenceBudgetIn} from './budget-currency.js';
 // A dated editorial view; the underlying historical scores remain unchanged.
 export const SEASONAL_VIEW = {
   id: '2026-12', month: 12, label: '12月出发建议', reviewedAt: '2026-12-01',
+  guideSlug: 'december-chiang-mai-penang-xiamen',
   excludedCountries: ['JP'],
   note: '本期另按赴日提醒及通行条件筛选；暂勿前往范围始终排除。大陆普通护照参考，非全目录风险审查。',
   methodology: 'https://github.com/cubxxw/RemoteAI-Nomads/blob/main/guides/seasonal-2026-12.md',

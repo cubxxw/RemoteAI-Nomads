@@ -1,14 +1,15 @@
 # RemoteAI Nomads
 
-帮中文远程工作者选城市。[打开排行 →](https://roamorrow.com/nomads/)
+帮中文远程工作者选一座适合住一阵的城市。可以按预算、月份、网络和大陆普通护照入境条件筛选，再对比两座城市的生活与办公条件。
 
-
-![城市排行筛选示例（2026年11月截图）](docs/images/ranking-filters.png)
+[筛选城市](https://roamorrow.com/nomads/) · [对比两座城](https://roamorrow.com/nomads/compare/) · [浏览出发指南](https://roamorrow.com/nomads/guides/)
 
 <!-- seasonal:table:start -->
 ## 2026年12月，去哪住一阵
 
-金额沿用历史月参考，舒适度按12月历史气候计算；具体房源与费用范围另核。
+[看12月全部推荐](https://roamorrow.com/nomads/?month=12&season=2026-12) · [读12月旅居指南](https://roamorrow.com/nomads/guides/december-chiang-mai-penang-xiamen/) · [本期城市观察](guides/seasonal-2026-12.md)
+
+预算为历史月参考，舒适度按12月历史气候计算。房源价格、停留天数和远程工作资格请按行程分别核对。
 
 <table tabindex="0" aria-label="2026年12月十城推荐，可横向滚动">
 <thead><tr><th scope="col" nowrap>城市</th><th scope="col" nowrap>历史月参考 / USD</th><th scope="col" nowrap>12月舒适度</th><th scope="col" nowrap>大陆护照</th><th scope="col" nowrap>为什么这个月去</th></tr></thead>
@@ -30,7 +31,7 @@
 <!-- seasonal:domestic:start -->
 ## 国内先看哪里
 
-已收录14座国内目的地，5座参与评分。按本月舒适度与默认偏好排序，保留未评分资料入口。
+已收录14座国内目的地，5座参与评分。用12月舒适度和默认权重排序。
 
 <table tabindex="0" aria-label="国内综合推荐，可横向滚动">
 <thead><tr><th scope="col" nowrap>城市</th><th scope="col" nowrap>历史月参考 / USD</th><th scope="col" nowrap>12月舒适度</th><th scope="col" nowrap>推荐月份</th></tr></thead>
@@ -43,7 +44,7 @@
 </tbody>
 </table>
 
-[查看全部国内目的地 →](https://roamorrow.com/nomads/?country=CN)
+[查看全部国内目的地 →](https://roamorrow.com/nomads/?country=CN&month=12)
 
 也可以看<a href="https://roamorrow.com/nomads/cities/dali/">大理</a>（11°C） · <a href="https://roamorrow.com/nomads/cities/anji/">安吉</a>（5°C） · <a href="https://roamorrow.com/nomads/cities/beijing/">北京</a>（-4°C） · <a href="https://roamorrow.com/nomads/cities/guangzhou/">广州</a>（16°C） · <a href="https://roamorrow.com/nomads/cities/kunming/">昆明</a>（11°C） · <a href="https://roamorrow.com/nomads/cities/quanzhou/">泉州</a>（16°C） · <a href="https://roamorrow.com/nomads/cities/tengchong/">腾冲</a>（11°C） · <a href="https://roamorrow.com/nomads/cities/wanning/">万宁</a>（22°C） · <a href="https://roamorrow.com/nomads/cities/wuxi/">无锡</a>（7°C）。气温取12月均温，这9座的月预算与评分还在补充。
 <!-- seasonal:domestic:end -->
@@ -69,24 +70,17 @@
 <!-- seasonal:changes:start -->
 <!-- seasonal:changes:end -->
 
-数据为参考值，出发前请核实。[数据与方法](web/docs/data-and-methods.md)。
+## 选定城市后
 
-[目的地笔记与工作条件](guides/destination-notes.md) · [两城比较与询问模板](guides/choose-a-base.md) · [第一周试住清单](guides/first-week-checklist.md)
+1. 查停留天数、入境材料和能否远程工作。[入境与工作指南](guides/entry-and-work.md)
+2. 用实际入住日期询价，问清房租、水电、押金和退款条件。[两城比较与询问模板](guides/choose-a-base.md)
+3. 用第一周测试房间网络、视频会议和日常通勤。[试住清单](guides/first-week-checklist.md)
 
-十一月专题：[清迈、河内、大理与海边备选](https://roamorrow.com/nomads/guides/november-nomad-destinations/) · [河内还是岘港](https://roamorrow.com/nomads/guides/hanoi-da-nang-november-workday/)。[本轮数据与来源](research/2026-11-02-refresh.md)。
+想查一条建议的出处，从[目的地笔记](guides/destination-notes.md)或[数据与方法](web/docs/data-and-methods.md)开始。往期推荐见[十一月](guides/seasonal-2026-11.md)和[十月](guides/seasonal-2026-10.md)。
 
-11月中旬出发前：[DE Rantau申请暂停与12月门槛、越南试点草案](guides/entry-and-work.md#十一月中旬先核这两项) · [住房、工位与营业季复核](guides/seasonal-2026-11.md#11月14日中旬复核)。
+## 本地运行与 Agent
 
-
-## 想改进它，或自己运行
-
-发现价格失效、城市信息有误，欢迎[提一个问题](https://github.com/cubxxw/RemoteAI-Nomads/issues/new)；请带上日期和公开来源。[如何补充经验](CONTRIBUTING.md)。
-
-微信：**cubxxwAI**，也可以扫码添加。
-
-<a href="wechat-cubxxwai.jpg"><img src="wechat-cubxxwai.jpg" alt="微信 cubxxwAI 的好友二维码" width="220"></a>
-
-网站使用 Cloudflare Workers + D1；助手调用 DeepSeek Flash，不需要云容器。网页与数据库可在[免费额度](https://developers.cloudflare.com/d1/platform/pricing/)内运行，模型调用按量收费。Notion 只留给人写描述和编辑手记。
+使用 Node.js 24 或更新的兼容版本。演示使用仓库内的公开数据，启动后打开 [127.0.0.1:8787](http://127.0.0.1:8787)。
 
 ```sh
 cd web
@@ -94,10 +88,19 @@ npm ci
 npm run demo
 ```
 
-需要 Node.js 24 或更新的兼容版本。演示使用随仓库提供的公开数据，不需要 Notion 账号或模型密钥；AI 接入另行配置。打开 [本地网站](http://127.0.0.1:8787)。
+[开发与配置](web/README.md) · [设计约定](web/design.md) · [部署与回退](web/docs/deployment.md) · [测试说明](web/docs/verification.md)
 
-[开发与本地运行](web/README.md) · [设计约定](web/design.md) · [部署与回退](web/docs/deployment.md) · [测试与已知边界](web/docs/verification.md)
+要让自己的客户端查城市、比较预算或规划旅居，从 [Agent 接入](https://roamorrow.com/nomads/developers/)复制配置，或查看 [公开 MCP 与旅居规划 Skill](mcp/README.md)。
 
-从网站导航的 [Agent 接入](https://roamorrow.com/nomads/developers/)开始，可以复制服务地址、选择客户端配置、下载 Skill，并试用选城问题示例。接口细节见[公开 MCP 与旅居规划 Skill](mcp/README.md)。
+## 贡献
 
-代码采用 [MIT 许可](LICENSE)。照片与外部数据遵循各自许可，代码许可不覆盖它们。
+欢迎补充住过的城市、更新失效报价或纠正资料。请在反馈里带上观察日期、适用条件和公开来源。[提 Issue](https://github.com/cubxxw/RemoteAI-Nomads/issues/new) · [贡献指南](CONTRIBUTING.md)
+
+<details>
+<summary>微信 cubxxwAI</summary>
+
+<a href="wechat-cubxxwai.jpg"><img src="wechat-cubxxwai.jpg" alt="微信 cubxxwAI 的好友二维码" width="220"></a>
+
+</details>
+
+代码采用 [MIT 许可](LICENSE)。照片与外部数据遵循各自许可。

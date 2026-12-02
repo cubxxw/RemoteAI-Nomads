@@ -137,9 +137,22 @@ export function seasonalTopTen(catalog, editorial, edition) {
 export function renderSeasonalBlock(catalog,editorial,edition) {
   const cities=seasonalTopTen(catalog,editorial,edition);
   const [year,month]=edition.month.split('-').map(Number);
+  const guideUrl=`${siteOrigin}/guides/${SEASONAL_VIEW.guideSlug}/`;
+  const rankingUrl=`${siteOrigin}/?${stateParams(editionState())}`;
   // GitHub strips CSS, but supports nowrap cells. Keep the table itself
   // scrollable on phones instead of breaking Chinese labels into columns.
-  const lines=[START,`## ${year}年${month}月，去哪住一阵`,'',`金额沿用历史月参考，舒适度按${month}月历史气候计算；具体房源与费用范围另核。`,'',`<table tabindex="0" aria-label="${year}年${month}月十城推荐，可横向滚动">`,`<thead><tr><th scope="col" nowrap>城市</th><th scope="col" nowrap>历史月参考 / USD</th><th scope="col" nowrap>${month}月舒适度</th><th scope="col" nowrap>大陆护照</th><th scope="col" nowrap>为什么这个月去</th></tr></thead>`,'<tbody>'];
+  const lines = [
+    START,
+    `## ${year}年${month}月，去哪住一阵`,
+    '',
+    `[看${month}月全部推荐](${rankingUrl}) · [读${month}月旅居指南](${guideUrl}) · [本期城市观察](guides/seasonal-${edition.month}.md)`,
+    '',
+    `预算为历史月参考，舒适度按${month}月历史气候计算。房源价格、停留天数和远程工作资格请按行程分别核对。`,
+    '',
+    `<table tabindex="0" aria-label="${year}年${month}月十城推荐，可横向滚动">`,
+    `<thead><tr><th scope="col" nowrap>城市</th><th scope="col" nowrap>历史月参考 / USD</th><th scope="col" nowrap>${month}月舒适度</th><th scope="col" nowrap>大陆护照</th><th scope="col" nowrap>为什么这个月去</th></tr></thead>`,
+    '<tbody>',
+  ];
   for (const [index,city] of cities.entries()) lines.push(`<tr><td nowrap>${index+1}. <a href="${siteOrigin}/cities/${city.slug}/">${esc(city.name.replace(/（[^）]*）/g,''))}</a> ${flag(city.countryCode)}</td><td nowrap align="right">≈${cost(city)}</td><td nowrap align="right">${climateComfort(city.months[month-1]).toFixed(1)} / 10</td><td nowrap>${visaLabels[city.visa.code]}</td><td nowrap>${esc(city.reason)}</td></tr>`);
   lines.push('</tbody>','</table>',END);
   const block=lines.join('\n');assertReaderCopy(block);return block;
