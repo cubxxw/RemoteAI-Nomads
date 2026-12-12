@@ -1,3 +1,4 @@
+import {monthlyReference,RANKING_FX} from './budget-currency.js';
 import {parseState,stateParams,displayMonth,LABELS} from './ranking.js';
 import {additionalFilters,viewLabel} from './rank-controls.js';
 import {travelAdvisory} from './recommendation-policy.js';
@@ -70,10 +71,10 @@ export function rankingShare(cities,state,inputURL,actualMonth=displayMonth(stat
  const filters=additionalFilters({...state,month:actualMonth}).map(row=>row.label);
  const sortedWeights=Object.entries(state.weights).filter(([,value])=>value>0).sort((a,b)=>b[1]-a[1]);
  return createShare({kind:'ranking',title:actualMonth+'月，下一站住哪里',subtitle:viewLabel(state),summary:filters.join('，')||'按你的偏好，看看适合住一阵的城市。',url:shareURL(url.href,{kind:'ranking',month:actualMonth}),
-  items:cities.slice(0,3).map(city=>({title:city.name,detail:[city.country,amountText(city.budget,city.budgetCurrency||'USD')+' / 月历史参考'].filter(Boolean).join('  ')})),
+  items:cities.slice(0,3).map(city=>({title:city.name,detail:[city.country,(state.budgetCurrency==='CNY'?monthlyReference(city.budget,'CNY'):amountText(city.budget,city.budgetCurrency||'USD'))+' / 月历史参考'].filter(Boolean).join('  ')})),
   photos:cities.slice(0,1).map(city=>({url:city.photo,credit:city.photoCredit,source:city.photoSource,label:city.name})),
   facts:cities.length?[]:[{label:'当前条件',value:'暂时没有符合的城市',note:'打开链接可继续调整条件'}],
-  caveats:['排行按当前偏好计算，图中最多三城。全部条件与权重随链接保留。','花费为历史参考，入境标签待复核。个人报价和会议未包含。'],captionNotes:['排名权重：'+sortedWeights.map(([key,value])=>LABELS[key]+value).join('、')],sources:[{title:'排行与资料口径',url:url.origin+url.pathname.replace(/\/cities\/?$/,'/').replace(/\/?$/,'/')+'about/',date:''},...cities.slice(0,3).map(city=>({title:city.name+'历史月参考',date:city.budgetCheckedAt||'日期待核对'}))]});
+  caveats:[...(state.budgetCurrency==='CNY'?['人民币按 '+RANKING_FX.date+' ECB 参考汇率换算。']:[]),'排行按当前偏好计算，图中最多三城。全部条件与权重随链接保留。','花费为历史参考，入境标签待复核。个人报价和会议未包含。'],captionNotes:['排名权重：'+sortedWeights.map(([key,value])=>LABELS[key]+value).join('、')],sources:[{title:'排行与资料口径',url:url.origin+url.pathname.replace(/\/cities\/?$/,'/').replace(/\/?$/,'/')+'about/',date:''},...cities.slice(0,3).map(city=>({title:city.name+'历史月参考',date:city.budgetCheckedAt||'日期待核对'}))]});
 }
 export function shareText(card){
  const profile=card.cityProfile,profileRows=profile?[profile.tagline,profile.tags.join(' · '),...profile.geography.map(row=>[row.label+'：'+row.value,row.note].filter(Boolean).join('，')),...profile.statistics.map(row=>[row.label+'：'+row.value,row.note].filter(Boolean).join('，')),...profile.landmarks.map(row=>row.title+'：'+row.detail),...profile.culture.map(row=>[row.label+'：'+row.value,row.note].filter(Boolean).join('，'))]:[];

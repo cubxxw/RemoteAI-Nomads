@@ -20,7 +20,7 @@ export function applyRankingFilter(state, key, value) {
     if(!['USD','CNY'].includes(value))return;
     if(state.budget&&value!==state.budgetCurrency){
       const converted=value==='CNY'?referenceBudgetIn(state.budget,'CNY'):state.budget/referenceBudgetIn(1,'CNY');
-      if(converted>10000000)return;
+      if(converted>10000000 || converted<0.005)return;
       state.budget=Math.round(converted*100)/100;
     }
   }

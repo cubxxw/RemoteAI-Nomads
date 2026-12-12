@@ -1,16 +1,35 @@
 {
   "version": 1,
   "month": "2026-12",
-  "checked_at": "2026-12-01",
-  "source_boundary": "本期实际复核8城的官方政策、季节或运营方正文；目录其他结果仅用既有公开数值，不补造实住、测速、空房或整月预算。十月、十一月观察与日期保留。消费与FX例行同步留在15日，未重复导入11月批次。",
+  "checked_at": "2026-12-12",
+  "source_boundary": "12月1日查阅8城。12月12日对当期前十城各补查至少一项，合计涉及12城。此前来源保留原日期。运营方公开条款不证明余位、成交或网络实测，月费用仍为历史参考。",
   "cities": [
     {
       "slug": "chiang-mai",
       "name_zh": "清迈",
-      "summary": "十二月北部转凉，山区有雾与寒冷时段，仍查短期预报。Baannoi标准房旺季列15,000泰铢/月，水电与押金另计；Punspace列会员24小时使用及通话间。未实测房间网络或日期库存。",
-      "read_at": "2026-12-01",
-      "checked_at": "2026-12-01",
+      "summary": "Baannoi 标准房旺季月租 15,000 泰铢。另收等额押金，入住前共需准备 30,000 泰铢。水费每人每月 200 泰铢，电费每度 8 泰铢。订房前请拿具体日期确认退押条款。",
+      "read_at": "2026-12-12",
+      "checked_at": "2026-12-12",
       "sources": [
+        {
+          "url": "https://www.baannoinornmuan.com/en/monthly-stay/",
+          "title": "Baannoi · 旺季房租、押金及水电",
+          "read_scope": "opened_operator_terms_no_booking_or_speed_test",
+          "read_at": "2026-12-12"
+        },
+        {
+          "url": "https://th.china-embassy.gov.cn/sgxw/202609/t20260902_12014753.html",
+          "title": "中国驻泰国使馆 · 双边免签与事先批准事项",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-12",
+          "published_at": "2026-09-02"
+        },
+        {
+          "url": "https://tdac.immigration.go.th/manual/en/faq.html",
+          "title": "泰国移民局 · TDAC 填写时间与转机例外",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-12"
+        },
         {
           "url": "https://www.tmd.go.th/forecast/monthly",
           "title": "泰国气象局2026年12月分区展望",
@@ -37,15 +56,33 @@
           "read_scope": "opened_operator_body_no_site_visit_or_speed_test",
           "read_at": "2026-12-01"
         }
-      ]
+      ],
+      "previous": {
+        "summary": "十二月北部转凉，山区有雾与寒冷时段，仍查短期预报。Baannoi标准房旺季列15,000泰铢/月，水电与押金另计；Punspace列会员24小时使用及通话间。未实测房间网络或日期库存。",
+        "checked_at": "2026-12-01"
+      },
+      "headline": "Baannoi 入住前要备两个月房租"
     },
     {
       "slug": "chiang-rai",
       "name_zh": "清莱",
-      "summary": "十二月泰北有转凉、雾与山区寒冷时段；具体出发日另查预报。大陆普通护照短访单次最多30日、每180日累计90日，旅游免签不能替代工作手续。没有新房租或网络实测。",
-      "read_at": "2026-12-01",
-      "checked_at": "2026-12-01",
+      "summary": "按中泰双边协定，持中国普通护照短访单次最多 30 日，每 180 日累计最多 90 日。跨年不会重置累计天数。每次入境前在含抵达日的 3 天内填 TDAC。工作等活动另核签证。",
+      "read_at": "2026-12-12",
+      "checked_at": "2026-12-12",
       "sources": [
+        {
+          "url": "https://th.china-embassy.gov.cn/sgxw/202609/t20260902_12014753.html",
+          "title": "中国驻泰国使馆 · 双边免签与事先批准事项",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-12",
+          "published_at": "2026-09-02"
+        },
+        {
+          "url": "https://tdac.immigration.go.th/manual/en/faq.html",
+          "title": "泰国移民局 · TDAC 填写时间与转机例外",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-12"
+        },
         {
           "url": "https://www.tmd.go.th/forecast/monthly",
           "title": "泰国气象局2026年12月分区展望",
@@ -60,15 +97,33 @@
           "read_at": "2026-12-01",
           "published_at": "2026-09-02"
         }
-      ]
+      ],
+      "previous": {
+        "summary": "十二月泰北有转凉、雾与山区寒冷时段；具体出发日另查预报。大陆普通护照短访单次最多30日、每180日累计90日，旅游免签不能替代工作手续。没有新房租或网络实测。",
+        "checked_at": "2026-12-01"
+      },
+      "headline": "跨年行程要把上一次停留也算进去"
     },
     {
       "slug": "bangkok",
       "name_zh": "曼谷",
-      "summary": "十二月官方展望中部少雨、部分时段转凉，但不能据此保证城区白天凉爽；仍有局地雷雨风险。大陆普通护照短访单次最多30日、每180日累计90日，工作许可另核。",
-      "read_at": "2026-12-01",
-      "checked_at": "2026-12-01",
+      "summary": "持中国普通护照按双边协定短访，单次最多 30 日，每 180 日累计最多 90 日。入境前在含抵达日的 3 天内填 TDAC，每次入境重新申报。转机且不办理入境手续可免填。工作等活动须另办相应手续。",
+      "read_at": "2026-12-12",
+      "checked_at": "2026-12-12",
       "sources": [
+        {
+          "url": "https://tdac.immigration.go.th/manual/en/faq.html",
+          "title": "泰国移民局 · TDAC 填写时间与转机例外",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-12"
+        },
+        {
+          "url": "https://th.china-embassy.gov.cn/sgxw/202609/t20260902_12014753.html",
+          "title": "中国驻泰国使馆 · 双边免签与事先批准事项",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-12",
+          "published_at": "2026-09-02"
+        },
         {
           "url": "https://www.tmd.go.th/forecast/monthly",
           "title": "泰国气象局2026年12月分区展望",
@@ -83,15 +138,26 @@
           "read_at": "2026-12-01",
           "published_at": "2026-09-02"
         }
-      ]
+      ],
+      "previous": {
+        "summary": "十二月官方展望中部少雨、部分时段转凉，但不能据此保证城区白天凉爽；仍有局地雷雨风险。大陆普通护照短访单次最多30日、每180日累计90日，工作许可另核。",
+        "checked_at": "2026-12-01"
+      },
+      "headline": "抵达当天也算在申报窗口内"
     },
     {
       "slug": "baguio",
       "name_zh": "碧瑶",
-      "summary": "大陆普通护照14日旅游或商务免签不可延期或转换，仅限马尼拉和宿务指定机场，护照在拟停留结束后仍须有效至少6个月，另备住宿与离境票。旅游部宣布该待遇延长至2028年1月15日；延长政策有效期不等于单次可多住。",
-      "read_at": "2026-12-01",
-      "checked_at": "2026-12-01",
+      "summary": "中国公民走 14 日旅游或商务免签，只能从马尼拉尼诺伊·阿基诺或麦克坦–宿务机场入境，不可延期或转换身份。须备已确认的住宿、返程或续程票，护照在计划停留结束后仍须有效至少 6 个月。",
+      "read_at": "2026-12-12",
+      "checked_at": "2026-12-12",
       "sources": [
+        {
+          "url": "https://evisa.gov.ph/page/policy",
+          "title": "菲律宾外交部 · 中国公民免签的指定口岸与材料",
+          "read_scope": "opened_official_chinese_nationals_section",
+          "read_at": "2026-12-12"
+        },
         {
           "url": "https://evisa.gov.ph/page/policy",
           "title": "菲律宾外交部：中国公民14日免签与7日通道",
@@ -105,30 +171,59 @@
           "read_at": "2026-12-01",
           "published_at": "2026-11-23"
         }
-      ]
+      ],
+      "previous": {
+        "summary": "大陆普通护照14日旅游或商务免签不可延期或转换，仅限马尼拉和宿务指定机场，护照在拟停留结束后仍须有效至少6个月，另备住宿与离境票。旅游部宣布该待遇延长至2028年1月15日；延长政策有效期不等于单次可多住。",
+        "checked_at": "2026-12-01"
+      },
+      "headline": "14 日免签只认两座指定机场"
     },
     {
       "slug": "kathmandu",
       "name_zh": "加德满都",
-      "summary": "目录十二月历史均温约12°C，不能当出发日预报。中国公民旅游签证免签证费，但旅游签类别禁止就业。未取得本月住房或供暖报价，订房前需确认夜间保暖与实际工作条件。",
-      "read_at": "2026-12-01",
-      "checked_at": "2026-12-01",
+      "summary": "中国公民可在加德满都特里布万国际机场申请落地签，旅游签免签证费。尼泊尔驻华使馆明确禁止持旅游签就业。涉及工作，请提前向主管部门确认所需许可。",
+      "read_at": "2026-12-12",
+      "checked_at": "2026-12-12",
       "sources": [
+        {
+          "url": "https://cn.nepalembassy.gov.np/pages/visa/",
+          "title": "尼泊尔驻华使馆 · 旅游签费用与就业限制",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-12"
+        },
         {
           "url": "https://cn.nepalembassy.gov.np/pages/visa/",
           "title": "尼泊尔驻华使馆：旅游签免签证费及禁止就业",
           "read_scope": "opened_official_body",
           "read_at": "2026-12-01"
         }
-      ]
+      ],
+      "previous": {
+        "summary": "目录十二月历史均温约12°C，不能当出发日预报。中国公民旅游签证免签证费，但旅游签类别禁止就业。未取得本月住房或供暖报价，订房前需确认夜间保暖与实际工作条件。",
+        "checked_at": "2026-12-01"
+      },
+      "headline": "免签证费仍要办签证"
     },
     {
       "slug": "penang",
       "name_zh": "槟城",
-      "summary": "DE Rantau科技类年收入36,000美元门槛自12月1日起适用于新申请和续签；官方列当日恢复新申请，未实测提交。Settlements共享月票仍列320令吉，月会员24小时、日票仅工作日9至17时。",
-      "read_at": "2026-12-01",
-      "checked_at": "2026-12-01",
+      "summary": "Settlements 日票每人 30 令吉，五日票 110 令吉，两者都只限工作日 9:00–17:00。共享月票 320 令吉，月会员可全天进出。需要独立通话间，订前另问预约条件。",
+      "read_at": "2026-12-12",
+      "checked_at": "2026-12-12",
       "sources": [
+        {
+          "url": "https://settlements.work/coworking/",
+          "title": "Settlements · 日票、五日票与月票权限",
+          "read_scope": "opened_operator_terms_no_booking_or_speed_test",
+          "read_at": "2026-12-12"
+        },
+        {
+          "url": "https://my.china-embassy.gov.cn/chn/fwzc/lsyw/lsbh/lstx/202607/t20260723_11990204.htm",
+          "title": "中国驻马来西亚使馆 · 入境当日计时与 MDAC",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-12",
+          "published_at": "2026-07-23"
+        },
         {
           "url": "https://www.mdec.my/api/media/file/DE-Rantau_Pass_FAQ_Version-11_%2029102026.pdf",
           "title": "MDEC DE Rantau FAQ v11：收入、期限、国籍与地域",
@@ -155,7 +250,12 @@
           "read_scope": "opened_operator_rates_terms_no_inventory_or_speed_test",
           "read_at": "2026-12-01"
         }
-      ]
+      ],
+      "previous": {
+        "summary": "DE Rantau科技类年收入36,000美元门槛自12月1日起适用于新申请和续签；官方列当日恢复新申请，未实测提交。Settlements共享月票仍列320令吉，月会员24小时、日票仅工作日9至17时。",
+        "checked_at": "2026-12-01"
+      },
+      "headline": "Settlements 日票到 17 时，夜间要月票"
     },
     {
       "slug": "kuala-lumpur",
@@ -208,6 +308,70 @@
           "published_at": "2026-11-04"
         }
       ]
+    },
+    {
+      "slug": "bangalore",
+      "name_zh": "班加罗尔",
+      "sources": [
+        {
+          "url": "https://wework.co.in/workspaces/on-demand/day-pass/bangalore/",
+          "title": "WeWork India · Infinix Palladium 日票时段",
+          "read_scope": "opened_operator_terms_no_booking_or_speed_test",
+          "read_at": "2026-12-12"
+        }
+      ],
+      "headline": "Whitefield 这家工位周六 16 时关门",
+      "summary": "WeWork 印度官网列出 Whitefield 的 Infinix Palladium 日票时段。周一至周五 9:00–20:00，周六 10:00–16:00。若周六傍晚有会，先另找通话地点。其他门店请单查。",
+      "checked_at": "2026-12-12",
+      "read_at": "2026-12-12"
+    },
+    {
+      "slug": "da-lat",
+      "name_zh": "大叻",
+      "sources": [
+        {
+          "url": "https://evisa.xuatnhapcanh.gov.vn/trang-chu-ttdt/",
+          "title": "越南移民局 · 电子签证期限、次数与新入口",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-12"
+        }
+      ],
+      "headline": "把签证上的日期和机票逐项对齐",
+      "summary": "越南移民局列明，电子签证最长 90 天，可签发单次或多次入境。按实际获批的起止日、次数和允许口岸订票。申请入口已迁至 evisa.gov.vn 和 thithucdientu.gov.vn。",
+      "checked_at": "2026-12-12",
+      "read_at": "2026-12-12"
+    },
+    {
+      "slug": "shenzhen",
+      "name_zh": "深圳",
+      "sources": [
+        {
+          "url": "https://www.szairport.com/szairport/ditie/zlm_tt.shtml",
+          "title": "深圳机场 · 11 号线机场站线路与时刻",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-12"
+        }
+      ],
+      "headline": "深夜落地，查机场站的末班车",
+      "summary": "深圳机场列出的 11 号线往红岭南方向途经南山、后海和福田，机场站末班车为 00:02。给取行李和步行进站留时间，出发当天再查运营方公告。",
+      "checked_at": "2026-12-12",
+      "read_at": "2026-12-12"
+    },
+    {
+      "slug": "muscat",
+      "name_zh": "马斯喀特",
+      "sources": [
+        {
+          "url": "https://www.fm.gov.om/en/visitors/entry-visas/",
+          "title": "阿曼外交部 · 第一组国家与 14 日免签条件",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-12"
+        }
+      ],
+      "headline": "旅游免签最多 14 日，不能续期",
+      "summary": "阿曼外交部将中国列入第一组。旅游免签最多 14 日，不可延期或转居留签证。护照有效期至少 6 个月，备好返程票、确认的酒店预订、医疗保险及足够旅费。长住须另核入境方案。",
+      "checked_at": "2026-12-12",
+      "read_at": "2026-12-12"
     }
   ]
 }

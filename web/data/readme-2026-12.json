@@ -1,42 +1,21 @@
 {
   "version": 1,
   "month": "2026-12",
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-12",
   "city_notes": [
     {
       "slug": "chiang-mai",
       "reasons": [
         {
-          "text": "{temperature}，旺季房租另算水电",
+          "text": "{temperature}，Baannoi 旺季押一付一",
           "facts": [
             {
               "kind": "climate"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "chiang-rai",
-      "reasons": [
-        {
-          "text": "{temperature}，山地早晚添衣",
-          "facts": [
+            },
             {
-              "kind": "climate"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "bangkok",
-      "reasons": [
-        {
-          "text": "{temperature}，少雨月份仍偏热",
-          "facts": [
-            {
-              "kind": "climate"
+              "kind": "source",
+              "url": "https://www.baannoinornmuan.com/en/monthly-stay/",
+              "token": "押一付一"
             }
           ]
         }
@@ -46,10 +25,69 @@
       "slug": "baguio",
       "reasons": [
         {
-          "text": "{temperature}，14日免签不能续期",
+          "text": "{temperature}，14日免签限两座指定机场",
           "facts": [
             {
               "kind": "climate"
+            },
+            {
+              "kind": "source",
+              "url": "https://evisa.gov.ph/page/policy",
+              "token": "14日"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bangalore",
+      "reasons": [
+        {
+          "text": "{temperature}，这家 WeWork 周六16时关门",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "source",
+              "url": "https://wework.co.in/workspaces/on-demand/day-pass/bangalore/",
+              "token": "周六16时"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bangkok",
+      "reasons": [
+        {
+          "text": "{temperature}，每次入境都要重填TDAC",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "source",
+              "url": "https://tdac.immigration.go.th/manual/en/faq.html",
+              "token": "TDAC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "da-lat",
+      "reasons": [
+        {
+          "text": "{temperature}，电子签最长90天，核对入境次数",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "source",
+              "url": "https://evisa.xuatnhapcanh.gov.vn/trang-chu-ttdt/",
+              "token": "90天"
             }
           ]
         }
@@ -59,10 +97,15 @@
       "slug": "kathmandu",
       "reasons": [
         {
-          "text": "{temperature}，旅游签禁止就业",
+          "text": "{temperature}，旅游签免签证费，禁止就业",
           "facts": [
             {
               "kind": "climate"
+            },
+            {
+              "kind": "source",
+              "url": "https://cn.nepalembassy.gov.np/pages/visa/",
+              "token": "免签证费"
             }
           ]
         }
@@ -72,15 +115,79 @@
       "slug": "penang",
       "reasons": [
         {
-          "text": "{temperature}，准证新门槛已生效",
+          "text": "{temperature}，Settlements 日票9至17时",
           "facts": [
             {
               "kind": "climate"
+            },
+            {
+              "kind": "source",
+              "url": "https://settlements.work/coworking/",
+              "token": "9至17时"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chiang-rai",
+      "reasons": [
+        {
+          "text": "{temperature}，短访每180日累计最多90日",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "source",
+              "url": "https://th.china-embassy.gov.cn/sgxw/202609/t20260902_12014753.html",
+              "token": "180日"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "shenzhen",
+      "reasons": [
+        {
+          "text": "{temperature}，机场站往红岭南末班00:02",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "source",
+              "url": "https://www.szairport.com/szairport/ditie/zlm_tt.shtml",
+              "token": "00:02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "muscat",
+      "reasons": [
+        {
+          "text": "{temperature}，旅游免签14日，不可延期",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "source",
+              "url": "https://www.fm.gov.om/en/visitors/entry-visas/",
+              "token": "14日"
             }
           ]
         }
       ]
     }
   ],
-  "changes": []
+  "changes": [],
+  "featured": [
+    "chiang-mai",
+    "penang",
+    "xiamen"
+  ]
 }

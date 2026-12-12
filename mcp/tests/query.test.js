@@ -264,3 +264,20 @@ test('a rechecksummed seed with an unpublished city is rejected before any relat
   draft.seed_sha256 = publicSha256(publicSeedSql(draft.tables));
   assert.throws(() => createSnapshot(draft), /Unpublished/);
 });
+
+test('December ECB quotes apply to current queries, while older queries retain prior fixings', () => {
+  for (const [day, expected, stale] of [['2026-12-10','2026-11-13',true],['2026-12-12','2026-12-11',false],['2026-12-20','2026-12-11',true]]) {
+    const result = query(snapshot,'nomads_get_costs',{place:'东京',currency:'CNY'},{now:new Date(day+'T00:00:00Z')});
+    const rows = result.data.observations.filter(row=>row.conversion && row.currency!=='CNY');
+    assert.ok(rows.length);
+    assert.ok(rows.every(row=>row.conversion.date===expected && row.conversion.stale===stale));
+  }
+});
+
+test('a legacy unavailable label keeps the city searchable without making a recommendation', () => {
+  const result=run('get_context',{place:'city:taipei'});
+  assert.deepEqual(result.data.candidates,[]);
+  assert.equal(result.data.requested_place.recommendation.eligible,false);
+  assert.equal(result.data.requested_place.recommendation.entry_unavailable,true);
+  assert.equal(result.data.requested_place.recommendation.advisory,null);
+});

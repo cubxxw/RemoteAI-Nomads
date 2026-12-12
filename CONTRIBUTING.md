@@ -86,6 +86,8 @@ GitHub Actions 在 PR、推送、每周及手动触发时运行测试、数据�
 
 README每期保留一张十城主表，短评不超过25字，主表内同城只出现一次。国内推荐与需求分类另列，城市、数值和“更多”链接均由网页同一排序逻辑生成；国内缺评分的目的地只给资料入口。详细口径放[数据与方法](web/docs/data-and-methods.md)。在`web/`运行`npm run seasonal:readme`更新主表、国内推荐、需求分类与本期变化，提交前用`npm run seasonal:readme -- --check`检查；不填写未经实现或没有依据的新增、涨跌。
 
+每期在 `web/data/readme-YYYY-MM.json` 的 `featured` 里列出专题三城的 slug。执行 `npm run seasonal:readme` 会同步生成三城气温图、两城对比入口和表格。图中气温统一使用 10–35°C 刻度，遇到范围以外的城市须调整全图刻度。新一期核对图和表后，一起提交 README 与 `docs/images/nomads-climate.svg`。
+
 ## 网站文章发布
 
 Roamorrow 的完整城市文章任务包含上线；明确要求仅调研、草稿或暂缓发布时，以当次要求为准。先完成来源核读、预算与配图检查，再执行指定中文去 AI 味白名单复查。

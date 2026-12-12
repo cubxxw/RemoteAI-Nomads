@@ -1,3 +1,5 @@
+import {climateStrip} from './readme-climate.mjs';
+import {RANKING_FX, monthlyReference} from '../public/modules/budget-currency.js';
 import {climateComfort} from '../public/modules/places.js';
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -138,22 +140,40 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
   const cities=seasonalTopTen(catalog,editorial,edition);
   const [year,month]=edition.month.split('-').map(Number);
   const guideUrl=`${siteOrigin}/guides/${SEASONAL_VIEW.guideSlug}/`;
+  const compareLabels = edition.featured.map(slug => {
+    const city=catalog.find(item=>item.slug===slug);
+    if (!city || !slugPattern.test(slug)) throw Error('缺少专题城市');
+    return {slug, name:esc(city.name)};
+  });
+  const pairs=compareLabels.flatMap((a,i)=>compareLabels.slice(i+1).map(b=>{
+    const key=[a.slug,b.slug].sort().join('-vs-');
+    return `[对比${a.name}与${b.name}](${siteOrigin}/compare/${key}/?month=${month})`;
+  }));
   const rankingUrl=`${siteOrigin}/?${stateParams(editionState())}`;
   // GitHub strips CSS, but supports nowrap cells. Keep the table itself
   // scrollable on phones instead of breaking Chinese labels into columns.
   const lines = [
     START,
-    `## ${year}年${month}月，去哪住一阵`,
+    `## ${year} 年 ${month} 月，去哪住一阵？`,
+    '',
+    `[![三城全年气温曲线与${month}月历史花费](docs/images/nomads-climate.svg)](${guideUrl})`,
+    '',
+    `[月预算 ¥6,000 以内](${siteOrigin}/?budget=6000&budgetCurrency=CNY&month=${month}&season=${edition.month}) · [${month} 月国内旅居](${siteOrigin}/?country=CN&month=${month}) · [提前看 1 月避寒](${siteOrigin}/?preset=winter&abroad=1)`,
+    '',
+    pairs.join(' · '),
+    '',
+    '### 本月十城',
+
     '',
     `[看${month}月全部推荐](${rankingUrl}) · [读${month}月旅居指南](${guideUrl}) · [本期城市观察](guides/seasonal-${edition.month}.md)`,
     '',
-    `预算为历史月参考，舒适度按${month}月历史气候计算。房源价格、停留天数和远程工作资格请按行程分别核对。`,
+    `${edition.updated_at} 补查十城的出行或办公条件。月花费为历史参考，人民币按 [${RANKING_FX.date} 欧洲央行汇率](${RANKING_FX.source})换算。舒适度来自历史气候，满分 10 分。`,
     '',
     `<table tabindex="0" aria-label="${year}年${month}月十城推荐，可横向滚动">`,
-    `<thead><tr><th scope="col" nowrap>城市</th><th scope="col" nowrap>历史月参考 / USD</th><th scope="col" nowrap>${month}月舒适度</th><th scope="col" nowrap>大陆护照</th><th scope="col" nowrap>为什么这个月去</th></tr></thead>`,
+    `<thead><tr><th scope="col" nowrap>城市</th><th scope="col" nowrap>月花费参考</th><th scope="col" nowrap>${month}月舒适度</th><th scope="col" nowrap>大陆护照</th><th scope="col" nowrap>订房前先看</th></tr></thead>`,
     '<tbody>',
   ];
-  for (const [index,city] of cities.entries()) lines.push(`<tr><td nowrap>${index+1}. <a href="${siteOrigin}/cities/${city.slug}/">${esc(city.name.replace(/（[^）]*）/g,''))}</a> ${flag(city.countryCode)}</td><td nowrap align="right">≈${cost(city)}</td><td nowrap align="right">${climateComfort(city.months[month-1]).toFixed(1)} / 10</td><td nowrap>${visaLabels[city.visa.code]}</td><td nowrap>${esc(city.reason)}</td></tr>`);
+  for (const [index,city] of cities.entries()) lines.push(`<tr><td nowrap>${index+1}. <a href="${siteOrigin}/cities/${city.slug}/?month=${month}">${esc(city.name.replace(/（[^）]*）/g,''))}</a> ${flag(city.countryCode)}</td><td nowrap align="right">${monthlyReference(city.budget,"CNY")}<br><small>≈${cost(city)}</small></td><td nowrap align="right">${climateComfort(city.months[month-1]).toFixed(1)} / 10</td><td nowrap>${visaLabels[city.visa.code]}</td><td nowrap>${esc(city.reason)}</td></tr>`);
   lines.push('</tbody>','</table>',END);
   const block=lines.join('\n');assertReaderCopy(block);return block;
 }
@@ -193,15 +213,20 @@ export async function generateSeasonalReadme({
     {start:NEEDS_START,end:NEEDS_END,block:renderNeedsBlock(catalog)},
   ]);
   assertReaderCopy(updated);
-  return {readmePath,original,updated};
+  const chartPath=resolve(webRoot,'../docs/images/nomads-climate.svg');
+  const svg=climateStrip(catalog,edition);
+  return {readmePath,original,updated,chartPath,svg};
 }
 async function main(args) {
   if (args.some(arg=>arg!=='--check') || args.length>1) throw new Error('用法：node scripts/update-seasonal-readme.mjs [--check]');
   const result=await generateSeasonalReadme();
+  const existingChart=await readFile(result.chartPath,'utf8').catch(error=>{if(error.code!=='ENOENT')throw error;return '';});
   if (args.includes('--check')) {
+    if(existingChart!==result.svg)throw Error('三城气温图已变化，请运行 npm run seasonal:readme。');
     if (result.original!==result.updated) throw new Error('README本月十城、国内推荐、需求分类或推荐区块与资料不一致，请运行 npm run seasonal:readme。');
     console.log('README十城、国内推荐、需求分类与推荐区块检查通过。');
   } else {
+    if(existingChart!==result.svg) await writeFile(result.chartPath,result.svg);
     if (result.original!==result.updated) await writeFile(result.readmePath,result.updated);
     console.log(`README已同步${SEASONAL_VIEW.id}十城、国内推荐、需求分类与推荐区块。`);
   }

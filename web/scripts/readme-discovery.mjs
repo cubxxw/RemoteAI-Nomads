@@ -1,3 +1,4 @@
+import {monthlyReference} from '../public/modules/budget-currency.js';
 import {climateComfort} from '../public/modules/places.js';
 import { KEYS, SEASONAL_VIEW, parseState, rankCities, esc } from '../public/modules/ranking.js';
 
@@ -11,7 +12,7 @@ export const NEED_COUNT = 3;
 
 const money = amount => '≈$' + Math.round(amount).toLocaleString('en-US');
 const cityName = city => city.name.replace(/（[^）]*）/g, '');
-const cityLink = city => `<a href="${origin}/cities/${city.slug}/">${esc(cityName(city))}</a>`;
+const cityLink = (city,month=SEASONAL_VIEW.month) => `<a href="${origin}/cities/${city.slug}/?month=${month}">${esc(cityName(city))}</a>`;
 const monthMean = (city, month) => city.months?.[month - 1]?.meanC;
 const temperature = (city, month) => Number.isFinite(monthMean(city, month)) ? Math.round(monthMean(city, month)) + '°C' : '—';
 const scored = city => Number.isFinite(city.score) && KEYS.every(key => Number.isFinite(city.scores?.[key]));
@@ -74,10 +75,10 @@ export function recommendedMonths(city) {
 export function renderDomesticBlock(catalog) {
   const group = domesticRecommendations(catalog);
   const month = SEASONAL_VIEW.month;
-  const lines = [DOMESTIC_START, '## 国内先看哪里', '', `已收录${group.total}座国内目的地，${group.scoredCount}座参与评分。用${month}月舒适度和默认权重排序。`, '',
+  const lines = [DOMESTIC_START, '## 国内先看哪里', '', `国内收录 ${group.total} 座城市，其中 ${group.scoredCount} 座有足够数据参与排名。`, '',
     `<table tabindex="0" aria-label="国内综合推荐，可横向滚动">`,
-    `<thead><tr><th scope="col" nowrap>城市</th><th scope="col" nowrap>历史月参考 / USD</th><th scope="col" nowrap>${month}月舒适度</th><th scope="col" nowrap>推荐月份</th></tr></thead>`, '<tbody>'];
-  for (const [i, city] of group.cities.entries()) lines.push(`<tr><td nowrap>${i+1}. ${cityLink(city)}</td><td nowrap align="right">${money(city.budget)}</td><td nowrap align="right">${climateComfort(city.months[month-1])?.toFixed(1)??'—'} / 10</td><td nowrap>${recommendedMonths(city)}</td></tr>`);
+    `<thead><tr><th scope="col" nowrap>城市</th><th scope="col" nowrap>历史月参考 / CNY</th><th scope="col" nowrap>${month}月舒适度</th><th scope="col" nowrap>推荐月份</th></tr></thead>`, '<tbody>'];
+  for (const [i, city] of group.cities.entries()) lines.push(`<tr><td nowrap>${i+1}. ${cityLink(city)}</td><td nowrap align="right">${monthlyReference(city.budget,"CNY")}</td><td nowrap align="right">${climateComfort(city.months[month-1])?.toFixed(1)??'—'} / 10</td><td nowrap>${recommendedMonths(city)}</td></tr>`);
   lines.push('</tbody>', '</table>', '', `[查看全部国内目的地 →](${group.url})`);
   if (group.other.length) {
     lines.push('', `也可以看${group.other.map(city => `${cityLink(city)}${Number.isFinite(monthMean(city,month)) ? '（'+temperature(city,month)+'）' : ''}`).join(' · ')}。气温取${month}月均温，这${group.other.length}座的月预算与评分还在补充。`);
@@ -94,12 +95,12 @@ function needDetail(city, view) {
 
 export function renderNeedsBlock(catalog) {
   const views = needRecommendations(catalog);
-  const lines = [NEEDS_START, '## 按你在意的选', '', `除1月避寒外，均取本期${SEASONAL_VIEW.month}月视角；每行列出对应条件的前三名。网络与安全用评分表示。手机可横滑表格。`, '',
+  const lines = [NEEDS_START, '## 按你在意的选', '', `除 1 月避寒外，各组均按 ${SEASONAL_VIEW.month} 月排序。网络与安全列的是历史评分。`, '',
     '<table tabindex="0" aria-label="按预算、签证、网络、安全与季节选城市，可横向滚动">',
     '<thead><tr><th scope="col" nowrap>你在意什么</th><th scope="col" nowrap>先看这3座</th></tr></thead>', '<tbody>'];
   for (const view of views) {
     const label=view.label.split(/＋| · /).map(esc).join('<br>');
-    lines.push(`<tr><th scope="row" nowrap>${label}<br><a href="${esc(view.url)}">查看${view.total}城 →</a></th><td nowrap>${view.cities.map(city => `${cityLink(city)} · ${esc(needDetail(city, view))}`).join('<br>')}</td></tr>`);
+    lines.push(`<tr><th scope="row" nowrap>${label}<br><a href="${esc(view.url)}">查看${view.total}城 →</a></th><td nowrap>${view.cities.map(city => `${cityLink(city,view.state.month)} · ${esc(needDetail(city, view))}`).join('<br>')}</td></tr>`);
   }
   lines.push('</tbody>', '</table>', NEEDS_END);
   return lines.join('\n');

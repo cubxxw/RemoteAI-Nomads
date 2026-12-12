@@ -1,3 +1,4 @@
+import {entryUnavailable} from '../../web/public/modules/recommendation-policy.js';
 import {tools} from './tools.js';
 import {latestCostObservations as latestCosts} from './cost-history.js';
 import {convertMeeting} from './meeting.js';
@@ -50,7 +51,7 @@ function summary(snapshot, city, months) {
     climate: climate(city, months), source_ids: city.source_ids,
     coverage: {city_price_observations: costs.length, climate_months: city.climate.length,
       workspace_quotes: snapshot.workspaces.filter(q => q.city_id === city.id).length},
-    recommendation: {eligible: !city.advisory, advisory: city.advisory,
+    recommendation: {eligible: !city.advisory && !entryUnavailable(city), entry_unavailable: entryUnavailable(city), advisory: city.advisory,
       review_scope: '已有提醒的排除范围；没有提醒不表示已完成安全审查'}};
 }
 
@@ -91,7 +92,9 @@ function find(snapshot, args, now, cityId) {
 
 function conversion(snapshot, amount, from, to, now) {
   if (from === to) return {amount, currency: to, rate: 1, date: null, stale: false, method: 'identity', source_id: null};
-  const dates = [...new Set(snapshot.fx.map(f => f.rate_date))].sort().reverse();
+  // A historical query must not see a later ECB fixing from the same seed.
+  const asOf = now.toISOString().slice(0,10);
+  const dates = [...new Set(snapshot.fx.map(f => f.rate_date))].filter(date=>date<=asOf).sort().reverse();
   for (const date of dates) {
     const base = from === 'EUR' ? {rate: 1} : snapshot.fx.find(f => f.base === 'EUR' && f.quote === from && f.rate_date === date);
     const quote = to === 'EUR' ? {rate: 1} : snapshot.fx.find(f => f.base === 'EUR' && f.quote === to && f.rate_date === date);

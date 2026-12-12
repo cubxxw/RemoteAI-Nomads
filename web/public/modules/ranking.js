@@ -2,15 +2,15 @@ import {withPlanMonth} from './trip-state.js';
 import {renderSeasonSummary} from './ranking-seasons.js';
 import {mountMarkup} from './site-path.js';
 import { cityMatchesQuery } from "./country-search.js";
-import {recommendationEligible} from './recommendation-policy.js';
+import {recommendationEligible,entryUnavailable} from './recommendation-policy.js';
 import {climateComfort,communityScore,comparableMetric} from './places.js';
-import {referenceBudgetIn} from './budget-currency.js';
+import {referenceBudgetIn,monthlyReference} from './budget-currency.js';
 // A dated editorial view; the underlying historical scores remain unchanged.
 export const SEASONAL_VIEW = {
-  id: '2026-12', month: 12, label: '12月出发建议', reviewedAt: '2026-12-01',
+  id: '2026-12', month: 12, label: '12月出发建议', reviewedAt: '2026-12-12',
   guideSlug: 'december-chiang-mai-penang-xiamen',
   excludedCountries: ['JP'],
-  note: '本期另按赴日提醒及通行条件筛选；暂勿前往范围始终排除。大陆普通护照参考，非全目录风险审查。',
+  note: '仅看原资料推荐本月出发的城市，另按赴日提醒筛选。入境条件以大陆普通护照为例，出发前请复核。',
   methodology: 'https://github.com/cubxxw/RemoteAI-Nomads/blob/main/guides/seasonal-2026-12.md',
 };
 export const KEYS = [
@@ -207,7 +207,7 @@ export function rankCities(cities, state, date = new Date()) {
     if (state.region && city.region !== state.region) continue;
     if (state.country && city.countryCode !== state.country) continue;
     if (state.abroad && (!city.countryCode || ['CN','HK','MO','TW'].includes(city.countryCode))) continue;
-    if (state.season === SEASONAL_VIEW.id && state.month === SEASONAL_VIEW.month && (SEASONAL_VIEW.excludedCountries.includes(city.countryCode) || city.visa.code === "unavailable")) continue;
+    if (state.season === SEASONAL_VIEW.id && state.month === SEASONAL_VIEW.month && SEASONAL_VIEW.excludedCountries.includes(city.countryCode)) continue;
     if (state.budget && (city.budget === null || referenceBudgetIn(city.budget,state.budgetCurrency) > state.budget))
       continue;
     if (state.visa && city.visa.code !== state.visa) continue;
@@ -251,6 +251,25 @@ export const flag = (code) =>
     : "";
 export const money = (v) =>
   v === null ? "—" : "$" + Math.round(v).toLocaleString("en-US");
+// Search still provides direct access to the record, without a rank or score.
+export function directoryMatches(cities,state) {
+  const query=state.q?.normalize('NFKC').trim().toLocaleLowerCase();
+  if (!query && !state.country) return '';
+  const matches=cities.filter(city=>entryUnavailable(city)
+    && (!query || cityMatchesQuery(city,query))
+    && (!state.country || city.countryCode===state.country)
+    && (!state.region || city.region===state.region)
+    && !(state.abroad && ['CN','HK','MO','TW'].includes(city.countryCode)));
+  if (!matches.length) return '';
+  const links=matches.map(city=>`<a href="${esc(withPlanMonth('/cities/'+encodeURIComponent(city.slug)+'/',state.month))}">${esc(city.name)}</a>`);
+  return mountMarkup(`<p>以下城市的入境资料标为“目前不可达”，可查阅档案，暂不参与排名。</p>${links.join(' · ')}`);
+}
+export function rowReason(city,month) {
+  const tip=city.editionTip;
+  if (!tip || tip.id!==SEASONAL_VIEW.id || month!==SEASONAL_VIEW.month) return esc(city.why);
+  const url=withPlanMonth('/cities/'+encodeURIComponent(city.slug)+'/',month)+'#seasonal-note-title-'+tip.id;
+  return mountMarkup(`<a class="rank-field-note" href="${esc(url)}"><span>${esc(tip.id)}</span> ${esc(tip.text)} ›</a>`);
+}
 export function renderRow(c, state) {
   const month = displayMonth(state);
   const mean = c.months[month - 1]?.meanC;
@@ -261,8 +280,8 @@ export function renderRow(c, state) {
   return mountMarkup(`<article class="ranking-row" data-city="${esc(c.slug)}" data-score="${c.score ?? ""}" aria-label="${c.rank ? "第" + c.rank + "名，" : ""}${esc(c.name)}" tabindex="-1">
  <span class="rank-number" role="img" aria-label="${c.rank ? "第" + c.rank + "名" : "资料待补"}"><span class="rank-digit" aria-hidden="true">${c.rank ?? "—"}</span></span>
  <a class="rank-photo" href="${esc(withPlanMonth('/cities/'+encodeURIComponent(c.slug)+'/',state.month))}" tabindex="-1" aria-hidden="true">${c.photo ? `<img src="${esc(c.photo)}" alt="" width="960" height="641" loading="lazy" decoding="async" data-photo-label="${esc(c.name)}">` : `<span>${esc(c.name.slice(0, 1))}</span>`}</a>
- <div class="rank-identity"><a class="rank-city-link" href="${esc(withPlanMonth('/cities/'+encodeURIComponent(c.slug)+'/',state.month))}"><strong>${esc(c.name)}</strong></a><span class="rank-english"><span class="rank-city-name-en">${esc(c.nameEn)}</span><span class="rank-country-separator" aria-hidden="true">·</span><a class="rank-country-link" href="${esc(withPlanMonth('/countries/'+c.countryCode.toLowerCase()+'/',state.month))}" aria-label="查看${esc(c.country)}的城市"><span class="country-flag" role="img" aria-label="${esc(c.country)}旗帜">${["TW", "XK"].includes(c.countryCode) ? `<img src="/flags/${c.countryCode.toLowerCase()}.svg" alt="" width="16" height="12">` : flag(c.countryCode)}</span><span>${esc(c.country)}</span></a></span><p title="${esc(c.why)}">${esc(c.why)}</p><span class="mobile-visa" title="${esc(c.visa.detail)}">${esc(c.visa.label)} · 旧资料</span></div>
- <div class="rank-metric cost-cell"><span class="metric-mobile-label">月花费</span><strong title="历史估算；${esc(c.budgetBasis)}">${c.budget === null ? "—" : "≈" + money(c.budget)}</strong><small>USD / 月</small></div>
+ <div class="rank-identity"><a class="rank-city-link" href="${esc(withPlanMonth('/cities/'+encodeURIComponent(c.slug)+'/',state.month))}"><strong>${esc(c.name)}</strong></a><span class="rank-english"><span class="rank-city-name-en">${esc(c.nameEn)}</span><span class="rank-country-separator" aria-hidden="true">·</span><a class="rank-country-link" href="${esc(withPlanMonth('/countries/'+c.countryCode.toLowerCase()+'/',state.month))}" aria-label="查看${esc(c.country)}的城市"><span class="country-flag" role="img" aria-label="${esc(c.country)}旗帜">${["TW", "XK"].includes(c.countryCode) ? `<img src="/flags/${c.countryCode.toLowerCase()}.svg" alt="" width="16" height="12">` : flag(c.countryCode)}</span><span>${esc(c.country)}</span></a></span><p class="rank-reason">${rowReason(c,month)}</p><span class="mobile-visa" title="${esc(c.visa.detail)}">${esc(c.visa.label)} · 旧资料</span></div>
+ <div class="rank-metric cost-cell"><span class="metric-mobile-label">月花费</span><strong title="历史估算；${esc(c.budgetBasis)}">${monthlyReference(c.budget,state.budgetCurrency)}</strong><small>${state.budgetCurrency==="CNY"?"CNY":"USD"} / 月</small></div>
  <div class="rank-metric safety-cell"><span class="metric-mobile-label">安全</span><strong>${n(c.scores.safety)}</strong>${bar(c.scores.safety)}</div>
  <div class="rank-metric climate-cell"><span class="metric-mobile-label">${month}月舒适度</span><strong title="${month}月舒适度 /10；按历史气温、高温与雨量估算；均温${Number.isFinite(mean)?Math.round(mean)+'°C':'待补'}">${n(comfort)}</strong><small>${month}月舒适度</small></div>
  <div class="rank-metric internet-cell"><span class="metric-mobile-label">网络</span><strong title="旧资料网络评分；不是房间实测 Mbps">${n(c.scores.internet)}</strong>${bar(c.scores.internet)}</div>
@@ -298,6 +317,7 @@ export function advantages(a, b,month=currentMonth()) {
     .map((k) => LABELS[k]);
 }
 export function comparisonFitText(city,other,month=currentMonth()) {
+  if(entryUnavailable(city))return '原入境资料标为目前不可达，保留资料供查询。';
   if(!recommendationEligible(city))return '已有官方暂勿前往提醒，暂不作为出发推荐。';
   const strengths=advantages(city,other,month);
   if(strengths.length)return `更适合看重${strengths.join('和')}的人。`;
@@ -309,6 +329,13 @@ export function comparisonFitText(city,other,month=currentMonth()) {
 export function packRankingData(cities) {
   return cities.map((c) => ({
     ...c,
+    // Keep the counts used in scoring. Collection endpoints and grid metadata
+    // remain available in the full public catalog and the city detail page.
+    ...(c.communityPlaces && {communityPlaces:{
+      coworking:c.communityPlaces.coworking,
+      cafes:c.communityPlaces.cafes,
+      checkedAt:c.communityPlaces.checkedAt,
+    }}),
     months: c.months.map((m) => [
       m.status === "recommended" ? 1 : m.status === "caution" ? -1 : 0,
       m.meanC,
