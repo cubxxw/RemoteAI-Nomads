@@ -1,3 +1,4 @@
+import {PUBLIC_SNAPSHOT_DATE} from './catalog-snapshot.js';
 import {travelAdvisory,recommendationEligible,entryUnavailable,RECOMMENDATION_POLICY_URL} from '../public/modules/recommendation-policy.js';
 import { loadRankings } from "./rank-pages.js";
 import { readCityCosts, readFxRate } from "./cost-data.js";
@@ -840,7 +841,8 @@ export async function executeNomadTool(env, name, args) {
       photos: all.filter((c) => c.photo).length,
       scope:
         "250个标准目录地区+8个保留历史地区；不等于所有国家每个城市均有资料",
-      snapshot_date: "2026-10-17",
+      snapshot_date: PUBLIC_SNAPSHOT_DATE,
+      snapshot_scope: "公开快照发布日期。价格、气候和入境资料分别保留采样或核对日期。",
     };
   }
   if (name === "get_method")

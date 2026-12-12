@@ -319,6 +319,8 @@ function syncControls(editingBudget=false) {
     const match = KEYS.every(key => state.weights[key] === preset.weights[key]) && (!preset.month || state.month === preset.month) && (preset.warm ? state.warm && !state.visa : !state.warm) && (preset.visa ? state.visa === preset.visa : !state.visa);
     button.classList.toggle('selected',match);button.setAttribute('aria-pressed',String(match));
   });
+  const mobilePreset = root.querySelector('#rank-preset');
+  if (mobilePreset) mobilePreset.value = root.querySelector('[data-preset][aria-pressed="true"]')?.dataset.preset || '';
   document.querySelector('#view-sort').textContent = viewLabel(state);
   document.querySelector('.ranking-columns span:nth-last-child(2)').textContent = isDefault(state.weights) ? '综合分' : '自定义分';
   document.querySelector('#weights-result').value = ranked.length + ' 座城市';
@@ -412,6 +414,7 @@ search.addEventListener('compositionend', () => { composing = false;updateSearch
 search.addEventListener('input', event => { if (!composing && !event.isComposing) updateSearch(); });
 search.addEventListener('blur', finishSearch);
 document.querySelector('#ranking-search-form').addEventListener('submit', event => { event.preventDefault();finishSearch();commit(searchHistory);render(); });
+root.querySelector('#rank-preset')?.addEventListener('change', event => applyPreset(event.target.value));
 function applyPreset(key) {
   const preset = UI_PRESETS[key];if (!preset) return;
   change(() => { state.weights = {...preset.weights};state.warm = !!preset.warm;state.visa = preset.visa || '';applyRankingFilter(state,'month',preset.month || state.month); });

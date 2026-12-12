@@ -28,6 +28,21 @@
 #ranking-root .rank-preset-viewport{min-width:0;flex:1;position:relative}
 #ranking-root .preset-row{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-inline:contain;padding:0;margin:0;border:0;min-width:0;scroll-padding-inline:8px}
 #ranking-root .preset-row::-webkit-scrollbar{display:none}
+#ranking-root #rank-preset{display:none}
+/* The toolbar keeps the assistant reachable without covering card actions. */
+@media(max-width:1300px){
+  body:has(#ranking-root .agent-launch) #companion-launcher{display:none}
+}
+@media(max-width:700px){
+  #ranking-root .rank-preset-viewport .preset-row{display:none}
+  #ranking-root #rank-preset{
+    display:block;width:fit-content;max-width:100%;min-height:40px;padding:4px 10px;
+    background:var(--green-soft,#f4eee6);color:var(--ink-1);font-size:13px;font-weight:500;
+    line-height:1.4;border:1px solid var(--line);border-radius:8px;cursor:pointer;
+  }
+  #ranking-root #entry-filters-toggle{font-size:13px;padding-inline:8px}
+}
+
 #ranking-root .preset-chip{padding:4px 14px;flex-shrink:0;border:0;min-height:36px}
 #ranking-root .preset-chip:before{content:"";position:absolute;inset:-4px 0}
 #ranking-root .preset-row[data-overflow="true"]{mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent)}
@@ -318,3 +333,12 @@
 
 #ranking-root .rank-month-context{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;padding:8px 0;color:var(--ink-3,var(--muted));font-size:13px}
 #ranking-root .rank-month-context p{margin:0}
+
+@media(max-width:360px){
+  #ranking-root #rank-search{padding-inline:36px 4px}
+  #ranking-root #rank-search::placeholder{font-size:14px}
+  #ranking-root .rank-toolbar-actions .agent-launch>span{display:none}
+  #ranking-root .rank-toolbar-actions .agent-launch>svg{display:block}
+  #ranking-root .rank-toolbar-actions .agent-launch{width:44px;min-width:44px}
+  #ranking-root #entry-filters-toggle{padding-inline:4px}
+}
