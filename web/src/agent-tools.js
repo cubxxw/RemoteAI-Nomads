@@ -1,4 +1,4 @@
-import {travelAdvisory,recommendationEligible,RECOMMENDATION_POLICY_URL} from '../public/modules/recommendation-policy.js';
+import {travelAdvisory,recommendationEligible,entryUnavailable,RECOMMENDATION_POLICY_URL} from '../public/modules/recommendation-policy.js';
 import { loadRankings } from "./rank-pages.js";
 import { readCityCosts, readFxRate } from "./cost-data.js";
 import {regionalCoverage} from './regional-data.js';
@@ -295,7 +295,7 @@ const one = async (db, sql, args = []) =>
     .bind(...args)
     .first();
 const brief = (c) => ({
-  recommendation: {eligible:recommendationEligible(c),review_scope:"已核读提醒的排除规则；入榜不等于安全保证",advisory:travelAdvisory(c)},
+  recommendation: {eligible:recommendationEligible(c),entry_unavailable:entryUnavailable(c),review_scope:"按已核读提醒和原入境标签排除，入榜不等于安全保证",advisory:travelAdvisory(c)},
   slug: c.slug,
   name: c.name,
   name_en: c.nameEn,
@@ -438,7 +438,8 @@ export async function executeNomadTool(env, name, args) {
       returned_count:cities.length,
       result_scope:'matched是筛选命中数；returned_count是受limit截取的返回数，两者都不是全国实际城市总数',
       cities,
-      excluded_for_travel_advisory: scoped.filter(c=>!recommendationEligible(c)).map(c=>({slug:c.slug,name:c.name,advisory:travelAdvisory(c)})),
+      excluded_for_entry_label: scoped.filter(entryUnavailable).map(c=>c.slug),
+      excluded_for_travel_advisory: scoped.filter(travelAdvisory).map(c=>({slug:c.slug,name:c.name,advisory:travelAdvisory(c)})),
       advisory_scope: '已核读提醒的目录排除项；不是当前条件下全部未命中城市，也不等于其余城市都已安全核查',
       climate_at_month: selectedMonth
         ? filtered.slice(0, args.limit || 5).map((c) => ({
@@ -831,7 +832,8 @@ export async function executeNomadTool(env, name, args) {
       recommendable_complete_scores: scored.filter(c=>KEYS.every(key=>Number.isFinite(scoringValues(c,c.scoreMonth)[key]))).length,
       score_coverage_scope:'complete_scores为历史六项齐备记录；recommendable_scored_cities包含注明气候或生活待补的评分，recommendable_complete_scores只统计新指标齐备且可推荐的城市',
       osm_places_cities: all.filter(c=>c.communityPlaces).length,
-      excluded_for_travel_advisory: all.filter(c=>!recommendationEligible(c)).length,
+      excluded_for_entry_label: all.filter(entryUnavailable).length,
+      excluded_for_travel_advisory: all.filter(travelAdvisory).length,
       locations: all.filter((c) => c.lat !== null).length,
       climate_cities: all.filter((c) => c.months.some((m) => m.meanC !== null))
         .length,

@@ -16,4 +16,6 @@ export function travelAdvisory(city) {
   const code=city.countryCode||city.country_id;
   return REVIEWED_ADVISORIES.find(advisory=>advisory.countryCode===code&&(advisory.scope==='country'||advisory.citySlugs.includes(city.slug)))||null;
 }
-export const recommendationEligible = city => !travelAdvisory(city);
+// An unavailable entry label is a directory flag, not a government advisory.
+export const entryUnavailable = city => city.visa?.code === 'unavailable';
+export const recommendationEligible = city => !travelAdvisory(city) && !entryUnavailable(city);

@@ -4,7 +4,8 @@ import {installRankingSeasons,renderSeasonSummary} from './ranking-seasons.js';
 import {rankingShare,cityShare} from './share-model.js';
 import {withPlanMonth,TRIP_MONTH_KEY} from './trip-state.js';
 import {sitePath} from './site-path.js';
-import {scoreLabel} from './ranking.js';
+import {monthlyReference} from './budget-currency.js';
+import {scoreLabel,directoryMatches,rowReason} from './ranking.js';
 import {climateComfort} from './places.js';
 import {
   unpackRankingData,
@@ -125,6 +126,10 @@ function render(initial = false,editingBudget=false) {
       pool.set(c.slug, el);
     } else {
       rankNumber(el, c.rank);
+      const price = el.querySelector('.cost-cell strong');
+      const formatted = monthlyReference(c.budget, state.budgetCurrency);
+      if (price.textContent !== formatted) price.textContent = formatted;
+      el.querySelector('.cost-cell small').textContent = state.budgetCurrency + ' / 月';
       el.dataset.score = c.score ?? "";
       el.setAttribute(
         "aria-label",
@@ -140,6 +145,10 @@ function render(initial = false,editingBudget=false) {
       el.querySelector(".climate-cell small").textContent = month + "月舒适度";
       el.querySelector(".climate-cell .metric-mobile-label").textContent =
         month + "月舒适度";
+      if (c.editionTip && el.dataset.tipMonth !== String(month)) {
+        el.querySelector('.rank-reason').innerHTML = rowReason(c,month);
+        el.dataset.tipMonth=String(month);
+      }
       el.querySelector('.rank-season').outerHTML=renderSeasonSummary(c,month);
     }
     el.querySelector(".rank-score small").textContent =
@@ -276,6 +285,13 @@ function renderWeightPreview() {
 }
 function syncControls(editingBudget=false) {
   // The introduction is fixed before first paint, not by subsequent filters.
+  const directory = root.querySelector('#ranking-directory');
+  if (directory) {
+    const html = directoryMatches(data,state);
+    if (directory.innerHTML !== html) directory.innerHTML = html;
+  }
+  const source = root.querySelector('#rank-cny-source');
+  if (source) source.hidden = state.budgetCurrency !== 'CNY';
   const seasonNote = document.querySelector('#rank-season-note');if (seasonNote) seasonNote.hidden = state.season !== SEASONAL_VIEW.id;
   for (const filter of quickFilters(state)) { const button=root.querySelector(`[data-quick-filter="${filter.key}"]`);button.classList.toggle('selected',filter.selected);button.setAttribute('aria-pressed',String(filter.selected));if(filter.detail)button.querySelector('span').textContent=filter.detail; }
   renderWeightPreview();
@@ -437,11 +453,16 @@ budgetInput.addEventListener('input',()=>{
   state.budget=budgetInput.value?Number(budgetInput.value):null;state.limit=40;
   render(false,true);commit(budgetGesture);budgetGesture=true;
 });
-filterPopover.addEventListener('change', event => {
+root.addEventListener('change', event => {
   const input = event.target.closest('[data-filter-input]');
   if (input) {
     if(input.dataset.filterInput==='budget')return;
-    change(() => { const key = input.dataset.filterInput;applyRankingFilter(state,key,key === 'month' || key === 'budget' ? (input.value ? Number(input.value) : null) : input.value); });
+    const key = input.dataset.filterInput;
+    const requested = input.value;
+    change(() => applyRankingFilter(state,key,key === 'month' ? (requested ? Number(requested) : null) : requested));
+    if (key === 'budgetCurrency' && state.budgetCurrency !== requested) {
+      notify('换算后超出可输入范围，请先调整预算。');
+    }
   }
   positionFilters();
 });

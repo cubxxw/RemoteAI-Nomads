@@ -19,7 +19,7 @@ test('the dated departure view excludes reviewed travel concerns without changin
  const ordinary=city('base'),japan={...city('fukuoka'),countryCode:'JP'},taipei={...city('taipei'),visa:{code:'unavailable',label:'条件待核'}},visaRequired={...city('munich'),countryCode:'DE',visa:{code:'visa_required',label:'需签证'}};
  const data=[ordinary,japan,taipei,visaRequired];for(const item of data)item.months[SEASONAL_VIEW.month-1].status='recommended';
  const raw=JSON.parse(JSON.stringify(data));
- const regular=parseState(new URL(`https://nomads.test/?month=${SEASONAL_VIEW.month}`));assert.equal(rankCities(data,regular).length,4);
+ const regular=parseState(new URL(`https://nomads.test/?month=${SEASONAL_VIEW.month}`));assert.deepEqual(rankCities(data,regular).map(c=>c.slug),['base','fukuoka','munich']);
  const selected=parseState(new URL(`https://nomads.test/?month=${SEASONAL_VIEW.month}&season=${SEASONAL_VIEW.id}`));
  assert.deepEqual(rankCities(data,selected).map(c=>c.slug),['base','munich']);
  assert.deepEqual(data,raw);assert.equal(customScore(japan,DEFAULT_WEIGHTS),customScore(ordinary,DEFAULT_WEIGHTS));
