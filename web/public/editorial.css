@@ -184,7 +184,7 @@ html[data-ranking-intro="compact"] #ranking-root .rank-hero :is(.rank-hero-scene
   #ranking-root .rank-hero-scene::after { background: linear-gradient(90deg, rgba(12,29,26,.87), rgba(12,29,26,.55) 75%, rgba(12,29,26,.36)); }
   #ranking-root .rank-hero-kicker { font-size: 12px; margin-bottom: 13px; }
   #ranking-root .rank-hero h1 { font-size: clamp(25px, 7.4vw, 34px); }
-  #ranking-root .rank-hero-lede { max-width: 23em; margin-top: 8px; font-size: 14px; }
+  #ranking-root .rank-hero-lede { max-width: 23em; margin-top: 8px; font-size: 14px; text-wrap: balance; }
   #ranking-root .rank-hero-actions { margin-top: 12px; gap: 6px 16px; }
   #ranking-root .rank-hero a.rank-hero-cta { padding: 0 14px; }
   #ranking-root .rank-hero a.rank-cover-story { position: static; margin-top: 10px; padding: 0; font-size: 13px; border-radius: 0; border-top: 1px solid #fffc; background: none; }

@@ -1,3 +1,4 @@
+import {PUBLIC_SNAPSHOT_DATE} from '../src/catalog-snapshot.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile} from 'node:fs/promises';
@@ -66,6 +67,8 @@ test('CNY monthly amounts agree across the chart, the site and the share card',(
 });
 test('the ECB delta round-trips the public seed and is safe to repeat',async()=>{
   const seed=JSON.parse(gunzipSync(await fixture('../data/public-catalog.json.gz')));
+  assert.equal(PUBLIC_SNAPSHOT_DATE,seed.snapshot_date);
+  assert.ok(render('').includes('公开快照 '+seed.snapshot_date.replaceAll('-','.')+' · 花费为历史参考'));
   const saved=seed.tables.find(t=>t.name==='fx_rates').rows;
   const latest=saved.filter(row=>row[4]==='2026-12-11');
   assert.equal(latest.length,29);
@@ -82,4 +85,16 @@ test('the ECB delta round-trips the public seed and is safe to repeat',async()=>
     const rate=key=>latest.find(row=>row[2]===key)[3];
     assert.equal(RANKING_FX.cnyPerUSD,rate('CNY')/rate('USD'));
   }finally{db.close();}
+});
+
+test('mobile and desktop show the same sorting presets, including stored and custom views',()=>{
+  for(const [query,selected] of [['','default'],['?preset=budget','budget'],['?preset=internet','internet'],['?w=100,0,0,0,0,0','']]){
+    const html=render(query);
+    const select=html.match(/<select id="rank-preset"[^>]*>(.*?)<\/select>/s)?.[1];
+    assert.ok(select);
+    const keys=Array.from(html.matchAll(/data-preset="([^"]+)"/g),m=>m[1]);
+    assert.deepEqual(Array.from(select.matchAll(/value="([^"]+)"/g),m=>m[1]),keys);
+    assert.equal(keys.length,5);
+    assert.equal(select.match(/value="([^"]*)"(?: disabled)? selected/)?.[1],selected);
+  }
 });
