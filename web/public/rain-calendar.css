@@ -1,0 +1,156 @@
+@font-face{font-family:Inter;src:url(fonts/InterVariable.woff2) format("woff2");font-display:swap}
+:root{
+  --ink:#211e19;--muted:#635d53;--brown:#5d3000;--line:#dcd6ca;
+  --paper:#faf8f6;--green:#164c40;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;
+  font-family:Inter,"PingFang SC","Noto Sans CJK SC",sans-serif;
+  background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;
+  scroll-padding-top:18px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,blockquote{margin:0}
+main{width:min(1100px,92%);margin:auto;position:relative;padding-bottom:48px}
+a{color:var(--brown);text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#b9a28e}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid #9e5316;outline-offset:3px}
+.mast,.mast a,.intro>p:first-child,.rain-controls,.rain-pair,.rain-threshold,.rain-legend,.rain-metrics,.rain-result,.shortcuts,.queries{display:flex;align-items:center}
+.mast{min-height:73px;gap:24px;border-bottom:1px solid var(--line);font-size:14px}
+.mast a{text-decoration:none;min-height:44px}
+.mast a:first-child{color:var(--ink);font-size:17px;letter-spacing:-.04em;gap:4px}
+.mast img{margin-right:5px}
+.mast b{font-weight:600}
+main .share-page-toolbar,main .share-page-toolbar.share-inline{margin:0;padding:0;position:absolute;right:0;top:14px;font-size:14px}
+.intro{padding:44px 0 28px}
+.intro>p:first-child,.folio{gap:20px;font-size:14px;font-weight:500;letter-spacing:.09em;color:var(--brown)}
+.intro>p:first-child span,.folio span{display:flex;align-items:center;gap:20px}
+.intro>p:first-child span:before,.folio span:before{content:"";width:44px;height:1px;background:#bf995f}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.35;text-wrap:balance}
+h1{margin:12px 0;font-size:clamp(31px,3.45vw,48px);letter-spacing:.01em}
+.intro>p:nth-of-type(2){font-size:17px;color:var(--muted);line-height:1.85}
+.intro b{white-space:nowrap;color:var(--green);font-weight:600}
+#calendar{background:#e6eee7;padding:26px 32px 22px;border-radius:14px;color:#193a32}
+#calendar:focus{outline:none}
+.rain-controls,.rain-metrics,.rain-result{justify-content:space-between;gap:12px}
+.rain-pair,.rain-threshold{gap:8px;font-size:14px}
+.rain-pair{gap:12px}
+#calendar button,#calendar select{
+  min-height:44px;cursor:pointer;font:inherit;font-weight:500;color:var(--brown);
+  border:0;background:transparent;border-radius:7px;padding:0 12px;
+}
+#calendar select{min-width:120px;background:#fffdf8;font-size:16px;border:1px solid #c9cec3}
+#calendar button:hover{background:#d6e2d8}
+#calendar button[aria-pressed=true]{color:#fffdf8;background:var(--brown)}
+.rain-threshold button{white-space:nowrap}
+.rain-months{display:grid;grid-template-columns:repeat(12,1fr);font-size:14px;margin:16px 0 26px;border-bottom:1px solid #bccfc0;padding-bottom:12px;gap:3px}
+#calendar .rain-months button{padding:0}
+.rain-panels{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.rain-city{min-width:0}
+.rain-metrics{align-items:flex-end;margin-bottom:18px}
+.rain-metrics h3{font:600 28px/1.3 var(--serif)}
+.rain-metrics h3 a{color:inherit;text-decoration:none}
+.rain-metrics h3 a:hover{text-decoration:underline}
+.rain-metrics p,.rain-note,.rain-legend{font-size:14px;line-height:1.6;color:#415b50}
+.rain-metrics p{margin-top:5px}
+.rain-metrics strong{font-size:clamp(40px,4.4vw,60px);line-height:1.1;font-weight:500;letter-spacing:-.045em;white-space:nowrap}
+.rain-metrics small{font-size:15px;letter-spacing:0;font-weight:400}
+.rain-year,.rain-days{display:grid;align-items:center;gap:10px}
+.rain-year{grid-template-columns:2.7em 1fr 3em;margin:6px 0;font-size:13px}
+.rain-year b{font-weight:500;text-align:right}
+.rain-days{grid-template-columns:repeat(31,1fr);gap:3px}
+#calendar i{display:block;height:22px;border-radius:2px}
+.drop-0{background:#c4d4c9}
+.drop-1{background:#42978a}
+.drop-2{background:#0d483e}
+[data-mm="10"] .drop-1{background:#c4d4c9;border-bottom:4px solid #42978a}
+.rain-result{font-size:15px;line-height:1.7;border-top:1px solid #bccfc0;padding-top:16px;margin-top:22px;font-weight:500}
+.rain-result a{white-space:nowrap}
+.rain-dates summary{width:fit-content;margin:0;font-size:14px;line-height:44px}
+.rain-dates>div{display:grid;grid-template-columns:1fr 1fr;gap:0 6%;font-size:14px;line-height:1.7}
+.rain-dates h3{font-size:15px;margin:0;padding-top:12px;border-top:1px solid #bccfc0}
+.rain-dates dl{display:grid;grid-template-columns:8em 1fr;gap:4px 8px;margin:6px 0 16px}
+.rain-dates dt{color:#415b50}
+.rain-dates dd{margin:0;overflow-wrap:anywhere}
+.rain-legend{gap:22px;margin:2px 0 4px;flex-wrap:wrap}
+.rain-legend span{display:inline-flex;align-items:center;gap:6px}
+#calendar .rain-legend i{width:12px;height:12px}
+.shortcuts,.queries{flex-wrap:wrap;gap:0 24px}
+.shortcuts{font-size:14px;margin:10px 0 32px;color:var(--muted)}
+.shortcuts a,.queries a{display:inline-flex;align-items:center;min-height:44px}
+.chapter{display:grid;grid-template-columns:21% minmax(0,740px);padding:44px 0 52px;border-top:1px solid var(--line)}
+.folio{display:flex;align-items:baseline;gap:12px;padding-top:10px}
+.folio span{gap:12px}
+.folio span:before{width:26px}
+.prose{font-size:17px;line-height:1.97;overflow-wrap:anywhere}
+h2{font-size:clamp(25px,2.6vw,34px)}
+.prose p{margin-top:18px}
+.prose h3{font-size:20px;font-weight:600;margin-top:28px}
+.prose b{font-weight:600}
+.reversal{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:28px 0}
+.reversal a{border-top:1px solid var(--line);padding-top:8px;font-size:15px;text-decoration:none}
+.reversal a:hover strong{text-decoration:underline}
+.reversal span{display:grid;grid-template-columns:2.5em 1fr 3em;gap:10px;align-items:center;text-align:right;color:var(--green);margin-top:6px}
+.reversal i{background:#dce5d9}
+.reversal i b{display:block;height:10px;background:#308477}
+.desks section{display:grid;grid-template-columns:5em 1fr;padding:10px 0 24px;border-bottom:1px solid var(--line)}
+.desks section h3{grid-column:1;margin-top:15px;color:var(--brown)}
+.desks section p{grid-column:2}
+blockquote{padding:18px 24px;border-left:3px solid #a5743e;background:#f2ece3;margin:24px 0}
+summary{cursor:pointer;min-height:44px;font-size:16px;margin-top:18px;color:var(--brown)}
+main .guide-runtime-cities{margin:0}
+@media(max-width:900px){
+  #calendar{padding:22px}
+  .rain-panels{gap:4%}
+  .rain-days{gap:2px}
+  .rain-metrics p{font-size:12px}
+  .chapter{grid-template-columns:20% 1fr}
+}
+@media(max-width:740px){
+  main{width:calc(100% - 32px)}
+  .mast{min-height:64px;gap:16px;font-size:13px}
+  .mast a:first-child{font-size:15px}
+  main .share-page-toolbar{top:10px}
+  .mast img{width:22px;margin-right:2px}
+  .intro{padding:24px 0 18px}
+  .intro h1{max-width:13em;text-wrap:pretty}
+  h1{font-size:clamp(25px,6.8vw,32px);margin:9px 0}
+  .intro>p:nth-of-type(2){font-size:15px;line-height:1.7}
+  .intro>p:first-child{font-size:12px}
+  #calendar{padding:14px 16px 18px;border-radius:10px}
+  .rain-controls{align-items:stretch;gap:6px;flex-direction:column}
+  .rain-pair{display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+  #calendar select{min-width:0;padding:0 8px}
+  .rain-threshold{justify-content:space-between;gap:4px}
+  .rain-months{grid-template-columns:repeat(6,1fr);margin:2px 0 14px;padding:0 0 8px}
+  .rain-panels{grid-template-columns:1fr;gap:14px}
+  .rain-dates>div{grid-template-columns:1fr}
+  .rain-metrics{margin-bottom:8px;gap:6px}
+  .rain-metrics h3{font-size:22px}
+  .rain-metrics p{margin-top:2px}
+  .rain-metrics strong{font-size:38px}
+  .rain-metrics small{font-size:13px}
+  .rain-year{gap:6px;margin:4px 0;font-size:12px}
+  #calendar .rain-days i{height:17px}
+  .rain-result{display:block;font-size:14px;margin-top:12px;padding-top:12px}
+  .rain-result a{display:inline-flex;align-items:center;min-height:44px}
+  .rain-legend,.rain-note{font-size:12px}
+  .rain-legend{gap:8px 12px;margin-top:0}
+  .rain-legend span{gap:4px}
+  .shortcuts{gap:0 16px;margin:8px 0 22px}
+  .chapter{display:block;padding:26px 0 32px}
+  .folio{margin-bottom:12px;padding:0}
+  .prose{font-size:16px;line-height:1.87}
+  .desks section{display:block;padding-top:0}
+  .reversal{grid-template-columns:1fr;gap:16px}
+  .prose p{margin-top:14px}
+}
+@media(max-width:360px){
+ .mast{gap:9px}
+ .mast a:first-child{font-size:14px}
+ main .site-share{padding:6px 9px}
+ .rain-metrics strong{font-size:32px}
+ .rain-metrics p{max-width:11em;text-wrap:balance}
+ #calendar{padding-inline:12px}
+ .rain-days{gap:1px}
+ .rain-legend{gap:6px}
+}
+@media print{[data-controls],.shortcuts,.mast{display:none}#calendar{print-color-adjust:exact}.chapter{display:block}}

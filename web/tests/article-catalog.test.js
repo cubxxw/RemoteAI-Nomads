@@ -31,11 +31,11 @@ async function sandbox(t, {copySources = false} = {}) {
 }
 
 test('published articles associate with exact cities and both sides of multi-city comparisons', () => {
-  assert.deepEqual(slugList(articlesForCity('chiang-mai')), ['chiang-mai-monthly-budget', 'chiang-mai-vs-penang', 'chiang-mai-vs-da-nang', 'november-nomad-destinations', 'monthly-budget-5000', 'beijing-time-remote-work', 'chinese-passport-long-stay']);
-  assert.deepEqual(slugList(articlesForCity('penang')), ['penang-monthly-budget', 'chiang-mai-vs-penang', 'november-nomad-destinations', 'beijing-time-remote-work', 'chinese-passport-long-stay']);
-  assert.deepEqual(slugList(articlesForCity('da-nang')), ['chiang-mai-vs-da-nang', 'november-nomad-destinations', 'da-nang-monthly-budget', 'monthly-apartment-utilities']);
-  assert.deepEqual(slugList(articlesForCity('kuala-lumpur')), ['kuala-lumpur-monthly-budget', 'beijing-time-remote-work', 'chinese-passport-long-stay', 'two-person-monthly-budget', 'de-rantau-sabah-scope', 'monthly-apartment-utilities']);
-  assert.deepEqual(slugList(articlesForCity('dali')), ['dali-monthly-budget', 'november-nomad-destinations', 'monthly-budget-5000', 'beijing-time-remote-work']);
+  assert.deepEqual(slugList(articlesForCity('chiang-mai')), ['chiang-mai-monthly-budget', 'rain-calendar', 'chiang-mai-vs-penang', 'chiang-mai-vs-da-nang', 'november-nomad-destinations', 'monthly-budget-5000', 'beijing-time-remote-work', 'chinese-passport-long-stay']);
+  assert.deepEqual(slugList(articlesForCity('penang')), ['rain-calendar', 'penang-monthly-budget', 'chiang-mai-vs-penang', 'november-nomad-destinations', 'beijing-time-remote-work', 'chinese-passport-long-stay']);
+  assert.deepEqual(slugList(articlesForCity('da-nang')), ['rain-calendar', 'chiang-mai-vs-da-nang', 'november-nomad-destinations', 'da-nang-monthly-budget', 'monthly-apartment-utilities']);
+  assert.deepEqual(slugList(articlesForCity('kuala-lumpur')), ['rain-calendar', 'kuala-lumpur-monthly-budget', 'beijing-time-remote-work', 'chinese-passport-long-stay', 'two-person-monthly-budget', 'de-rantau-sabah-scope', 'monthly-apartment-utilities']);
+  assert.deepEqual(slugList(articlesForCity('dali')), ['rain-calendar', 'dali-monthly-budget', 'november-nomad-destinations', 'monthly-budget-5000', 'beijing-time-remote-work']);
   assert.deepEqual(articlesForCity('chiang'), []);
   assert.deepEqual(articlesForCity('chiang-mai-extra'), []);
   assert.deepEqual(articleBySlug('first-month').citySlugs, []);
@@ -92,7 +92,7 @@ test('topic navigation accounts for all reviewed articles once with honest categ
   assert.equal(hits.length,1,'Article must belong to one group: '+topic.slug);
   assert.ok(topic.seriesCategory||topic.topicCategory,'Reviewed topic needs an explicit category: '+topic.slug);
  }
- for(const [key,count] of Object.entries({start:52,budget:47,season:31,permission:36,compare:48})){
+ for(const [key,count] of Object.entries({start:52,budget:47,season:32,permission:36,compare:48})){
   assert.match(nav,new RegExp('data-guide-topic-filter="'+key+'"[^>]*>[\\s\\S]*?'+count+'篇'));
  }
  assert.doesNotMatch(nav,/再做更细的取舍|把钱花在哪/);
@@ -367,6 +367,7 @@ test('guide package includes exactly public images and runtime, preserves copy a
       'malaga-monthly-budget': ['2026-10-21', '2026-10-20'],
       'ubud-monthly-budget': ['2026-10-21', '2026-10-20'],
       'madrid-monthly-budget': ['2026-10-21', '2026-10-20'],
+      'rain-calendar': ['2026-12-27', null],
       'november-nomad-destinations': ['2026-11-02', null],
       'monthly-budget-5000': ['2026-10-22', null],
       'beijing-time-remote-work': ['2026-10-22', null],
@@ -409,7 +410,7 @@ test('topic guides need sources and checkedOn without an FX date, while budget g
   await assert.rejects(buildCityGuides(options), /source dates and source attribution/);
   await edit('november-nomad-destinations', html => html.replace('"sourcesRenamed":{', '"sources":{'));
   const report = await buildCityGuides(options);
-  assert.equal(report.pages.filter(page => page.fxDate === null).length, 214);
+  assert.equal(report.pages.filter(page => page.fxDate === null).length, 215);
   assert.deepEqual(report.pages.filter(page => page.fxDate === null).map(page => page.slug).sort(), publishedArticles().filter(article => article.topic && article.assetPath).map(article => article.slug).sort());
   await edit('chiang-mai-monthly-budget', html => html.replace('"fx":{"date":"2026-10-16"', '"fx":{"date":null'));
   await assert.rejects(buildCityGuides(options), /Budget guide FX date is required/);

@@ -2008,6 +2008,14 @@
       "source": "docs/editorial/blog-drafts-2026-10/phone-lost-day.md",
       "approved": true,
       "approvedOn": "2026-10-28"
+    },
+    {
+      "slug": "rain-calendar",
+      "sourceFile": "rain-calendar.html",
+      "sha256": "f52caa3d2bc91a520e726a093239120db6de2a05ef6bf7ddc14935c7b519fcc2",
+      "source": "research/2026-12-27-rain-calendar.md",
+      "approved": true,
+      "approvedOn": "2026-12-27"
     }
   ],
   "assets": [
@@ -2680,6 +2688,11 @@
       "source": "assets/og-editorial-cowork-call-hours.jpeg",
       "destination": "images/og-editorial-cowork-call-hours.jpeg",
       "sha256": "faaf93fc48e95cb68a22fad8ebf90997b2061fd5feb3f4c48aab290084653660"
+    },
+    {
+      "source": "assets/og-rain-calendar.png",
+      "destination": "images/og-rain-calendar.png",
+      "sha256": "630e00d9899ee9f6344e6fc37862ad2e646cfaccb1c781d0f03c74d1ecf41113"
     }
   ]
 }

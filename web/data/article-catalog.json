@@ -15,6 +15,36 @@
       "assetPath": "/city-guides/chiang-mai-monthly-budget.html"
     },
     {
+      "slug": "rain-calendar",
+      "kind": "guide",
+      "topic": true,
+      "topicCategory": "season",
+      "path": "/guides/rain-calendar/",
+      "title": "清迈和岘港，一月都约 22°C，差了多少雨？",
+      "summary": "三个一月，清迈有 2 天日降水达到 1 毫米，岘港有 56 天。翻看 16 座城市的逐日记录，再按北京时间查哪张工位日票能用到散会。",
+      "citySlugs": [
+        "chiang-mai",
+        "da-nang",
+        "phuket",
+        "ubud",
+        "bangkok",
+        "penang",
+        "kuala-lumpur",
+        "hanoi",
+        "xiamen",
+        "shenzhen",
+        "kunming",
+        "dali",
+        "wanning",
+        "quanzhou",
+        "chiang-rai",
+        "da-lat"
+      ],
+      "status": "published",
+      "updatedAt": "2026-12-27",
+      "assetPath": "/city-guides/rain-calendar.html"
+    },
+    {
       "slug": "penang-monthly-budget",
       "kind": "guide",
       "path": "/guides/penang-monthly-budget/",

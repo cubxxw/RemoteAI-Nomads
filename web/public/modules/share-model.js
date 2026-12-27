@@ -52,6 +52,11 @@ export function createShare(input){
   caveats:(input.caveats||[]).map(value=>text(value,1000)),advisories:(input.advisories||[]).map(value=>text(value,1000)),captionNotes:(input.captionNotes||[]).map(value=>text(value,1000)),sources:(input.sources||[]).map(source),
   photos:(input.photos||[]).filter(row=>row.credit&&row.source&&/^\/(?!\/)/.test(row.url||'')).map(row=>({url:text(row.url,1000),credit:text(row.credit,4000),source:safeURL(row.source).href,label:text(row.label,200)})),
   private:input.private===true,essentialCaveat:text(input.essentialCaveat,400),linkNote:text(input.linkNote,500),citySlug:citySlug(input.citySlug),cityProfile:normalizeCityProfile(input.cityProfile,citySlug(input.citySlug))};
+ if(result.kind==='guide' && result.facts.length===2 && Array.isArray(input.rainRows)
+    && input.rainRows.length===2 && input.rainRows.every(rows=>Array.isArray(rows) && rows.length===3
+      && rows.every(days=>typeof days==='string' && /^[01]{28,31}$/.test(days)))){
+  result.rainRows=input.rainRows.map(rows=>rows.slice());
+ }
  if(!result.title)throw Error('分享内容还没有标题。');return freeze(result);
 }
 export const amountText=(value,currency='USD')=>value===null||value===undefined||value===''?'待补充':new Intl.NumberFormat('zh-CN',{style:'currency',currency,maximumFractionDigits:0}).format(value);
