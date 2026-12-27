@@ -1,10 +1,37 @@
 # RemoteAI Nomads · 数字游民城市指南
 
-住上一个月，什么会影响你的选择？是房租押几付几，晚上能不能找到工位，还是护照允许你停留多少天？
+**[去 Roamorrow 选城](https://roamorrow.com/nomads/)**　·　[两城对比](https://roamorrow.com/nomads/compare/)　·　[出发指南](https://roamorrow.com/nomads/guides/)　·　[数据与方法](web/docs/data-and-methods.md)　·　[更新记录](CHANGELOG.md)
 
-用 [Roamorrow 选城](https://roamorrow.com/nomads/) 查 350 座城市的历史月花费和气候，按自己的偏好排，再把候选城市放在一起比较。
+准备换个地方住一个月？从 350 座城市里按出发月份和预算挑几座，再看看下雨天怎么去上班，晚上开会能不能找到工位。
 
-**[打开城市排行](https://roamorrow.com/nomads/)**　·　[比较两座城](https://roamorrow.com/nomads/compare/)　·　[出发指南](https://roamorrow.com/nomads/guides/)　·　[数据与方法](web/docs/data-and-methods.md)　·　[更新记录](CHANGELOG.md)
+## 一月去清迈，还是去岘港？
+
+[![2023 至 2025 年的三个一月，清迈有 2 天、岘港有 56 天的日降水达到 1 毫米。点图打开 16 城逐日降水日历。](docs/images/rain-calendar.svg)](https://roamorrow.com/nomads/guides/rain-calendar/)
+
+[**打开 16 城降水日历 →**](https://roamorrow.com/nomads/guides/rain-calendar/)　·　[对比清迈与岘港的月花费](https://roamorrow.com/nomads/compare/chiang-mai-vs-da-nang/?month=1)　·　[一月避寒](https://roamorrow.com/nomads/?preset=winter&abroad=1)
+
+清迈和岘港的一月均温都约 22°C，日最高气温的平均值却相差近 7°C。清迈是 30.4°C，岘港是 23.6°C。要在屋里开一下午会，值得问问房东，书桌几点开始西晒。
+
+### 换个月，答案会变
+
+- **普吉与乌布**　按日降水 ≥ 1 毫米算，[三个一月](https://roamorrow.com/nomads/guides/rain-calendar/?a=phuket&b=ubud&month=1#calendar)里普吉有 19 天，乌布有 83 天。换成[三个八月](https://roamorrow.com/nomads/guides/rain-calendar/?a=phuket&b=ubud&month=8#calendar)，普吉有 75 天，乌布只有 32 天。
+- **厦门与万宁**　两地一月的月均降水量只差 1.7 毫米。把[同一时期的 93 天摊开看](https://roamorrow.com/nomads/guides/rain-calendar/?a=xiamen&b=wanning&month=1#calendar)，厦门有 16 天，万宁有 24 天达到 1 毫米。
+- **河内与大叻**　[三个一月逐年看](https://roamorrow.com/nomads/guides/rain-calendar/?a=hanoi&b=da-lat&month=1#calendar)，河内是 3、17、3 天，大叻是 13、0、2 天。只听 2024 年一月的经历，容易高估河内的雨，低估大叻的雨。
+
+取 2023–2025 年 [Open-Meteo / ECMWF ERA5](https://open-meteo.com/en/docs/historical-weather-api) 的 UTC 日网格估算。一天里的雨可能全下在半夜。订房前还要看街区和临行预报。[核对记录与复算方法](research/2026-12-27-rain-calendar.md)
+
+### 北京晚上八点开会，日票能用到散会吗？
+
+假设工作日开半小时，提前办好入场。清迈和岘港当地是 19:00 至 19:30，槟城与北京同一时间。
+
+| 门店与日票 | 哪条规定会影响这场会 |
+| --- | --- |
+| 清迈 [RealSpace](https://realspacecm.com/day-pass) · 300 泰铢 | 到午夜，含显示器。若换成北京早上九点，当地才八点，还没开门。 |
+| 岘港 [Enosta 一号店](https://enostaspace.com/co-working) · 110,000 越南盾 | 18:30 关门，离开会还差半小时。 |
+| 岘港 [Space A](https://spacea-danang.com/pricing/) · 250,000 越南盾 | 周一至周六到 20:00，散会后还剩半小时。 |
+| 槟城 [Settlements](https://settlements.work/coworking/) · 30 林吉特 | 日票和五日票都只到 17:00，月票才有全天门禁。 |
+
+2026-12-27 查阅。以上为门店标价，能进门也可能约不到电话亭。清迈有一家店的价目页和常见问题，写的还差了三小时。[看八家工位的原文和询问示例 →](https://roamorrow.com/nomads/guides/rain-calendar/#work)
 
 <!-- seasonal:table:start -->
 ## 2026 年 12 月，去哪住一阵？
@@ -59,6 +86,9 @@
 也可以看<a href="https://roamorrow.com/nomads/cities/dali/?month=12">大理</a>（11°C） · <a href="https://roamorrow.com/nomads/cities/anji/?month=12">安吉</a>（5°C） · <a href="https://roamorrow.com/nomads/cities/beijing/?month=12">北京</a>（-4°C） · <a href="https://roamorrow.com/nomads/cities/guangzhou/?month=12">广州</a>（16°C） · <a href="https://roamorrow.com/nomads/cities/kunming/?month=12">昆明</a>（11°C） · <a href="https://roamorrow.com/nomads/cities/quanzhou/?month=12">泉州</a>（16°C） · <a href="https://roamorrow.com/nomads/cities/tengchong/?month=12">腾冲</a>（11°C） · <a href="https://roamorrow.com/nomads/cities/wanning/?month=12">万宁</a>（22°C） · <a href="https://roamorrow.com/nomads/cities/wuxi/?month=12">无锡</a>（7°C）。气温取12月均温，这9座的月预算与评分还在补充。
 <!-- seasonal:domestic:end -->
 
+<details>
+<summary>按价格、护照、网络或气候找城市 · 六组快捷筛选</summary>
+
 <!-- seasonal:needs:start -->
 ## 按你在意的选
 
@@ -77,6 +107,8 @@
 </table>
 <!-- seasonal:needs:end -->
 
+</details>
+
 <!-- seasonal:changes:start -->
 <!-- seasonal:changes:end -->
 
@@ -86,7 +118,7 @@
 2. **拿到书面报价。** 给房东具体起止日期，问清房租、水电、押金和退款条件。[两城比较与询问模板](guides/choose-a-base.md)
 3. **试一个完整工作日。** 在平常开会的时段试房间网络，走一遍通勤路线。[试住清单](guides/first-week-checklist.md)
 
-想查一条建议的出处，从[目的地笔记](guides/destination-notes.md)或[数据与方法](web/docs/data-and-methods.md)开始。往期推荐见[十一月](guides/seasonal-2026-11.md)和[十月](guides/seasonal-2026-10.md)。
+查单条建议的出处，可以从[目的地笔记](guides/destination-notes.md)或[数据与方法](web/docs/data-and-methods.md)开始。往期推荐见[十一月](guides/seasonal-2026-11.md)和[十月](guides/seasonal-2026-10.md)。
 
 ## 开发与接入
 

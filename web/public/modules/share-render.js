@@ -222,6 +222,24 @@ export function layoutShare(ctx,card,format,{photo=false,qrSize:requestedQR}={})
   for(const line of lines){if(y+lineHeight>bottom){start();if(y+lineHeight>bottom)throw Error('标题较长，请缩短标题后再生成。');}page.blocks.push({type:'text',role:'content',text:line,x:margin,y,width:mainWidth,height:lineHeight,size:row.size,weight:row.weight||400,color:row.color||TEXT});y+=lineHeight;}
   y+=row.gap||0;
  }
+ // The reviewed guide carries just two sets of three binary month strips.
+ // Keep these together, after the facts, only if they fit above the QR footer.
+ if(card.rainRows && !wide && pages.length===1 && bottom-y>=510){
+  const step=(mainWidth-192)/31;
+  y+=Math.min(54,(bottom-y-510)/2);
+  for(const [i,years] of card.rainRows.entries()){
+   add(card.facts[i].label,margin,y,mainWidth,34,600,CITY_INK,'rain-city');
+   y+=58;
+   for(const [year,days] of years.entries()){
+    add(String(2023+year),margin,y,88,26,400,CITY_MUTED,'rain-year');
+    for(let d=0;d<days.length;d++)page.blocks.push({type:'surface',role:'rain-day',x:margin+94+d*step,y,width:step-5,height:34,radius:4,color:days[d]==='1'?'#167466':'#dce4d9'});
+    add(days.replace(/0/g,'').length+' 天',margin+mainWidth-80,y,80,26,500,CITY_INK,'rain-count');
+    y+=46;
+   }
+   y+=34;
+  }
+  add('一格一天 · 从每月 1 日往右读，深绿色表示达到所选降水量。',margin,y,mainWidth,26,400,CITY_MUTED,'rain-key');
+ }
  for(const [index,p] of pages.entries()){
   page=p;const footY=h-footer;page.blocks.push({type:'rule',x:margin,y:footY,width:w-margin*2,height:1});
   if(footerNote)add(footerNote,margin,footY+18,footerWidth,wide?22:26,400,MUTED);
@@ -233,7 +251,7 @@ export function layoutShare(ctx,card,format,{photo=false,qrSize:requestedQR}={})
  return {width:w,height:h,pages};
 }
 export function prepareShareLayout(ctx,card,format,{photo=false,textOnly=false,qrSize}={}){
- const layout=layoutShare(ctx,textOnly?{...card,photos:[]}:card,format,{photo:photo&&!textOnly,qrSize});
+ const layout=layoutShare(ctx,textOnly?{...card,photos:[],rainRows:null}:card,format,{photo:photo&&!textOnly,qrSize});
  return {layout,textOnly,notices:[]};
 }
 function timeout(promise,ms,message){let timer;return Promise.race([promise,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error(message)),ms))]).finally(()=>clearTimeout(timer));}
