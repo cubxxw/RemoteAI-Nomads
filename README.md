@@ -33,6 +33,12 @@
 
 2026-12-27 查阅。以上为门店标价，能进门也可能约不到电话亭。清迈有一家店的价目页和常见问题，写的还差了三小时。[看八家工位的原文和询问示例 →](https://roamorrow.com/nomads/guides/rain-calendar/#work)
 
+### 做 18 顿刚好回本，第 19 顿反而多花 40 元？
+
+假设住 30 晚，带厨房的房间贵 300 元，油盐再花 60 元。在外面吃一顿 32 元，每买一次菜花 72 元，够做六顿。第 19 顿得重新买菜，如果第二天就退房，剩下五份带不走。住到能做完第 21 顿，才又省下 24 元。
+
+[换成你的房租和菜价算一遍 →](https://roamorrow.com/nomads/guides/kitchen-rent-break-even/)　·　[周末也去咖啡馆，一个月要花多少？](https://roamorrow.com/nomads/guides/working-from-cafes-cost/)　·　[飞机落地后，几点能开第一场会？](https://roamorrow.com/nomads/guides/arrival-meeting-time/)
+
 <!-- seasonal:table:start -->
 ## 2026 年 12 月，去哪住一阵？
 

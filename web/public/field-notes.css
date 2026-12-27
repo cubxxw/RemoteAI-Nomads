@@ -1,0 +1,70 @@
+@font-face{font-family:Inter;src:url(fonts/InterVariable.woff2) format("woff2");font-display:swap}
+:root{--ink:#21251f;--mute:#615e55;--paper:#faf8f4;--line:#ddd8cc;--accent:#185849;--wash:#e6efe8;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;font:16px/1.8 Inter,"PingFang SC",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;scroll-padding-top:24px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,figure,dl,dd{margin:0}
+main{width:min(1040px,92%);margin:auto;position:relative;padding-bottom:60px}
+a{color:var(--accent);text-underline-offset:4px;text-decoration-color:#98aaa0;text-decoration-thickness:1px}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid #a25b14;outline-offset:3px}
+.mast,.mast a{display:flex;align-items:center;min-height:44px;gap:6px;color:inherit;text-decoration:none}
+.mast{min-height:72px;gap:22px;border-bottom:1px solid var(--line);font-size:14px}
+.mast a:first-child{font-size:17px;letter-spacing:-.04em}
+main .share-page-toolbar,main .share-page-toolbar.share-inline{position:absolute;right:0;top:14px;margin:0;padding:0;font-size:14px}
+.ochre{--accent:#784520;--wash:#f4eada}
+.intro{padding:42px 0 30px}
+.intro small,.folio,.math-title{color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.06em}
+.intro small span{letter-spacing:0;font-weight:400;margin-left:18px}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.36;text-wrap:pretty}
+h1{font-size:clamp(30px,3.45vw,46px);margin:10px 0 14px}
+.intro p{max-width:860px;color:#494941;font-size:18px}
+.strip{background:var(--wash);color:var(--accent);display:grid;grid-template-columns:repeat(3,1fr);padding:24px 0;border-radius:12px}
+.strip div{padding:0 clamp(12px,2.1vw,32px);border-left:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.strip div:first-child{border:0}
+.strip dt,.strip span,figcaption{font-size:14px}
+.strip b{display:block;font-weight:550;font-size:clamp(22px,3.1vw,43px);line-height:1.4;letter-spacing:-.035em}
+figcaption{color:var(--mute);padding:9px 0 24px}
+.chapter{display:grid;grid-template-columns:21% minmax(0,735px);border-top:1px solid var(--line);padding:38px 0 42px}
+.folio{padding-top:6px}
+.prose{font-size:17px;overflow-wrap:anywhere;line-height:1.91}
+.prose p,.prose ul{margin:16px 0 0}
+.prose ul{padding-left:1.25em}
+.prose li+li{margin-top:8px}
+h2{font-size:clamp(24px,2.6vw,32px)}
+.prose b{font-weight:600}
+.math{padding:22px 26px;border:1px solid var(--line);background:#fffefb;border-radius:12px;margin:0 0 32px}
+.math-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.math-head button{background:none;border:0;text-decoration:underline;text-underline-offset:4px;color:var(--accent);cursor:pointer;font:inherit;font-size:14px;min-height:44px}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px;margin:6px 0 20px}
+.fields.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fields label{font-size:14px;color:#4f493d}
+.fields input,.fields select{display:block;border:1px solid #c6c3bc;border-radius:6px;font:inherit;color:var(--ink);font-weight:500;font-size:17px;background:#fcfaf6;min-height:46px;width:100%;min-width:0;padding:5px 10px;margin-top:4px}
+.fields input:invalid{border-color:#9d340f}
+output{display:block;border-top:1px solid var(--line);padding:17px 0 3px;font-size:16px}
+output strong{display:block;color:var(--accent);font-size:26px;font-weight:550;line-height:1.45}
+.notes{font-size:15px;color:var(--mute)}
+.notes a{overflow-wrap:anywhere}
+.notes p{margin-top:10px}
+main .guide-runtime-cities{margin:0}
+@media(max-width:760px){
+ .mast{min-height:60px;gap:12px;font-size:13px}
+ .mast a:first-child{font-size:15px}
+ main .share-page-toolbar,main .share-page-toolbar.share-inline{top:8px}
+ .intro{padding:24px 0 18px}
+ .intro small,.intro small span{font-size:12px}
+ .intro small span{margin-left:10px}
+ .intro p,.prose{font-size:16px}
+ .strip{padding:14px 0}
+ .strip div{padding:0 10px}
+ .strip dt,.strip span,figcaption{font-size:12px}
+ .strip b{font-size:clamp(17px,4.9vw,25px);line-height:1.75}
+ .chapter{display:block;padding:24px 0 28px}
+ .folio{padding-top:0;margin-bottom:7px;font-size:12px}
+ .math{padding:10px 14px 16px;margin-bottom:24px}
+ .fields,.fields.six{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
+ .fields label,.math-title{font-size:13px}
+ .fields input,.fields select{padding:5px 7px;font-size:16px}
+ output{font-size:15px}
+ output strong{font-size:22px}
+}
+@media(max-width:355px){.mast a:first-child b{display:none}.strip div{padding:0 6px}.strip b{font-size:16px}}

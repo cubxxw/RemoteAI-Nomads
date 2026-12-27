@@ -45,6 +45,39 @@
       "assetPath": "/city-guides/rain-calendar.html"
     },
     {
+      "slug": "arrival-meeting-time",
+      "kind": "guide",
+      "topic": true,
+      "topicCategory": "compare",
+      "path": "/guides/arrival-meeting-time/",
+      "status": "published",
+      "assetPath": "/city-guides/arrival-meeting-time.html",
+      "title": "飞机落地后，几点能开第一场会？",
+      "summary": "输入落地时间和分段耗时，看能提前多久进会议。附巴库等四座城市的机场交通，支持跨午夜和北京时间换算。",
+      "citySlugs": [
+        "baku",
+        "shenzhen",
+        "abu-dhabi",
+        "fethiye"
+      ],
+      "updatedAt": "2026-12-27"
+    },
+    {
+      "slug": "kitchen-rent-break-even",
+      "kind": "guide",
+      "topic": true,
+      "topicCategory": "budget",
+      "path": "/guides/kitchen-rent-break-even/",
+      "status": "published",
+      "assetPath": "/city-guides/kitchen-rent-break-even.html",
+      "title": "带厨房的房间贵 300 元，做多少顿饭能省回来？",
+      "summary": "住 30 晚，做 18 顿刚好打平，做第 19 顿却多花 40 元。填房租差价、每次买菜的钱和能吃几顿，算出离店时还剩多少食材。",
+      "citySlugs": [
+        "singapore"
+      ],
+      "updatedAt": "2026-12-27"
+    },
+    {
       "slug": "penang-monthly-budget",
       "kind": "guide",
       "path": "/guides/penang-monthly-budget/",
@@ -140,12 +173,12 @@
       "kind": "guide",
       "path": "/guides/fethiye-monthly-budget/",
       "title": "费特希耶住一个月，海岸日常和里拉预算怎么定",
-      "summary": "一个人住费特希耶30晚，舒适预算36,000 TRY，约4,849元。海岸日常和里拉预算怎么定三档预算、已核公开报价与计算器，保留房型、租期和未确认费用。",
+      "summary": "一个人住费特希耶 30 晚，舒适档预留 36,000 里拉。查达拉曼机场 48-25 巴士、长途车站到住处的接驳，以及两份工位说明里相差半小时的开门时间。",
       "citySlugs": [
         "fethiye"
       ],
       "status": "published",
-      "updatedAt": "2026-10-21",
+      "updatedAt": "2026-12-27",
       "assetPath": "/city-guides/fethiye-monthly-budget.html"
     },
     {
@@ -531,13 +564,13 @@
       "kind": "guide",
       "topic": true,
       "path": "/guides/baku-old-city-or-metro-workday/",
-      "title": "巴库住老城还是地铁旁？两种工作日的安排",
-      "summary": "巴库住老城还是地铁旁，先看工作日是否需要频繁移动。两种位置都不能保证安静或低价。把上午开会、午间补给与晚间返程写成两条路线，再核房门到入口的真实步行条件，预算只用已注明的编辑预留。",
+      "title": "巴库住老城还是 28 May 站？从机场到每天通勤怎么算",
+      "summary": "老城本身就有地铁站。对照机场快线的终点、红线上的两站路和一周往返次数，算一算住在巴库哪里更顺手。",
       "citySlugs": [
         "baku"
       ],
       "status": "published",
-      "updatedAt": "2026-10-23",
+      "updatedAt": "2026-12-27",
       "assetPath": "/city-guides/baku-old-city-or-metro-workday.html",
       "seriesNumber": 17,
       "seriesCategory": "budget"
@@ -1203,12 +1236,12 @@
       "kind": "guide",
       "path": "/guides/abu-dhabi-monthly-budget/",
       "title": "阿布扎比住一个月，清晨开会和短租房间怎么选",
-      "summary": "单人住阿布扎比30晚，舒适规划20,350迪拉姆，默认房间办公。比较Studio与一卧酒店公寓的月价、凌晨五点早会和日票门禁，住房与工位押金另备。",
+      "summary": "阿布扎比单人住 30 晚，舒适档预留 20,350 迪拉姆。选一间能开凌晨早会的公寓，再查机场 A1 和 A2 往哪里走、公交周票和月票差多少钱。",
       "citySlugs": [
         "abu-dhabi"
       ],
       "status": "published",
-      "updatedAt": "2026-10-27",
+      "updatedAt": "2026-12-27",
       "assetPath": "/city-guides/abu-dhabi-monthly-budget.html"
     },
     {
@@ -1807,11 +1840,13 @@
       "topic": true,
       "topicCategory": "compare",
       "path": "/guides/working-from-cafes-cost/",
-      "title": "在咖啡馆办公：一天的真实成本和礼仪边界",
-      "summary": "把咖啡馆当日常工位的人，先按消费除以小时自测一天真实成本，避开高峰并划清占座、插座与音量边界，通话与保密时段切出去，再与工位日票比同一天总数。",
-      "citySlugs": [],
+      "title": "在咖啡馆办公，一个月到底花了多少钱？",
+      "summary": "工作日续杯，周末只坐一会儿，怎样算一个月的咖啡支出？分开填入到店天数、点单和交通费，比较哪些日子换成共享工位更合算。",
+      "citySlugs": [
+        "chiang-mai"
+      ],
       "status": "published",
-      "updatedAt": "2026-10-28",
+      "updatedAt": "2026-12-27",
       "assetPath": "/city-guides/working-from-cafes-cost.html"
     },
     {
@@ -2314,11 +2349,11 @@
       "topic": true,
       "topicCategory": "budget",
       "path": "/guides/food-options-monthly-cost/",
-      "title": "吃饭怎么解决才可持续：外卖、自己做和食堂的月账对比",
-      "summary": "吃饭的月账是三种模式的组合账：全外卖要分列餐费、配送、加价与浪费，全自炊要把采购、做饭与清洁时间折成钱，混合模式按一周二十一餐拆配比；换城第一周只测量单价与耗时，第二周再定配比。",
+      "title": "外卖、食堂和自己做，四周晚饭怎么安排？",
+      "summary": "同样吃 28 顿晚饭，全点外卖 896 元，混着吃 604 元。把配送费、整批买菜和第一周添置的调料放进同一张账单，再看厨房值多少房租。",
       "citySlugs": [],
       "status": "published",
-      "updatedAt": "2026-10-28",
+      "updatedAt": "2026-12-27",
       "assetPath": "/city-guides/food-options-monthly-cost.html"
     },
     {
@@ -2496,11 +2531,13 @@
       "topic": true,
       "topicCategory": "start",
       "path": "/guides/shenzhen-as-transition-stop/",
-      "title": "深圳作过渡站：回国前后各住两周的用法",
-      "summary": "适合出境前后要在国内落脚两周、集中办事的人：深圳当过渡站用，月参考值只锚定量级、两周账按周租短租单独列，出境前两周只办只能线下办的事，回国后两周先复查补给再开下一站决策会，过渡站与练站不要混排。",
-      "citySlugs": [],
+      "title": "深夜抵达深圳，住机场边还是直接去福田？",
+      "summary": "深圳机场站往红岭南末班车 00:02，00:57 的区间车只到机场北。错过进城列车还能坐哪一班、在哪下车，两周办事该住哪一边？",
+      "citySlugs": [
+        "shenzhen"
+      ],
       "status": "published",
-      "updatedAt": "2026-10-28",
+      "updatedAt": "2026-12-27",
       "assetPath": "/city-guides/shenzhen-as-transition-stop.html"
     },
     {

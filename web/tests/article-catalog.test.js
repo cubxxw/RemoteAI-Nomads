@@ -31,7 +31,7 @@ async function sandbox(t, {copySources = false} = {}) {
 }
 
 test('published articles associate with exact cities and both sides of multi-city comparisons', () => {
-  assert.deepEqual(slugList(articlesForCity('chiang-mai')), ['chiang-mai-monthly-budget', 'rain-calendar', 'chiang-mai-vs-penang', 'chiang-mai-vs-da-nang', 'november-nomad-destinations', 'monthly-budget-5000', 'beijing-time-remote-work', 'chinese-passport-long-stay']);
+  assert.deepEqual(slugList(articlesForCity('chiang-mai')), ['chiang-mai-monthly-budget', 'rain-calendar', 'chiang-mai-vs-penang', 'chiang-mai-vs-da-nang', 'november-nomad-destinations', 'monthly-budget-5000', 'beijing-time-remote-work', 'chinese-passport-long-stay', 'working-from-cafes-cost']);
   assert.deepEqual(slugList(articlesForCity('penang')), ['rain-calendar', 'penang-monthly-budget', 'chiang-mai-vs-penang', 'november-nomad-destinations', 'beijing-time-remote-work', 'chinese-passport-long-stay']);
   assert.deepEqual(slugList(articlesForCity('da-nang')), ['rain-calendar', 'chiang-mai-vs-da-nang', 'november-nomad-destinations', 'da-nang-monthly-budget', 'monthly-apartment-utilities']);
   assert.deepEqual(slugList(articlesForCity('kuala-lumpur')), ['rain-calendar', 'kuala-lumpur-monthly-budget', 'beijing-time-remote-work', 'chinese-passport-long-stay', 'two-person-monthly-budget', 'de-rantau-sabah-scope', 'monthly-apartment-utilities']);
@@ -92,8 +92,8 @@ test('topic navigation accounts for all reviewed articles once with honest categ
   assert.equal(hits.length,1,'Article must belong to one group: '+topic.slug);
   assert.ok(topic.seriesCategory||topic.topicCategory,'Reviewed topic needs an explicit category: '+topic.slug);
  }
- for(const [key,count] of Object.entries({start:52,budget:47,season:32,permission:36,compare:48})){
-  assert.match(nav,new RegExp('data-guide-topic-filter="'+key+'"[^>]*>[\\s\\S]*?'+count+'篇'));
+ for(const [key,count] of Object.entries({start:52,budget:48,season:32,permission:36,compare:49})){
+  assert.match(nav,new RegExp('data-guide-topic-filter="'+key+'"[^>]*><strong>[^<]+</strong><span class="guide-topic-count">'+count+'篇'));
  }
  assert.doesNotMatch(nav,/再做更细的取舍|把钱花在哪/);
 });
@@ -294,7 +294,7 @@ test('guide package includes exactly public images and runtime, preserves copy a
       'tax-residency-183-days': ['2026-10-28', null],
       'end-of-stay-wrap-up-checklist': ['2026-10-28', null],
       'family-visit-two-weeks': ['2026-10-28', null],
-      'food-options-monthly-cost': ['2026-10-28', null],
+      'food-options-monthly-cost': ['2026-12-27', null],
       'language-barrier-repairs-landlord-doctor': ['2026-10-28', null],
       'making-friends-social-budget': ['2026-10-28', null],
       'seasonal-clothes-luggage-storage': ['2026-10-28', null],
@@ -308,7 +308,7 @@ test('guide package includes exactly public images and runtime, preserves copy a
       'island-long-stay-three-gates': ['2026-10-28', null],
       'pick-domestic-practice-city': ['2026-10-28', null],
       'shanghai-one-month-work-system-cost': ['2026-10-28', null],
-      'shenzhen-as-transition-stop': ['2026-10-28', null],
+      'shenzhen-as-transition-stop': ['2026-12-27', null],
       'backup-phone-setup': ['2026-10-28', null],
       'buy-gear-locally-payback-line': ['2026-10-28', null],
       'clothing-modules-climate-zones': ['2026-10-28', null],
@@ -354,7 +354,7 @@ test('guide package includes exactly public images and runtime, preserves copy a
       'laptop-breaks-abroad': ['2026-10-28', null],
       'sync-async-work-split': ['2026-10-28', null],
       'two-people-working-from-home': ['2026-10-28', null],
-      'working-from-cafes-cost': ['2026-10-28', null],
+      'working-from-cafes-cost': ['2026-12-27', null],
       'ai-route-planning-three-months': ['2026-10-28', null],
       'custom-ranking-weights': ['2026-10-28', null],
       'map-count-coworking-cafes': ['2026-10-28', null],
@@ -368,6 +368,9 @@ test('guide package includes exactly public images and runtime, preserves copy a
       'ubud-monthly-budget': ['2026-10-21', '2026-10-20'],
       'madrid-monthly-budget': ['2026-10-21', '2026-10-20'],
       'rain-calendar': ['2026-12-27', null],
+      'arrival-meeting-time': ['2026-12-27', null],
+      'kitchen-rent-break-even': ['2026-12-27', null],
+      'baku-old-city-or-metro-workday': ['2026-12-27', null],
       'november-nomad-destinations': ['2026-11-02', null],
       'monthly-budget-5000': ['2026-10-22', null],
       'beijing-time-remote-work': ['2026-10-22', null],
@@ -375,7 +378,7 @@ test('guide package includes exactly public images and runtime, preserves copy a
     };
     const midmonthRefresh = new Set(['de-rantau-employee-freelancer-documents', 'de-rantau-sabah-scope', 'hanoi-da-nang-november-workday']);
     const expected = (midmonthRefresh.has(page.slug) ? ['2026-11-14', null]
-      : articleBySlug(page.slug).seriesNumber > 4 ? ['2026-10-23', null] : batch[page.slug])
+      : batch[page.slug] ?? (articleBySlug(page.slug).seriesNumber > 4 ? ['2026-10-23', null] : undefined))
       ?? (page.slug === 'pokhara-monthly-budget' ? ['2026-10-20', '2026-10-20']
       : /^(?:dali|kuala-lumpur)-/.test(page.slug) ? ['2026-10-20', '2026-10-19'] : ['2026-10-19', '2026-10-16']);
     assert.deepEqual([page.checkedOn, page.fxDate], expected);
@@ -410,7 +413,7 @@ test('topic guides need sources and checkedOn without an FX date, while budget g
   await assert.rejects(buildCityGuides(options), /source dates and source attribution/);
   await edit('november-nomad-destinations', html => html.replace('"sourcesRenamed":{', '"sources":{'));
   const report = await buildCityGuides(options);
-  assert.equal(report.pages.filter(page => page.fxDate === null).length, 215);
+  assert.equal(report.pages.filter(page => page.fxDate === null).length, 217);
   assert.deepEqual(report.pages.filter(page => page.fxDate === null).map(page => page.slug).sort(), publishedArticles().filter(article => article.topic && article.assetPath).map(article => article.slug).sort());
   await edit('chiang-mai-monthly-budget', html => html.replace('"fx":{"date":"2026-10-16"', '"fx":{"date":null'));
   await assert.rejects(buildCityGuides(options), /Budget guide FX date is required/);

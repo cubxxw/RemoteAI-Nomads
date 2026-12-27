@@ -8,7 +8,7 @@ const decode = value => value.replace(/&(?:amp|quot|apos|lt|gt|#39);/g, entity =
 const attributes = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(["'])(.*?)\2/gs)].map(match => [match[1].toLowerCase(), decode(match[3])]));
 const tags = (html, name) => [...html.matchAll(new RegExp('<' + name + '\\b[^>]*>', 'gi'))].map(match => attributes(match[0]));
 
-function inspect(page) {
+export function inspect(page) {
   const metadata = tags(page.html, 'meta');
   const jsonld = [...page.html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].filter(match => attributes(match[1]).type === 'application/ld+json');
   let invalidSchema = false;
