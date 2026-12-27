@@ -58,6 +58,22 @@ test('defaults, heavy precipitation, leap day and the island reversal use actual
   execFileSync(process.execPath,['scripts/build-rain-guide.mjs','--check'],{cwd:new URL('../',import.meta.url)});
 });
 
+test('the text breakdown includes every day in its actual band, even on leap day',()=>{
+  const html=readings(cities,{a:'xiamen',b:'wanning',month:2,mm:10},'/nomads');
+  const text=html.split('<details class="rain-dates">')[1];
+  assert.match(text,/厦门 · 2024 年 2 月/);
+  assert.match(text,/万宁 · 2025 年 2 月/);
+  const rows=[...text.matchAll(/<dl>(.*?)<\/dl>/g)];
+  const expected=[...cities.xiamen.months[1].days,...cities.wanning.months[1].days];
+  assert.equal(rows.length,expected.length);
+  rows.forEach(([,row],i)=>{
+    const groups=[...row.matchAll(/<dd>(.*?)<\/dd>/g)];
+    assert.equal(groups.length,3);
+    const entries=groups.flatMap(([,dates],band)=>(dates.match(/\d+/g)||[]).map(date=>[Number(date),String(band)]));
+    assert.deepEqual(entries.sort((a,b)=>a[0]-b[0]),Array.from(expected[i],(band,d)=>[d+1,band]));
+  });
+});
+
 test('only distinct public cities, month and threshold survive a share round trip',()=>{
   assert.deepEqual(readPair(cities,'?a=constructor&b=__proto__&month=13&mm=-1'),firstPair);
   assert.deepEqual(readPair(cities,'?a=chiang-mai&b=chiang-mai&month=1.5'),firstPair);

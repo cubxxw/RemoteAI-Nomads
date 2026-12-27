@@ -35,6 +35,18 @@ export function grid(row) {
   }).join('');
 }
 
+// A text equivalent for the hover labels, also usable on touch screens.
+function dayList(name, month, row) {
+  const years = row.days.map((days,y)=>{
+    const bands = rainBands.map((label,band)=>{
+      const dates = Array.from(days,(value,i)=>Number(value)===band ? i+1 : null).filter(Boolean);
+      return `<dt>${label}</dt><dd>${dates.length ? dates.join('、')+' 日' : '无'}</dd>`;
+    }).join('');
+    return `<h3>${name} · ${2023+y} 年 ${month} 月</h3><dl>${bands}</dl>`;
+  }).join('');
+  return `<div>${years}</div>`;
+}
+
 export function readings(cities, state, base) {
   const {a,b,month,mm} = state;
   const results = [a,b].map(slug=>summarize(cities[slug],month,mm));
@@ -52,5 +64,8 @@ export function readings(cities, state, base) {
   const path = '/compare/'+[a,b].sort().join('-vs-')+'/?month='+month;
   return `<div class="rain-panels" data-mm="${mm}">${panels}</div>
     <div class="rain-result"><p role="status">${month} 月的 ${l.size} 个样本日里，日降水 ≥ ${mm} mm 的天数，${detail}。</p>
-    <a href="${sitePath(path,base)}">对比两城的花费与气候 ↗</a></div>`;
+    <a href="${sitePath(path,base)}">对比两城的花费与气候 ↗</a></div>
+    <details class="rain-dates"><summary>${month} 月逐日明细（UTC）</summary>
+      <div>${dayList(cities[a].name,month,l)}${dayList(cities[b].name,month,r)}</div>
+    </details>`;
 }
