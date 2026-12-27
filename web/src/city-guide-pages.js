@@ -1,3 +1,4 @@
+import nextGuides from '../data/guide-next.json' with {type:'json'};
 import {shareMarkup} from './share-markup.js';
 import {articleBySlug} from './article-catalog.js';
 import {articleCover, guideCityName} from './guide-covers.js';
@@ -27,6 +28,13 @@ export function augmentGuideRuntime(body, article, env) {
       if (body.includes('<section class="answer-hero"')) body = body.replace('<section class="answer-hero"', () => figure + '<section class="answer-hero"');
       else body = body.replace(/(<main\b[^>]*>)/, match => match + figure);
     }
+  }
+  // Use reviewed relationships and current titles. A draft must never become
+  // a public recommendation just because its slug appears in the reading list.
+  const next = (nextGuides[article.slug] || []).map(articleBySlug).filter(Boolean);
+  if (next.length) {
+    const links = next.map(item => `<a href="${sitePath(item.path,base)}">${esc(item.title)}</a>`).join('');
+    body = body.replace(/<\/main>/i, () => `<nav class="guide-next" aria-label="延伸阅读"><span>延伸阅读</span>${links}</nav></main>`);
   }
   if (article.citySlugs?.length) {
     const links = article.citySlugs.map(slug => `<a href="${sitePath('/cities/' + esc(slug) + '/', base)}">${esc(guideCityName(slug))}</a>`).join('');

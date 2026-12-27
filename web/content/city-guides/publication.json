@@ -16,7 +16,8 @@
       "sourceFiles": [
         {
           "path": "content/editorial-50/start-budget.json",
-          "sha256": "9a2141cf49a727fae6448804cd50c013288b366201f43590fa5eade490318cfc"
+          "sha256": "27c45d221fbbeb033bc21dffc26ffdd1a93a3208088bbe364c63301f4fd373a7",
+          "reviewedOn": "2026-12-27"
         },
         {
           "path": "content/editorial-50/season-compare.json",
@@ -203,9 +204,11 @@
     {
       "slug": "fethiye-monthly-budget",
       "sourceFile": "fethiye-monthly-budget.html",
-      "sha256": "2d1856436aacc1402b7732f0abfe7cbff01f26045dee43baf6430e50f1a35fe5",
+      "sha256": "5d02f90df0b0cc93d1fae59fd9a51fad12664e13c3f92cffee68ca08bad50839",
       "source": "output/seo-batch1-20261021/fethiye-monthly-budget.html",
-      "approved": true
+      "approved": true,
+      "approvedOn": "2026-12-27",
+      "review": "research/2026-12-27-guide-indexing.md"
     },
     {
       "slug": "lisbon-monthly-budget",
@@ -368,9 +371,11 @@
     {
       "slug": "baku-old-city-or-metro-workday",
       "sourceFile": "baku-old-city-or-metro-workday.html",
-      "sha256": "8f9403b045b3dc3e337474aa96a9badaaa1b435e48e62a0edec323fdfc360531",
+      "sha256": "56486d0a038ac4be3776510c4b30998fb69d195c4aeaa7c791b169afd9a22403",
       "source": "web/content/editorial-50/start-budget.json (article 17)",
-      "approved": true
+      "approved": true,
+      "approvedOn": "2026-12-27",
+      "review": "research/2026-12-27-guide-indexing.md"
     },
     {
       "slug": "ubud-rice-field-room-rain-commute",
@@ -644,8 +649,10 @@
       "slug": "abu-dhabi-monthly-budget",
       "sourceFile": "abu-dhabi-monthly-budget.html",
       "approved": true,
-      "sha256": "dcec6c7adad86de1034077d8744015117b0e83378f3f92889a1c15e3feb8629f",
-      "source": "research/2026-10-27-articles-batch1.md"
+      "sha256": "da038734d03778a75cc7c33689b8bdc95d8f0da767e2799ab201c9064f4035b1",
+      "source": "research/2026-10-27-articles-batch1.md",
+      "approvedOn": "2026-12-27",
+      "review": "research/2026-12-27-guide-indexing.md"
     },
     {
       "slug": "two-person-monthly-budget",
@@ -988,10 +995,11 @@
     {
       "slug": "working-from-cafes-cost",
       "sourceFile": "working-from-cafes-cost.html",
-      "sha256": "58f23d0b962a7f7445990e3b8bae60f5c70cc654984157bb5bf4b3b58c762ce4",
+      "sha256": "4b51354e579fa0ad9e290bf4353db53bfbde3332bfb57a1633dffbfb1df016c3",
       "source": "docs/editorial/blog-drafts-2026-10/working-from-cafes-cost.md",
       "approved": true,
-      "approvedOn": "2026-10-28"
+      "approvedOn": "2026-12-27",
+      "review": "research/2026-12-27-guide-indexing.md"
     },
     {
       "slug": "ai-route-planning-three-months",
@@ -1300,10 +1308,11 @@
     {
       "slug": "food-options-monthly-cost",
       "sourceFile": "food-options-monthly-cost.html",
-      "sha256": "b2b51ec65e0cf770a56c891e7f5444c62342abf21f130777015f560c3b48c74b",
+      "sha256": "efd7a5331d7790e87f1d34dd47e44a174464a6e84da291344c26591e503c7dff",
       "source": "docs/editorial/blog-drafts-2026-10/food-options-monthly-cost.md",
       "approved": true,
-      "approvedOn": "2026-10-28"
+      "approvedOn": "2026-12-27",
+      "review": "research/2026-12-27-guide-indexing.md"
     },
     {
       "slug": "language-barrier-repairs-landlord-doctor",
@@ -1412,10 +1421,11 @@
     {
       "slug": "shenzhen-as-transition-stop",
       "sourceFile": "shenzhen-as-transition-stop.html",
-      "sha256": "05d96faa5a164c51ea27850c5eb66a5b0c450c096aeff4d60c6259d2f28df8e6",
+      "sha256": "f6e58b6563c69a505e611feb73a88df8f5bbf7b8d82e8ffc99fc287a80dbf2f2",
       "source": "docs/editorial/blog-drafts-2026-10/shenzhen-as-transition-stop.md",
       "approved": true,
-      "approvedOn": "2026-10-28"
+      "approvedOn": "2026-12-27",
+      "review": "research/2026-12-27-guide-indexing.md"
     },
     {
       "slug": "switch-city-same-country",
@@ -2016,6 +2026,24 @@
       "source": "research/2026-12-27-rain-calendar.md",
       "approved": true,
       "approvedOn": "2026-12-27"
+    },
+    {
+      "slug": "arrival-meeting-time",
+      "sourceFile": "arrival-meeting-time.html",
+      "source": "research/2026-12-27-guide-indexing.md",
+      "approved": true,
+      "approvedOn": "2026-12-27",
+      "sha256": "a035f96e6d0dd5b8a09afd0463243416784d0e28caebb34e7067580847738783",
+      "review": "research/2026-12-27-guide-indexing.md"
+    },
+    {
+      "slug": "kitchen-rent-break-even",
+      "sourceFile": "kitchen-rent-break-even.html",
+      "source": "research/2026-12-27-guide-indexing.md",
+      "approved": true,
+      "approvedOn": "2026-12-27",
+      "sha256": "3c20ec8439b4ad319a12e3c96e68e5281a1c158f652f34b5f6b11f36096f7b88",
+      "review": "research/2026-12-27-guide-indexing.md"
     }
   ],
   "assets": [
@@ -2693,6 +2721,31 @@
       "source": "assets/og-rain-calendar.png",
       "destination": "images/og-rain-calendar.png",
       "sha256": "630e00d9899ee9f6344e6fc37862ad2e646cfaccb1c781d0f03c74d1ecf41113"
+    },
+    {
+      "source": "assets/og-arrival-meeting-time.png",
+      "destination": "images/og-arrival-meeting-time.png",
+      "sha256": "99b47c645c8acba1306e813ef85f24574c6d0671e4e1d0ed5bb2529f2c25325f"
+    },
+    {
+      "source": "assets/og-food-options-monthly-cost.png",
+      "destination": "images/og-food-options-monthly-cost.png",
+      "sha256": "0ee6d2c2c8187ca792e64bafc71f4e3f37cb16307b26f4a375456d99ce3550d9"
+    },
+    {
+      "source": "assets/og-kitchen-rent-break-even.png",
+      "destination": "images/og-kitchen-rent-break-even.png",
+      "sha256": "4e05c6bd91e6233079a0c693fcc431c5d69423021fbac9306cfafc6a3bfafd38"
+    },
+    {
+      "source": "assets/og-shenzhen-as-transition-stop.png",
+      "destination": "images/og-shenzhen-as-transition-stop.png",
+      "sha256": "cbd44873830837624854058188aa3c27c82017584d1e3ca4ece30a689e6e99ac"
+    },
+    {
+      "source": "assets/og-working-from-cafes-cost.png",
+      "destination": "images/og-working-from-cafes-cost.png",
+      "sha256": "6f9b1d7be0563ce7251fb7d6f7352ce3fd09eea1cd1591ddcd3f0acaadc3afe0"
     }
   ]
 }

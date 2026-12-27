@@ -2,6 +2,9 @@
 
 ## 2026-12-27
 
+- 新增[厨房房租差价](https://roamorrow.com/nomads/guides/kitchen-rent-break-even/)和[落地后的会议时间](https://roamorrow.com/nomads/guides/arrival-meeting-time/)两篇指南。咖啡馆预算可以分工作日和周末算，比较工位日票时保留周末消费。
+- 补查深圳、巴库、阿布扎比、费特希耶的机场交通、换乘或工位开放时间。重写外食和做饭的比较，给相关指南补上延伸阅读。[选题与核对记录](research/2026-12-27-guide-indexing.md)
+
 - 新增[16 城降水日历](https://roamorrow.com/nomads/guides/rain-calendar/)，按月对照 2023–2025 年逐日降水。日历链接保留两座城市、月份和降水门槛。[逐城数据和来源](research/2026-12-27-rain-calendar.md)
 - 核对清迈、岘港和槟城八家工位的入场条件。标明两家门店网页里说法不一的地方。历史月花费、排名和十二月榜单不变。
 - README、网站首页和指南目录共用日历数据，相关城市页增加专题入口。

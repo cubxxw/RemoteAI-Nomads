@@ -66,3 +66,15 @@
 .photo-placeholder { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px; min-height:180px; padding:24px; background:#edf2ec; color:#5b6462; border-radius:10px; text-align:center; }
 .photo-placeholder span { color:#21282a; font-size:18px; }
 .photo-placeholder small { font-size:13px; }
+
+.guide-next {
+  display: grid;
+  gap: 4px;
+  margin: 24px 0 12px;
+  border-top: 1px solid #d9e1db;
+  padding-top: 18px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.guide-next span { color: #626767; font-size: 14px; }
+.guide-next a { display: flex; align-items: center; min-height: 44px; color: #174c38; text-underline-offset: 4px; }

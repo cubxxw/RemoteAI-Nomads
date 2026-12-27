@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>跨时区行程计算器｜从航班落地算到北京时间开会 · Roamorrow</title>
+<meta name="description" content="输入落地时间和分段耗时，看能提前多久进会议。附巴库等四座城市的机场交通，支持跨午夜和北京时间换算。">
+<link rel="canonical" href="https://roamorrow.com/nomads/guides/arrival-meeting-time/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://roamorrow.com/nomads/guides/arrival-meeting-time/">
+<meta property="og:title" content="飞机落地后，几点能开第一场会？">
+<meta property="og:description" content="输入落地时间和分段耗时，看能提前多久进会议。附巴库等四座城市的机场交通，支持跨午夜和北京时间换算。">
+<meta property="og:image" content="https://roamorrow.com/nomads/assets/og-arrival-meeting-time.png">
+<meta property="og:image:alt" content="飞机落地后，几点能开第一场会？　2027 年 1 月的行程示例。只算落地之后的时间，分段时长可改，航班和房间均未预订。">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"飞机落地后，几点能开第一场会？","description":"输入落地时间和分段耗时，看能提前多久进会议。附巴库等四座城市的机场交通，支持跨午夜和北京时间换算。","dateModified":"2026-12-27","inLanguage":"zh-CN","mainEntityOfPage":"https://roamorrow.com/nomads/guides/arrival-meeting-time/","image":"https://roamorrow.com/nomads/assets/og-arrival-meeting-time.png","author":{"@type":"Organization","name":"Roamorrow","url":"https://roamorrow.com/nomads/"},"datePublished":"2026-12-27"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"城市排行","item":"https://roamorrow.com/nomads/"},{"@type":"ListItem","position":2,"name":"出发指南","item":"https://roamorrow.com/nomads/guides/"},{"@type":"ListItem","position":3,"name":"飞机落地后，几点能开第一场会？","item":"https://roamorrow.com/nomads/guides/arrival-meeting-time/"}]}]}</script>
+<link rel="stylesheet" href="/nomads/field-notes.css">
+<script type="module" src="/nomads/modules/trip-math.js"></script>
+</head>
+<body>
+<main id="main">
+<nav class="mast" aria-label="面包屑"><a href="/nomads/"><img src="/nomads/favicon.svg" width="25" height="25" alt="">roamorrow <b>Nomads</b></a><a href="index.html">出发指南</a></nav>
+<article>
+<header class="intro">
+<small>换城当天　/　旅居手记<span>更新于 <time datetime="2026-12-27">2026.12.27</time></span></small>
+<h1>飞机落地后，几点能开第一场会？</h1><p>下午 3 点 10 分落地巴库，北京晚上 9 点半有个会。两地差 4 小时，留给你从飞机走到电脑前的时间只有 140 分钟。按下面的安排，刚好能提前 20 分钟坐下。</p>
+</header>
+<figure><dl class="strip"><div><dt>巴库落地</dt><dd><b>15:10</b><span>当地时间</span></dd></div><div><dt>能开电脑</dt><dd><b>17:10</b><span>北京 21:10</span></dd></div><div><dt>距离开会</dt><dd><b>20 分钟</b><span>北京 21:30</span></dd></div></dl><figcaption>2027 年 1 月的行程示例。只算落地之后的时间，分段时长可改，航班和房间均未预订。</figcaption></figure>
+<form class="math" data-trip-math="arrival" hidden aria-label="分段算时间 · 2027 年 1 月" autocomplete="off">
+<div class="math-head"><span class="math-title">分段算时间 · 2027 年 1 月</span><button type="reset">恢复示例</button></div>
+<div class="fields"><label>目的地<select name="city"><option value="baku">巴库</option><option value="shenzhen">深圳</option><option value="abu-dhabi">阿布扎比</option><option value="fethiye">费特希耶</option></select></label>
+<label>落地当地时间<input name="land" type="time" required value="15:10"></label>
+<label>北京会议日期<select name="tomorrow"><option value="0">与落地同日</option><option value="1">落地次日</option></select></label>
+<label>开会北京时间<input name="meeting" type="time" required value="21:30"></label>
+<label>下机到车站（分）<input name="exit" type="number" value="45" required min="0" step="1" max="100000" inputmode="numeric"></label>
+<label>候车（分）<input name="wait" type="number" value="20" required min="0" step="1" max="100000" inputmode="numeric"></label>
+<label>坐车及换乘（分）<input name="ride" type="number" value="30" required min="0" step="1" max="100000" inputmode="numeric"></label>
+<label>下车到就绪（分）<input name="settle" type="number" value="25" required min="0" step="1" max="100000" inputmode="numeric"></label>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</form>
+<section id="baku" class="chapter"><div class="folio">01　/　换城当天</div><div class="prose"><h2>换一班车，提前 20 分钟就变成迟到 5 分钟</h2>
+<p>从巴库机场去 28 May 站附近，<a href="https://airport.az/en/transport/aero-express/">机场的 Aero Express 线路页</a>写明，1 号和 2 号航站楼都有车。白天班距 20 分钟，23:15 后放宽到 45 分钟，次日 06:00 起恢复白天班距。机场给出的车程约半小时，路况会影响抵达时间。</p>
+<p>假设下飞机到站台要 45 分钟，等车 20 分钟，坐车 30 分钟，最后从下车到放好行李、试通耳机再花 25 分钟。加起来整整两小时。把等车改成 45 分钟，看看这场会还赶不赶得上。这是把晚班的等待长度拿来试算，白天实际等多久要看你到车站的时刻。</p>
+<p>如果住在老城，还要把后面一程填进去。<a href="baku-old-city-or-metro-workday.html">从 28 May 到老城的两站地铁</a>只是其中一段，出站走去公寓、等人交钥匙各花多少时间，要问房东。</p>
+</div></section>
+<section id="midnight" class="chapter"><div class="folio">02　/　换城当天</div><div class="prose"><h2>落地是今天，北京的会议已经是明天</h2>
+<p>比如 22:40 落地阿布扎比，北京已是次日 02:40。把会议日期选成“次日”，再填 05:00，还是只有 140 分钟。若填成“同日”，会议的开始时间就已经过去了。日期一律相对于机票上写的到达地日期。</p>
+<p><a href="https://www.zayedinternationalairport.ae/en/parking-and-transport/transport/city-bus-routes-and-timetables">扎耶德国际机场</a>列的 A1 与 A2 分别往 Al Zahiyah 和 Khalifa Street。两条车的目的地不同。把<a href="abu-dhabi-monthly-budget.html">阿布扎比公寓的位置和早会时间</a>一起看，尤其要问凌晨能不能直接进房。房间下午才开放的话，拿到钥匙前的时间也要算进去。</p>
+</div></section>
+<section id="late" class="chapter"><div class="folio">03　/　换城当天</div><div class="prose"><h2>过了末班车，别继续沿用白天的车程</h2>
+<p><a href="shenzhen-as-transition-stop.html">在深圳过夜</a>，机场站有一班很晚的 11 号线只到机场北。要去福田，可以查<a href="https://www.szairport.com/szairport/jcdb/zlm_tt.shtml">机场快线 NA1</a>，把从航站楼走到乘车点、等夜班车和下车后的路都加上。跨午夜时，结果会注明“次日”。</p>
+<p>从达拉曼机场去<a href="fethiye-monthly-budget.html">费特希耶</a>，<a href="https://ulasim.muttas.com.tr/hat/48-25-fethiye-otogar-dalaman-havalimani-439">MUTTAŞ 的 48-25 线</a>到长途汽车站，机场出发方向按到达航班安排。准备住海边，别把到汽车站当成到了住处。</p>
+</div></section>
+<section id="method" class="chapter"><div class="folio">04　/　换城当天</div><div class="prose"><h2>哪一段最容易漏算？</h2>
+<p>入住这一步。到了门口才知道钥匙放在另一栋楼，或者房间里没有能关门的地方，整段余量很快就没了。可以提前问一句，“我大约在当地 17:00 到，第一场视频会在 17:30。可以直接进屋吗？如果还在打扫，有没有能关门通话的房间？”</p>
+<p>计算器把四段耗时加到当地落地时刻，再按 2027 年 1 月当地与北京的时差换算。巴库和阿布扎比慢 4 小时，费特希耶慢 5 小时，深圳与北京同一时间。日期和时间都按当地钟表读，其他月份出行另查时区。输入只在本页使用，分享原文会恢复示例。</p>
+</div></section>
+
+<section id="related" class="chapter"><div class="folio">接着看</div><div class="prose"><h2>下一步可以查什么</h2><ul><li><a href="beijing-time-remote-work.html">按北京时间上班，哪些城市能正常作息</a></li><li><a href="calendar-daylight-saving.html">跨季开会，夏令时会改变哪一小时</a></li><li><a href="jet-lag-first-week.html">长途飞行后第一周，工作怎么排</a></li></ul></div></section>
+<footer id="sources" class="chapter"><div class="folio">资料来源</div><div class="notes"><b>Roamorrow 编辑部　·　2026 年 12 月 27 日查阅</b><p><a id="source-airport" href="https://airport.az/en/transport/aero-express/">巴库机场快线</a> · <a id="source-auh" href="https://www.zayedinternationalairport.ae/en/parking-and-transport/transport/city-bus-routes-and-timetables">阿布扎比机场公交</a> · <a id="source-sz" href="https://www.szairport.com/szairport/jcdb/zlm_tt.shtml">深圳机场夜班车</a> · <a id="source-bus" href="https://ulasim.muttas.com.tr/hat/48-25-fethiye-otogar-dalaman-havalimani-439">费特希耶机场巴士</a> · <a id="source-iana" href="https://www.iana.org/time-zones/tz-link">IANA 时区资料</a></p><p>图表由本站绘制。文中的算例供换入自己的条件，链接不含返佣。</p></div></footer>
+</article></main>
+<script type="application/json" id="guide-config">{"topic":true,"config":{"kind":"topic","checkedOn":"2026-12-27","sources":{"airport":{"title":"巴库机场快线","url":"https://airport.az/en/transport/aero-express/","checkedOn":"2026-12-27"},"auh":{"title":"阿布扎比机场公交","url":"https://www.zayedinternationalairport.ae/en/parking-and-transport/transport/city-bus-routes-and-timetables","checkedOn":"2026-12-27"},"sz":{"title":"深圳机场夜班车","url":"https://www.szairport.com/szairport/jcdb/zlm_tt.shtml","checkedOn":"2026-12-27"},"bus":{"title":"费特希耶机场巴士","url":"https://ulasim.muttas.com.tr/hat/48-25-fethiye-otogar-dalaman-havalimani-439","checkedOn":"2026-12-27"},"iana":{"title":"IANA 时区资料","url":"https://www.iana.org/time-zones/tz-link","checkedOn":"2026-12-27"}}}}</script>
+</body></html>
