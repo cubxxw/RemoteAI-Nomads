@@ -47,8 +47,15 @@ async function staticAsset(request, env) {
   const url=new URL(request.url);
   const script=url.pathname.match(clientScript);
   if (script) {
+    const current = env.PREVIEW === 'false' && url.pathname.startsWith('/client/'+env.RELEASE_ID+'/');
     url.pathname='/'+script[1];
-    return env.ASSETS.fetch(new Request(url,request));
+    const asset = await env.ASSETS.fetch(new Request(url,request));
+    // An old URL can resolve to newer bytes after a deploy. Only give the
+    // current version a browser lifetime, never the compatibility route.
+    if (!current || asset.status !== 200 || !/javascript/i.test(asset.headers.get('Content-Type') || '')) return asset;
+    const headers = new Headers(asset.headers);
+    headers.set('Cache-Control', 'private, max-age=86400');
+    return new Response(request.method === 'HEAD' ? null : asset.body, {headers});
   }
   const asset = await env.ASSETS.fetch(request);
   if (!new URL(request.url).pathname.startsWith('/city-guides/')) return asset;
@@ -65,6 +72,19 @@ function mountedRedirect(response, requestURL, env) {
   const headers = new Headers(response.headers);
   headers.set('Location', publicURL(target.pathname + target.search + target.hash, env));
   return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
+}
+
+// Keep s-maxage on the Worker's release-keyed cache entry. The outer proxy
+// otherwise replays the first visitor's compressed HTML to incompatible clients.
+function mountedDocument(response) {
+  const policy = response.headers.get('Cache-Control') || '';
+  const type = response.headers.get('Content-Type') || '';
+  if (!/^public, max-age=0, s-maxage=\d+$/i.test(policy) || !/^(?:text\/html|application\/(?:json|xml))\b/i.test(type)) return response;
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', 'private, max-age=0, must-revalidate');
+  const vary = (headers.get('Vary') || '').toLowerCase().split(',').map(token => token.trim());
+  if (!vary.includes('*') && !vary.includes('accept-encoding')) headers.append('Vary', 'Accept-Encoding');
+  return new Response(response.body, {status:response.status, statusText:response.statusText, headers});
 }
 
 // Workers Assets normally precede the script. run_worker_first lets legacy URLs
@@ -109,5 +129,5 @@ export async function mountedRequest(request, env, ctx, handler) {
   const internal = new Request(internalURL, request);
   const response = staticPath(internalURL.pathname) && env.ASSETS
     ? await staticAsset(internal, env) : await handler(internal, env, ctx);
-  return mountedRedirect(response, internalURL, env);
+  return mountedDocument(mountedRedirect(response, internalURL, env));
 }

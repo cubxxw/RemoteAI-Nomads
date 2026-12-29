@@ -68,7 +68,9 @@ npx wrangler deploy --config wrangler.production.jsonc
 
 发布工具根据实际配置的 `SITE_ORIGIN` 生成 canonical 与站点地图；公开种子的原始发布来源另行保留，不会被改成你的站点。线上评测必须显式指定自己的域名，脚本不会默认向原站发送密钥。
 
-`/release.json` 的 release_id 必须与 `.data/deploy/manifest.json` 一致，version_id 应与发布输出一致。`/healthz` 实查 D1，而非固定返回成功。HTML 边缘缓存包含 release_id，发布后不复用旧版本 HTML。过滤结果、404 和私人接口不写入共享 HTML 缓存。
+`/release.json` 的 release_id 必须与 `.data/deploy/manifest.json` 一致，version_id 应与发布输出一致。`/healthz` 实查 D1，而非固定返回成功。Worker 内部 HTML 缓存按 release_id 区分版本。过滤结果、404 和私人接口不写入共享 HTML 缓存。
+
+公开页面经过外层转发时，浏览器每次重新验证，避免上一位访客使用的压缩格式影响下一位。上线后对同一个无参数首页依次发送只接受 `identity`、`gzip` 和支持 `br, zstd` 的 GET，核对 `Content-Encoding` 与实际解压结果。旧的外层缓存最长可能保留五分钟。当前版本目录下成功加载的脚本可在浏览器复用一天。核对跨页跳转时的脚本请求量，再用空白浏览器环境验证一次。
 
 至少在实际浏览器核验：排行预设与 URL、手机菜单、城市预算/月份、对比页月份、指南、真实图片和不存在的 URL。生产 canonical 使用正式域名；筛选页和薄内容保留 noindex。网站地图发布成功不等于搜索引擎已收录。
 
