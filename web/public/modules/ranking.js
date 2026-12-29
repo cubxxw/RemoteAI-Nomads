@@ -117,7 +117,8 @@ export function parseState(url) {
     country: /^[A-Z]{2}$/.test((p.get('country') || '').toUpperCase()) ? p.get('country').toUpperCase() : '',
     abroad: p.get('abroad') === '1',
     budget: Number.isFinite(b) && b >= 0.01 && b <= 10000000 ? Math.round(b*100)/100 : null,
-    budgetCurrency:p.get('budgetCurrency')==='CNY'?'CNY':'USD',
+    // Older links with a numeric ceiling and no currency were in USD.
+    budgetCurrency:p.get('budgetCurrency')==='CNY'||(!p.has('budgetCurrency')&&!p.has('budget'))?'CNY':'USD',
     month: Number.isInteger(m) && m > 0 && m < 13 ? m : null,
     recommendedOnly:p.get('recommendedOnly')==='1'&&(p.get('month')==='current'||Number.isInteger(m)&&m>=1&&m<=12),
     visa: !p.has('visa') ? preset.visa || '' : [
@@ -146,7 +147,8 @@ export function stateParams(s) {
   else if (s.recommendedOnly) p.set('month', 'current');
   if (s.season === SEASONAL_VIEW.id && s.month === SEASONAL_VIEW.month) p.set("season", s.season);
   if (s.budget) p.set("budget", String(s.budget));
-  if(s.budgetCurrency==='CNY')p.set('budgetCurrency','CNY');
+  if(s.budgetCurrency==='CNY' && s.budget)p.set('budgetCurrency','CNY');
+  if(s.budgetCurrency==='USD' && !s.budget)p.set('budgetCurrency','USD');
   if(s.recommendedOnly)p.set('recommendedOnly','1');
   if (s.visa) p.set("visa", s.visa);
   if (s.warm) p.set("warm", "1");

@@ -294,4 +294,8 @@ test('January day-pass meeting and rainfall are available in city markup before 
   assert.match(linked,/value="90" selected>90 分钟/);
   assert.match(linked,/data-meeting-time[^>]*>18:30/);
   assert.match(linked,/id="meeting-date" value="2027-01-04"/);
+  url.searchParams.set('callDate','2027-01-11');
+  const shared=renderCityPage(info,{},{...opts,url}).body;
+  assert.match(shared,/id="meeting-date" value="2027-01-11"/);
+  assert.match(shared,/分享网址会带上会议日期和时段/);
 });

@@ -741,3 +741,58 @@ html[data-ranking-layout="list"] .rank-photo .photo-placeholder small { display:
 .workday .desk-filter { flex-direction: row; align-items: center; min-height: 44px; gap: 6px; cursor: pointer; }
 .workday .desk-filter input { width: 18px; height: 18px; accent-color: var(--brand-brown); }
 .workday-question label + label { margin-left: 10px; }
+
+/* Keep both January examples and the first ranked city within reach on phones. */
+@media screen and (max-width: 600px) {
+  #ranking-root .rank-heading:has(.rank-display-options) [data-issue-budget] { display:none; }
+  #ranking-root .rank-heading .rank-display-options { width:auto; gap:8px; }
+  #ranking-root .rank-heading .rank-layout-switch { margin:0; }
+  #ranking-root .rank-heading .rank-layout-switch button { min-height:44px; min-width:44px; }
+  #ranking-root .rank-heading .rank-layout-switch span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  #ranking-root .rank-hero { margin: 7px 0 4px; }
+  #ranking-root .rank-cover { padding: 12px 16px; }
+  #ranking-root .rank-hero-kicker { margin: 0 0 5px; }
+  #ranking-root .rank-hero h1 { font-size: clamp(18px,5.8vw,28px); }
+  #ranking-root .rank-hero h1 > span { display:inline; }
+  #ranking-root .rank-hero-lede { margin-top: 3px; font-size:clamp(12px,3.6vw,14px); }
+  #ranking-root .rank-hero-actions { margin-top: 6px; }
+  #ranking-root .rain-preview { padding: 10px 14px 0; }
+  #ranking-root .rain-preview h2 { font-size: 17px; margin: 1px 0; }
+  #ranking-root .rain-preview .rain-samples { margin: 4px 0; gap: 3px; }
+  #ranking-root .rain-preview .rain-sample { grid-template-columns: 7.2em minmax(0,1fr) 2.8em; font-size: 14px; }
+  #ranking-root .rain-preview .rain-sample small { display:inline; margin-left: 5px; font-size: 12px; }
+  #ranking-root .rain-preview .rain-links { margin-top: 4px; }
+  #ranking-root .workday { margin: 2px 0; }
+  #ranking-root .ranking-toolbar { padding-top: 0; margin-top: 0; min-height: 0; gap: 2px; }
+  #ranking-root .ranking-view-line { margin:0; min-height:0; }
+  #ranking-root .rank-results-toolbar { margin-block:0; padding-block:0; row-gap:0; }
+  #ranking-root .rank-month-context { margin: 0; padding-block: 4px; min-height:0; }
+  #ranking-root .rank-quick-filters { padding-block:0; }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .ranking-row { grid-template-rows:auto 0 auto auto auto; row-gap: 7px; }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-photo {
+    position: relative; grid-area: 1 / 1 / 2 / -1; margin:0; height:100%; min-height:140px; aspect-ratio:auto;
+  }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-photo img {
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-identity {
+    grid-area:1 / 1 / 2 / -1; z-index:1; align-self:stretch;
+    display:flex; flex-wrap:wrap; align-items:center; align-content:flex-end; gap:2px 10px;
+    padding:64px 14px 12px; background:linear-gradient(transparent 8%,rgb(7 24 22 / 72%) 62%,rgb(7 24 22 / 93%));
+    color:white; pointer-events:none;
+  }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-identity :is(a,strong,span,p) { color:inherit; margin:0; }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-identity a { pointer-events:auto; }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-identity p { min-height:0; flex-basis:100%; line-height:1.45; }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list :is(.rank-number,.rank-row-share,.rank-compare) { z-index:2; }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .cost-cell {
+    display:flex; align-items:baseline; gap:1px 6px; flex-wrap:wrap; padding-inline:14px 0;
+  }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-season {
+    display:grid; grid-template-columns:1fr auto; align-items:center; padding:6px 14px 10px;
+  }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-season-heading { grid-column:1/-1; }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-season-range { margin:0; font-size:17px; }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-season-current { gap:6px; padding:0; border:none; }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .season-rain { grid-column:1/-1; }
+}

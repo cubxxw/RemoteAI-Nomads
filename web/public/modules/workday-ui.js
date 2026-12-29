@@ -32,7 +32,7 @@ function syncMeetingLinks() {
     const desk=desks.find(d=>d.slug===slug && (slug!=='da-nang' || d.name==='Space A'));
     if (!desk) continue;
     const {note:result}=checkMeeting(desk,Number(start.value),Number(duration.value));
-    note.textContent=`北京 ${timeLabel(Number(start.value))} 开 ${duration.value} 分钟，${desk.name} ${result} ›`;
+    note.textContent=`北京 ${timeLabel(Number(start.value))} · ${duration.value} 分钟，${desk.name} ${result}`;
   }
 }
 function update() {

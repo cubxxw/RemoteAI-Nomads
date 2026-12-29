@@ -37,6 +37,8 @@ test('published HTML relocates canonical, assets and links to the configured mou
  assert.match(body,/href="https:\/\/roamorrow.com\/nomads\/cities\/penang\/"/);
  assert.match(body,/data-nomads-base="\/nomads"/);
  assert.match(body,/src="\/nomads\/app.js"/);
+ const released=await publishedFallback(new Request('https://roamorrow.com/cities/penang/'),{...env,RELEASE_ID:'nomads-0123456789abcdef'});
+ assert.ok((await released.text()).includes('src="/nomads/client/nomads-0123456789abcdef/app.js"'));
  assert.match(body,/href="\/nomads\/cities\/tokyo\/"/);
  assert.match(body,/href="https:\/\/nomads.example.org\/evidence"/);
 });

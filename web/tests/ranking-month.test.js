@@ -59,3 +59,12 @@ test('the ranking explains whether its actual month follows the calendar or an e
   assert.match(fixed,/按10月历史气候排序/);
   assert.match(fixed,/data-follow-current-month[^>]*>跟随本月/);
 });
+
+test('a fixed travel month labels the recommended-only shortcut even across a calendar rollover',()=>{
+  const state=parseState(url('month=1&budget=6000&budgetCurrency=CNY'));
+  for(const date of dates){
+    const button=quickFilters(state,date).find(f=>f.key==='month');
+    assert.equal(button.detail,'1月');
+    assert.equal(button.label,'只看推荐');
+  }
+});

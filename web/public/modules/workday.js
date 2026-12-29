@@ -49,9 +49,26 @@ export function workdayLink(url) {
 
 export function linkedMeeting(url, slug) {
   if (!url) return null;
-  const {params}=workdayLink(url);
-  if (params.get('desk')!==slug || !params.has('call')) return null;
-  return {hour:Number(params.get('call'))/60, duration:Number(params.get('callMinutes')||30), lang:params.get('roomLang')||'en'};
+  const params=new URL(url).searchParams;
+  const call=params.get('call');
+  if (!desks.some(d=>d.slug===slug) || params.get('desk')!==slug ||
+      !/^\d{1,4}$/.test(call) || Number(call)>1410 || Number(call)%30) return null;
+  const date=params.get('callDate'),instant=new Date(date+'T00:00:00Z');
+  const dated=/^20\d{2}-\d{2}-\d{2}$/.test(date) && Number.isFinite(+instant) && instant.toISOString().slice(0,10)===date;
+  const duration=Number(params.get('callMinutes'));
+  return {hour:Number(call)/60, duration:[30,60,90,120].includes(duration)?duration:30,
+    lang:params.get('roomLang')==='zh'?'zh':'en', ...(dated?{date}:{})};
+}
+
+export function meetingLink(href,slug,{date,hour,duration,lang}) {
+  const url=new URL(href);
+  url.searchParams.set('desk',slug);
+  url.searchParams.set('call',String(hour*60));
+  url.searchParams.set('callMinutes',String(duration));
+  url.searchParams.set('roomLang',lang);
+  if (date) url.searchParams.set('callDate',date);
+  else url.searchParams.delete('callDate');
+  return url.href;
 }
 
 export function localRange(time, duration) {

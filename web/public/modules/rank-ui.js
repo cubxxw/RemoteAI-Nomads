@@ -296,11 +296,16 @@ function syncControls(editingBudget=false) {
     if (directory.innerHTML !== html) directory.innerHTML = html;
   }
   const issueBudget = root.querySelector('[data-issue-budget]');
-  if (issueBudget) issueBudget.hidden = !!state.month && state.month !== SEASONAL_VIEW.month;
+  if (issueBudget) {
+    const month=displayMonth(state);
+    issueBudget.hidden=state.budgetCurrency==='CNY' && state.budget===6000;
+    issueBudget.href=sitePath('/?budget=6000&budgetCurrency=CNY&month='+month+(month===SEASONAL_VIEW.month?'&season='+SEASONAL_VIEW.id:''));
+    issueBudget.firstChild.nodeValue=month+' 月 · ¥6,000 以内 ';
+  }
   const source = root.querySelector('#rank-cny-source');
   if (source) source.hidden = state.budgetCurrency !== 'CNY';
   const seasonNote = document.querySelector('#rank-season-note');if (seasonNote) seasonNote.hidden = state.season !== SEASONAL_VIEW.id;
-  for (const filter of quickFilters(state)) { const button=root.querySelector(`[data-quick-filter="${filter.key}"]`);button.classList.toggle('selected',filter.selected);button.setAttribute('aria-pressed',String(filter.selected));if(filter.detail)button.querySelector('span').textContent=filter.detail; }
+  for (const filter of quickFilters(state)) { const button=root.querySelector(`[data-quick-filter="${filter.key}"]`);button.classList.toggle('selected',filter.selected);button.setAttribute('aria-pressed',String(filter.selected));if(filter.detail){button.firstChild.nodeValue=filter.label;button.querySelector('span').textContent=filter.detail;} }
   renderWeightPreview();
   for (const input of weightInputs) {
     const key = input.dataset.weight;
@@ -435,6 +440,10 @@ root.addEventListener('click', event => {
     try { preferenceStorage.removeItem(TRIP_MONTH_KEY); } catch {}
   });
   const quick=event.target.closest('[data-quick-filter]');if(quick)change(()=>{
+    if(quick.dataset.quickFilter==='month' && state.month){
+      applyRankingFilter(state,'recommendedOnly',!state.recommendedOnly);
+      return;
+    }
     toggleQuickFilter(state,quick.dataset.quickFilter);
     if(quick.dataset.quickFilter==='month')try { preferenceStorage.removeItem(TRIP_MONTH_KEY); } catch {}
   });
@@ -478,7 +487,7 @@ root.addEventListener('change', event => {
 });
 document.querySelector('#recommended-only').addEventListener('change',event=>change(()=>{applyRankingFilter(state,'recommendedOnly',event.target.checked);}));
 document.querySelector('#include-incomplete').addEventListener('change', event => change(() => { state.incomplete = event.target.checked; }));
-document.querySelector('#clear-filters').addEventListener('click', () => change(() => { Object.assign(state,{q:'',region:'',country:'',abroad:false,budget:null,budgetCurrency:'USD',month:null,recommendedOnly:false,visa:'',season:'',warm:false,incomplete:false});search.value = ''; }));
+document.querySelector('#clear-filters').addEventListener('click', () => change(() => { Object.assign(state,{q:'',region:'',country:'',abroad:false,budget:null,budgetCurrency:'CNY',month:null,recommendedOnly:false,visa:'',season:'',warm:false,incomplete:false});search.value = ''; }));
 document.querySelector('#reset-weights').addEventListener('click', () => {endWeightGesture();change(() => {state.weights = {...DEFAULT_WEIGHTS};});});
 document.addEventListener('pointerdown', event => { if (!filterPopover.hidden && !filterPopover.contains(event.target) && !filterToggle.contains(event.target)) closeFilters(); });
 document.addEventListener('focusin', event => { if (!filterPopover.hidden && !filterPopover.contains(event.target) && !filterToggle.contains(event.target)) closeFilters(); });

@@ -5,7 +5,7 @@ import {comparisonMetadata} from './comparison-metadata.js';
 import {comparisonArticle,renderComparisonArticle} from './comparison-article.js';
 import {rankingPageFromData} from './rank-pages.js';
 import {destinationDirectoryPage} from './destination-directory.js';
-import {relocatePublishedHTML,publicURL} from './site-path.js';
+import {relocatePublishedHTML,publicURL,releaseScripts} from './site-path.js';
 const security={
   'X-Content-Type-Options':'nosniff',
   'Referrer-Policy':'strict-origin-when-cross-origin',
@@ -57,6 +57,7 @@ export async function publishedFallback(request,env){
     let body=asset.body;
     if((headers.get('Content-Type')||'').includes('text/html')){
       body=relocatePublishedHTML(await asset.text(),manifest.origin||url.origin,{...env,SITE_ORIGIN:env.SITE_ORIGIN||url.origin});
+      body=releaseScripts(body,env);
       if(!/property=["']og:image["']/.test(body)){const image=publicURL('/images/share-default.png',env);body=body.replace(/<\/head>/i,()=>`<meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Roamorrow Nomads 城市与出发资料"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}"></head>`);}
 
       if(url.search){
