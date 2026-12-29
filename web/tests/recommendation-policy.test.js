@@ -169,3 +169,22 @@ test('AI month-based scores and comparison metrics agree with the requested mont
   }
  }finally{db.close()}
 });
+
+test('agent max_budget and its suggested ranking link use the same USD ceiling regardless of UI defaults',async()=>{
+  const {parseAnswer}=await import('../agent/answer.mjs');
+  const {db,env}=environment();
+  try {
+    const args={query:'chiang-mai',max_budget:1000};
+    const result=await executeNomadTool(env,'search_cities',args);
+    const run={id:'usd',calls:1,cities:new Map(),evidence:new Map([['E1',{tool:'search_cities',args,result}]])};
+    const answer=parseAnswer(JSON.stringify({answer:'USD',evidence_ids:['E1'],suggested_filters:{budget:1000}}),run);
+    const selected=parseState(new URL(answer.ranking_url,env.SITE_ORIGIN));
+    assert.equal(selected.q,'chiang-mai');
+    assert.equal(selected.budgetCurrency,'USD');
+    assert.equal(selected.budget,1000);
+    assert.equal(result.data.matched,1);
+    assert.deepEqual(rankCities(catalog,selected).map(c=>c.slug),['chiang-mai']);
+    const below=await executeNomadTool(env,'search_cities',{...args,max_budget:800});
+    assert.equal(below.data.matched,0);
+  } finally {db.close()}
+});

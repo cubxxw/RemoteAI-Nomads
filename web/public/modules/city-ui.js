@@ -155,6 +155,12 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
   let previewMeeting=Boolean(lengthInput && (linked || !initialMeeting?.date));
   let exampleDay=Boolean(lengthInput && !initialMeeting?.date);
   let refreshExample=()=>{};
+  let copyGeneration=0;
+  const feedback=root.querySelector('[data-meeting-feedback]');
+  function invalidateCopy() {
+    copyGeneration++;
+    if(feedback)feedback.textContent='';
+  }
   if (initialMeeting) {
     if (initialMeeting.date) root.querySelector('#meeting-date').value=initialMeeting.date;
     root.querySelector('#meeting-hour').value=String(initialMeeting.hour);
@@ -170,6 +176,7 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
     updateMonth();
   });
   function updateMonth({writeURL=true}={}) {
+    invalidateCopy();
     const values = monthValues(data, monthSelect.value);
     root.querySelector('[data-month-temperature]').textContent = climateText(values.mean, '°C');
     root.querySelector('[data-month-rain]').textContent = climateText(values.rain, ' mm');
@@ -381,9 +388,8 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
         brief.push(label.dataset.deskName+' '+label.textContent);
         label.dataset.covered=String(Boolean(result && weekday>0 && weekday<6 && outcome.fits));
       }
-      const feedback=root.querySelector('[data-meeting-feedback]');
+      invalidateCopy();
       if (feedback) {
-        feedback.textContent='';
         root.querySelector('[data-copy-meeting]').disabled=!result || !date.validity.valid;
       }
       const summary=root.querySelector('[data-pass-summary]');
@@ -406,11 +412,15 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
         link.hash='work';
         const href=meetingLink(link,slug,{date:exampleDay?null:date.value,hour:Number(hour.value),
           duration:Number(lengthInput.value),lang:language.value});
-        const note=root.querySelector('[data-meeting-feedback]');
+        invalidateCopy();
+        const operation=copyGeneration;
+        const confirmation=exampleDay?'已复制月份和时段。':'已复制日期和时段。';
         try{
           await navigator.clipboard.writeText(href);
-          note.textContent=exampleDay?'已复制月份和时段。':'已复制日期和时段。';
-        }catch{note.textContent='请手动复制链接 '+href;}
+          if (operation===copyGeneration) feedback.textContent=confirmation;
+        }catch{
+          if (operation===copyGeneration) feedback.textContent='请手动复制链接 '+href;
+        }
       });
     }
     function chooseMeeting(event) {

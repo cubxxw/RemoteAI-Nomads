@@ -95,6 +95,7 @@ export function parseAnswer(text, run) {
         q: a.query || (a.country ? lastSearch.result.data.country?.name_zh || a.country : ""),
         region: a.region || "",
         budget: a.max_budget || null,
+        ...(a.max_budget ? {budgetCurrency:"USD"} : {}),
         month: a.month || null,
         recommendedOnly:!!a.month&&a.recommended_only===true,
         visa: a.visa || "",
