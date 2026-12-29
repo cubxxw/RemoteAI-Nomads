@@ -25,13 +25,14 @@ import {
 } from "./ranking.js";
 import { RankMap } from "./rank-map.js";
 import { UI_PRESETS, additionalFilters, viewLabel, restorePreference, savePreference, commandItems, applyRankingFilter, quickFilters, toggleQuickFilter } from "./rank-controls.js";
+import {workdayLink} from './workday.js';
 const root = document.querySelector("#ranking-root");
 const data = unpackRankingData(
   JSON.parse(document.querySelector("#ranking-data").textContent),
 );
 const preferenceStorage = { getItem: key => localStorage.getItem(key), setItem: (key,value) => localStorage.setItem(key,value), removeItem: key => localStorage.removeItem(key) };
 initRankingPresentation(root, preferenceStorage);
-let state = restorePreference(new URL(location.href), preferenceStorage),
+let state = restorePreference(workdayLink(location.href).ranking, preferenceStorage),
   ranked = [],
   frame = 0,
   active = null,
@@ -244,7 +245,11 @@ function checkpoint() {
   if (undoStack.length > 30) undoStack.shift();
 }
 function commit(replace = false) {
-  const query = stateParams(state).toString(), url = location.pathname + (query ? '?' + query : '');
+  const params = stateParams(state);
+  if (replace && location.hash === '#workday') {
+    for (const [name,value] of workdayLink(location.href).params) params.set(name,value);
+  }
+  const query = params.toString(), url = location.pathname + (query ? '?' + query : '');
   if (location.pathname + location.search !== url) history[replace ? 'replaceState' : 'pushState']({nomads:true},'',url + (replace && location.hash === '#workday' ? location.hash : ''));
   savePreference(state, preferenceStorage);
 }

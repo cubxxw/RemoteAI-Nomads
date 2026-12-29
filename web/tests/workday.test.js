@@ -93,3 +93,20 @@ test('a failed catalog photo retries its own thumbnail only once',async()=>{
   assert.ok(replacement);
   assert.equal(img.src,undefined);
 });
+
+test('a city handoff keeps saved ranking filters and validates the desk and time separately',async()=>{
+  const {workdayLink}=await import('../public/modules/workday.js');
+  const {restorePreference,PREFERENCE_KEY}=await import('../public/modules/rank-controls.js');
+  const storage={getItem:key=>key===PREFERENCE_KEY?JSON.stringify({version:1,query:'month=1&budget=6000&budgetCurrency=CNY'}):null};
+  const {ranking,params}=workdayLink('https://roamorrow.com/nomads/?desk=penang&call=540#workday');
+  assert.equal(params.toString(),'desk=penang&call=540');
+  assert.equal(ranking.search,'');
+  const restored=restorePreference(ranking,storage);
+  assert.equal(restored.budget,6000);
+  assert.equal(restored.month,1);
+  assert.equal(restored.budgetCurrency,'CNY');
+  const direct=workdayLink('https://roamorrow.com/nomads/?desk=da-nang&month=9&call=1380#workday');
+  assert.equal(restorePreference(direct.ranking,storage).month,9);
+  assert.equal(direct.params.toString(),'desk=da-nang');
+  assert.equal(workdayLink('https://roamorrow.com/?desk=other&call=540').params.size,0);
+});

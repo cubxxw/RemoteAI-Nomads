@@ -1,4 +1,4 @@
-import {checkMeeting, desks, roomQuestion, timeLabel} from './workday.js';
+import {checkMeeting, desks, roomQuestion, timeLabel, workdayLink} from './workday.js';
 
 const panel = document.querySelector('.workday');
 const start = panel.querySelector('#call-start');
@@ -10,11 +10,9 @@ const question = panel.querySelector('blockquote');
 const copy = panel.querySelector('[data-copy-room]');
 const status = panel.querySelector('[data-copy-status]');
 
-const request = new URLSearchParams(location.search);
-if (desks.some(d=>d.slug===request.get('desk'))) {
-  city.value = request.get('desk');
-  if (Array.from(start.options).some(o=>o.value===request.get('call'))) start.value = request.get('call');
-}
+const {params} = workdayLink(location.href);
+if (params.has('desk')) city.value = params.get('desk');
+if (params.has('call')) start.value = params.get('call');
 
 function update() {
   const results = desks.map(desk=>checkMeeting(desk, Number(start.value), Number(duration.value)));
@@ -42,7 +40,15 @@ function update() {
 }
 
 panel.querySelector('.workday-fields').hidden = city.parentElement.hidden = language.parentElement.hidden = copy.hidden = false;
-panel.addEventListener('change', update);
+panel.addEventListener('change', event=>{
+  update();
+  if (location.hash==='#workday' && (event.target===city || event.target===start)) {
+    const url = new URL(location.href);
+    url.searchParams.set('desk',city.value);
+    url.searchParams.set('call',start.value);
+    history.replaceState(history.state,'',url);
+  }
+});
 copy.addEventListener('click', async ()=>{
   const text = question.textContent;
   try {

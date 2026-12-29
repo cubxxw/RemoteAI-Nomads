@@ -318,6 +318,9 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
         const minutes = Number(hour.value)*60;
         if (minutes>=480 && minutes<=1320) url.searchParams.set('call',String(minutes));
         else url.searchParams.delete('call');
+        workday.textContent = url.searchParams.has('call')
+          ? '换会议时长，复制中英文看房询问 ↗'
+          : '仅支持北京 08:00–22:00 开会，打开晚八点示例 ↗';
         workday.href = url.href;
       }
       for (const label of root.querySelectorAll('[data-desk-hours]')) {

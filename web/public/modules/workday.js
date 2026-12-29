@@ -27,3 +27,18 @@ export function roomQuestion(local, lang='en') {
   if (lang==='zh') return `你好，我一个人从 [入住日] 住到 [退房日]，工作日当地时间 ${local} 要开视频会。能在这个时段发一段从实际房间书桌拍的关窗视频，附上上传速度和丢包率吗？下午西晒到几点，空调会直吹桌子吗？含杂费的房租多少，水电单价怎么算？押金有收据吗，何时退还，取消怎么扣款？`;
   return `Hi! I’m staying solo from [check-in] to [check-out]. I have video calls on weekdays from ${local} local time. Could you record a short video from the actual desk with the window closed at that time and share the Wi-Fi upload speed and packet loss? Does afternoon sun hit the screen or the AC blow onto the desk? What’s the total rent with fees, and what are the water and electricity rates? Do you give a deposit receipt? When is it refunded, and what’s the cancellation policy?`;
 }
+
+// A city can link to its desk without resetting the visitor's ranking filters.
+export function workdayLink(url) {
+  const ranking = new URL(url);
+  const desk = ranking.searchParams.get('desk');
+  const call = ranking.searchParams.get('call');
+  ranking.searchParams.delete('desk');
+  ranking.searchParams.delete('call');
+  const params = new URLSearchParams();
+  if (desks.some(d=>d.slug===desk)) {
+    params.set('desk',desk);
+    if (Number(call)>=480 && Number(call)<=1320 && Number(call)%30===0) params.set('call',String(Number(call)));
+  }
+  return {ranking,params};
+}
