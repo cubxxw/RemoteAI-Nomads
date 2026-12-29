@@ -1,12 +1,40 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/worker.js';
+import {mountedRequest} from '../src/site-path.js';
 import {shell} from '../src/render.js';
 import {withPlanMonth} from '../public/modules/trip-state.js';
 import {countryHref,renderCountryPreview} from '../public/modules/country-map.js';
 
 const site = 'https://roamorrow.com/nomads';
 const context = {waitUntil() {}};
+
+test('only the Worker shares cached documents, before the proxy negotiates compression', async () => {
+  for (const method of ['GET','HEAD']) {
+    const source = new Response(method === 'HEAD' ? null : '清迈', {headers:{
+      'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'public, max-age=0, s-maxage=300',
+      'Vary':'Origin', 'X-Robots-Tag':'index, follow'
+    }});
+    const response = await mountedRequest(new Request(site+'/', {method}), {SITE_ORIGIN:site}, context, () => source);
+    assert.equal(source.headers.get('Cache-Control'),'public, max-age=0, s-maxage=300');
+    assert.equal(response.headers.get('Cache-Control'),'private, max-age=0, must-revalidate');
+    assert.equal(response.headers.get('Vary'),'Origin, Accept-Encoding');
+    assert.equal(response.headers.get('X-Robots-Tag'),'index, follow');
+    assert.equal(await response.text(),method === 'HEAD' ? '' : '清迈');
+  }
+});
+
+test('mounted snapshots negotiate encoding once and private responses keep their policy', async () => {
+  for (const [rule,expected] of [
+    ['public, max-age=0, s-maxage=60','private, max-age=0, must-revalidate'],
+    ['no-store','no-store'],['public, max-age=60','public, max-age=60'],
+  ]) {
+    const response = await mountedRequest(new Request(site+'/api/rankings'), {SITE_ORIGIN:site}, context,
+      () => Response.json([], {headers:{'Cache-Control':rule,'Vary':'accept-encoding'}}));
+    assert.equal(response.headers.get('Cache-Control'),expected);
+    assert.equal(response.headers.get('Vary'),'accept-encoding');
+  }
+});
 
 test('mounted release endpoint stays inside the public namespace without redirecting', async () => {
   const response = await worker.fetch(new Request('https://nomads.cubxxw.com/nomads/release.json'), {
@@ -34,6 +62,23 @@ test('mounted static resources reach the asset binding at their original path', 
   }, context);
   assert.equal(response.status, 200);
   assert.equal(await response.text(), '/app.js?v=2');
+});
+
+test('repeat visits reuse only successful JS for the current production release', async () => {
+  const id = 'nomads-0123456789abcdef';
+  const file = '/client/'+id+'/modules/workday.js';
+  for (const [url, status, preview, reuse] of [
+    [file,200,'false',true], [file,404,'false',false], [file,200,'true',false],
+    [file.replace('0123','aaaa'),200,'false',false], ['/app.js',200,'false',false],
+  ]) {
+    const env = {SITE_ORIGIN:site, RELEASE_ID:id, PREVIEW:preview, ASSETS:{
+      fetch:() => new Response('export {}', {status,headers:{'Cache-Control':'no-cache','Content-Type':'text/javascript'}})
+    }};
+    const response = await worker.fetch(new Request(site+url),env,context);
+    assert.equal(response.headers.get('Cache-Control'),reuse ? 'private, max-age=86400' : 'no-cache');
+    assert.equal(response.status,status);
+    assert.equal(await response.text(),'export {}');
+  }
 });
 
 test('legacy redirects retain deep paths and shared filters after cutover is enabled', async () => {
