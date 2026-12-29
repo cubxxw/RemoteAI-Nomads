@@ -60,13 +60,12 @@ export function cityDayPasses(slug) {
   const selected = desks.filter(d=>d.slug===slug);
   if (!selected.length) return '';
   const rows = selected.map(d=>`<li><a href="${d.url}">${d.name} ↗</a> · ${d.price}
-    <br>${timeLabel(d.open)}–${timeLabel(d.close)} <span data-desk-hours="${d.open},${d.close}"></span></li>`).join('');
+    <br>${timeLabel(d.open)}–${timeLabel(d.close)} <span data-desk-name="${d.name}" data-desk-hours="${d.open},${d.close}"></span></li>`).join('');
   const other = (otherPasses[slug] || []).map(([name, note, link, second])=>
     `<li><a href="${link}">${name} ↗</a> · ${note}${second ? ` · <a href="${second}">另一处说明 ↗</a>` : ''}</li>`).join('');
   return `<div class="city-day-passes"><h4>工作日日票 · 当地时间</h4>
     <p>按上面的时段判断，假设已办入场。电话亭、节假日和临时休店另问。</p>
     <ul>${rows}</ul><small>2026-12-29 查阅门店网页，未到店实测。</small>
-    ${other ? `<h4>另两家 · 2026-12-27 查阅</h4><ul>${other}</ul>` : ''}
     <a data-workday-link href="/?desk=${slug}#workday">比较三城日票 ↗</a>
     <details class="room-request" hidden>
       <summary>复制看房询问 · 中 / EN</summary>
@@ -76,5 +75,6 @@ export function cityDayPasses(slug) {
       <button type="button" data-copy-room hidden>复制询问</button>
       <span role="status" data-copy-status></span>
     </details>
+    ${other ? `<h4>另两家 · 2026-12-27 查阅</h4><ul>${other}</ul>` : ''}
   </div>`;
 }

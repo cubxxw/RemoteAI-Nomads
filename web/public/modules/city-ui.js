@@ -1,4 +1,4 @@
-import {linkedMeeting,roomQuestion,localRange,checkMeeting,onCopyRoom} from './workday.js';
+import {exampleDate,linkedMeeting,roomQuestion,localRange,checkMeeting,onCopyRoom} from './workday.js';
 import {TRAVELER_FIELDS,estimateTravelerBudget,budgetBalance} from './traveler-budget.js';
 import {TRIP_MONTH_KEY,planMonth,readCityPlan,writeCityPlan,restoredValues,restoreQuote} from './trip-state.js';
 export const numberOrNull = (value) => value === null || value === undefined || value === '' || !Number.isFinite(Number(value)) ? null : Number(value);
@@ -151,6 +151,9 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
   const lengthInput=root.querySelector('#meeting-duration');
   const linked=lengthInput && linkedMeeting(location.href,slug);
   const initialMeeting=linked||storedPlan?.meeting;
+  // A linked schedule is a preview. Editing costs alone must not replace a saved call.
+  let previewMeeting=Boolean(lengthInput && !initialMeeting?.date);
+  let refreshExample=()=>{};
   if (initialMeeting) {
     if (initialMeeting.date) root.querySelector('#meeting-date').value=initialMeeting.date;
     root.querySelector('#meeting-hour').value=String(initialMeeting.hour);
@@ -183,6 +186,7 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
     root.querySelector('[data-month-note]').textContent = /继承|Notion/.test(values.note) ? '月份建议来自旧资料，选日期时也看看对应的气温和降雨。' : values.note || '这个月份暂无建议，可以参考气温和雨量。';
     root.querySelectorAll('[data-chart-month]').forEach(node => node.classList.toggle('is-current', Number(node.dataset.chartMonth) === values.month));
     updateChart(values.month);
+    if (previewMeeting) refreshExample(values.month);
     root.querySelector('[data-selected-month]').textContent = `${values.month} 月`;
     if(writeURL){const url=new URL(location.href);url.searchParams.set('month',String(values.month));history.replaceState(null,'',url);}
     try{localStorage.setItem(TRIP_MONTH_KEY,String(values.month));}catch{}
@@ -236,8 +240,11 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
       if(estimateTravelerBudget(values,days.value,invalid).error||ceilingInput&&!ceilingInput.validity.valid){if(status)status.textContent='金额或天数尚未填写完整，修正后自动保存。';return;}
       const date=root.querySelector('#meeting-date'),hour=root.querySelector('#meeting-hour');
       if(!date.value||!date.validity.valid){if(status)status.textContent='会议日期尚未填写完整，修正后自动保存。';return;}
-      const saved=writeCityPlan(planStorage,slug,{version:1,month:Number(monthSelect.value),days:Number(days.value),currency:currency.value,...(ceilingAmount!==null?{ceiling:{amount:ceilingAmount,...(ceilingQuote?{quote:ceilingQuote}:{})}}:{}),meeting:{date:date.value,hour:Number(hour.value),...(lengthInput?{duration:Number(lengthInput.value)}:{})},values:Object.fromEntries(keys.map(key=>[key,{amount:values[key],origin:inputs[key]?.dataset.origin||'missing',...(cleared[key]?{cleared:true}:{}),...(quotes[key]?{quote:quotes[key]}:{})}]))});
-      if(status)status.textContent=staleFx.size?'部分外币暂沿用上次人民币换算，原币报价已保留，汇率待补。':saved?'报价、月份和会议安排已保存在本机，离开后可继续。':'这次没能保存，请检查输入，或先记下报价。';
+      const meeting=previewMeeting ? storedPlan?.meeting : {
+        date:date.value,hour:Number(hour.value),...(lengthInput?{duration:Number(lengthInput.value)}:{})
+      };
+      const saved=writeCityPlan(planStorage,slug,{version:1,month:Number(monthSelect.value),days:Number(days.value),currency:currency.value,...(ceilingAmount!==null?{ceiling:{amount:ceilingAmount,...(ceilingQuote?{quote:ceilingQuote}:{})}}:{}),meeting,values:Object.fromEntries(keys.map(key=>[key,{amount:values[key],origin:inputs[key]?.dataset.origin||'missing',...(cleared[key]?{cleared:true}:{}),...(quotes[key]?{quote:quotes[key]}:{})}]))});
+      if(status)status.textContent=staleFx.size?'部分外币暂沿用上次人民币换算，原币报价已保留，汇率待补。':saved?(previewMeeting?'报价和月份已保存。示例时段不会改动你原来的会议。':'报价、月份和会议安排已保存在本机，离开后可继续。'):'这次没能保存，请检查输入，或先记下报价。';
     };
     function openAdjustment(focusKey='rent') {
       if(adjustment){adjustment.open=true;adjustment.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
@@ -329,6 +336,10 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
       onCopyRoom(room.querySelector('[data-copy-room]'),room.querySelector('blockquote'),room.querySelector('[data-copy-status]'));
       language.addEventListener('change',updateMeeting);
     }
+    refreshExample=month=>{
+      date.value=exampleDate(new Date(Date.now()+8*3600000).toISOString().slice(0,10),month);
+      updateMeeting();
+    };
     function updateMeeting() {
       const result = meetingTime(date.value, Number(hour.value), data.timeZone);
       root.querySelector('[data-meeting-time]').textContent = result?.time || '待补充';
@@ -360,16 +371,22 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
         workday.href = url.href;
       }
       const weekday = result && new Date(result.date+'T00:00:00Z').getUTCDay();
+      const brief=[];
       for (const label of root.querySelectorAll('[data-desk-hours]')) {
         const [open, close] = label.dataset.deskHours.split(',').map(Number);
         const [h,m] = (result?.time || '').split(':').map(Number);
         const outcome=checkMeeting({open,close,behind:0},h*60+m,duration);
         label.textContent = !result ? '' : weekday===0 || weekday===6 ? '周末另询' : outcome.note;
+        brief.push(label.dataset.deskName+' '+label.textContent);
         label.dataset.covered=String(Boolean(result && weekday>0 && weekday<6 && outcome.fits));
       }
-      persistPlan();
+      const summary=root.querySelector('[data-pass-summary]');
+      if (summary) summary.textContent=!result ? '' : weekday===0 || weekday===6 ? '周末开放时段请另询门店。' : brief.join('。')+'。';
+      const hint=root.querySelector('[data-meeting-hint]');
+      if (hint) hint.textContent=previewMeeting ? '日期为示例，可改成实际会议日。' : '';
     }
     function chooseMeeting() {
+      previewMeeting=false;
       planDirty=true;
       if (linked) {
         const url=new URL(location.href);
@@ -377,6 +394,7 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
         history.replaceState(history.state,'',url);
       }
       updateMeeting();
+      persistPlan();
     }
     for(const input of [date,hour,lengthInput]) input?.addEventListener('change',chooseMeeting);
     updateMeeting();

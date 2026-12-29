@@ -10,12 +10,14 @@ const question = panel.querySelector('blockquote');
 const copy = panel.querySelector('[data-copy-room]');
 const status = panel.querySelector('[data-copy-status]');
 
+let comparing = false;
 // Carry the active example only to the three cities with day-pass evidence.
 function syncMeetingLinks() {
   for (const link of document.querySelectorAll('#ranking-root a[href*="/cities/"]')) {
     const url=new URL(link.href);
     const slug=url.pathname.match(/\/cities\/([^/]+)\/$/)?.[1];
     if (url.origin!==location.origin || !desks.some(d=>d.slug===slug)) continue;
+    if (!comparing && !link.hasAttribute('data-desk-city')) continue;
     const month=document.querySelector('#ranking-root').dataset.planMonth;
     if (link.hasAttribute('data-desk-city') && !month) url.searchParams.delete('month');
     if (month) url.searchParams.set('month',month);
@@ -64,6 +66,7 @@ panel.querySelector('.workday-fields').hidden = city.parentElement.hidden = lang
 function restoreWorkday() {
   if (location.hash !== '#workday') return;
   const {params} = workdayLink(location.href);
+  comparing = true;
   panel.open = true;
   city.value = params.get('desk') || desks[0].slug;
   start.value = params.get('call') || '1200';
@@ -76,6 +79,7 @@ window.addEventListener('hashchange',restoreWorkday);
 window.addEventListener('popstate',restoreWorkday);
 restoreWorkday();
 panel.addEventListener('change', ()=>{
+  comparing = true;
   update();
   const url = new URL(location.href);
   url.hash = 'workday';

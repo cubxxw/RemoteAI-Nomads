@@ -130,3 +130,10 @@ test('a half-hour URL and a longer meeting keep their meaning on the city page',
   assert.equal(checkMeeting(space,1170,90).note,'散会即关门，不能超时');
   assert.equal(localRange('23:30',90),null);
 });
+
+test('a weekend at month end never shifts the example into the next month',async()=>{
+  const {exampleDate}=await import('../public/modules/workday.js');
+  for(const day of ['2027-01-30','2027-01-31']) assert.equal(exampleDate(day,1),'2027-01-29');
+  assert.equal(exampleDate('2027-12-31',1),'2028-01-04');
+  assert.equal(exampleDate('2027-01-02',1),'2027-01-04');
+});

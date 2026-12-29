@@ -82,5 +82,7 @@ export function exampleDate(today,month) {
   const now=current.getUTCMonth()+1;
   const day=month===now?current:new Date(Date.UTC(current.getUTCFullYear()+Number(month<now),month-1,4));
   while ([0,6].includes(day.getUTCDay())) day.setUTCDate(day.getUTCDate()+1);
+  // A month ending on the weekend still needs an example in that month.
+  if (day.getUTCMonth()+1 !== month) day.setUTCDate(day.getUTCDate()-3);
   return day.toISOString().slice(0,10);
 }
