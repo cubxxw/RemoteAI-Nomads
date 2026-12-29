@@ -119,18 +119,18 @@
 大陆普通护照的入境标签只供初筛，停留期限和工作许可请[分开查](guides/entry-and-work.md)。
 
 <table aria-label="2026年12月十城推荐">
-<thead><tr><th scope="col" width="332">城市 · 月花费</th><th scope="col" width="458">12月舒适度与提醒</th></tr></thead>
+<thead><tr><th scope="col" width="379">城市月花费</th><th scope="col" width="411">12月舒适度与提醒</th></tr></thead>
 <tbody>
-<tr><td>1&nbsp;🇹🇭 <a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a>　 <strong>≈¥5,679</strong> ≈$850</td><td>24°C · 9.9分 免签　　 Baannoi 旺季押一付一</td></tr>
-<tr><td>2&nbsp;🇵🇭 <a href="https://roamorrow.com/nomads/cities/baguio/?month=12">碧瑶</a>　 <strong>≈¥4,543</strong> ≈$680</td><td>19°C · 9.4分 免签　　 14日免签，限两座指定机场</td></tr>
-<tr><td>3&nbsp;🇮🇳 <a href="https://roamorrow.com/nomads/cities/bangalore/?month=12">班加罗尔</a>　 <strong>≈¥3,541</strong> ≈$530</td><td>21°C · 10.0分 需签证　　 这家 WeWork，周六16时关门</td></tr>
-<tr><td>4&nbsp;🇹🇭 <a href="https://roamorrow.com/nomads/cities/bangkok/?month=12">曼谷</a>　 <strong>≈¥6,948</strong> ≈$1,040</td><td>27°C · 9.2分 免签　　 每次入境，都要重填TDAC</td></tr>
-<tr><td>5&nbsp;🇻🇳 <a href="https://roamorrow.com/nomads/cities/da-lat/?month=12">大叻</a>　 <strong>≈¥4,877</strong> ≈$730</td><td>17°C · 9.6分 电子签　　 最长90天，核对入境次数</td></tr>
-<tr><td>6&nbsp;🇳🇵 <a href="https://roamorrow.com/nomads/cities/kathmandu/?month=12">加德满都</a>　 <strong>≈¥3,006</strong> ≈$450</td><td>12°C · 7.8分 落地签　　 旅游签免签证费，禁止就业</td></tr>
-<tr><td>7&nbsp;🇲🇾 <a href="https://roamorrow.com/nomads/cities/penang/?month=12">槟城</a>　 <strong>≈¥6,280</strong> ≈$940</td><td>28°C · 8.0分 免签　　 Settlements 日票9至17时</td></tr>
-<tr><td>8&nbsp;🇹🇭 <a href="https://roamorrow.com/nomads/cities/chiang-rai/?month=12">清莱</a>　 <strong>≈¥5,211</strong> ≈$780</td><td>23°C · 10.0分 免签　　 短访每180日，累计最多90日</td></tr>
-<tr><td>9&nbsp;🇨🇳 <a href="https://roamorrow.com/nomads/cities/shenzhen/?month=12">深圳</a>　 <strong>≈¥7,215</strong> ≈$1,080</td><td>18°C · 10.0分 境内　　 机场站往红岭南，末班00:02</td></tr>
-<tr><td>10&nbsp;🇴🇲 <a href="https://roamorrow.com/nomads/cities/muscat/?month=12">马斯喀特</a>　 <strong>≈¥8,952</strong> ≈$1,340</td><td>24°C · 10.0分 免签　　 旅游免签14日，不可延期</td></tr>
+<tr><td>1&nbsp;<a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a>　 <strong>≈¥5,679</strong> ≈$850</td><td>24°C · 9.9分 🇹🇭免签　　 旺季押一付一（Baannoi）</td></tr>
+<tr><td>2&nbsp;<a href="https://roamorrow.com/nomads/cities/baguio/?month=12">碧瑶</a>　 <strong>≈¥4,543</strong> ≈$680</td><td>19°C · 9.4分 🇵🇭免签　　 14日免签，限两座指定机场</td></tr>
+<tr><td>3&nbsp;<a href="https://roamorrow.com/nomads/cities/bangalore/?month=12">班加罗尔</a>　 <strong>≈¥3,541</strong> ≈$530</td><td>21°C · 10.0分 🇮🇳需签证　　 这家 WeWork，周六16时关门</td></tr>
+<tr><td>4&nbsp;<a href="https://roamorrow.com/nomads/cities/bangkok/?month=12">曼谷</a>　 <strong>≈¥6,948</strong> ≈$1,040</td><td>27°C · 9.2分 🇹🇭免签　　 每次入境，都要重填TDAC</td></tr>
+<tr><td>5&nbsp;<a href="https://roamorrow.com/nomads/cities/da-lat/?month=12">大叻</a>　 <strong>≈¥4,877</strong> ≈$730</td><td>17°C · 9.6分 🇻🇳电子签　　 最长90天，核对入境次数</td></tr>
+<tr><td>6&nbsp;<a href="https://roamorrow.com/nomads/cities/kathmandu/?month=12">加德满都</a>　 <strong>≈¥3,006</strong> ≈$450</td><td>12°C · 7.8分 🇳🇵落地签　　 旅游签免签证费，禁止就业</td></tr>
+<tr><td>7&nbsp;<a href="https://roamorrow.com/nomads/cities/penang/?month=12">槟城</a>　 <strong>≈¥6,280</strong> ≈$940</td><td>28°C · 8.0分 🇲🇾免签　　 Settlements 日票9至17时</td></tr>
+<tr><td>8&nbsp;<a href="https://roamorrow.com/nomads/cities/chiang-rai/?month=12">清莱</a>　 <strong>≈¥5,211</strong> ≈$780</td><td>23°C · 10.0分 🇹🇭免签　　 短访每180日，累计最多90日</td></tr>
+<tr><td>9&nbsp;<a href="https://roamorrow.com/nomads/cities/shenzhen/?month=12">深圳</a>　 <strong>≈¥7,215</strong> ≈$1,080</td><td>18°C · 10.0分 🇨🇳境内　　 机场站往红岭南，末班00:02</td></tr>
+<tr><td>10&nbsp;<a href="https://roamorrow.com/nomads/cities/muscat/?month=12">马斯喀特</a>　 <strong>≈¥8,952</strong> ≈$1,340</td><td>24°C · 10.0分 🇴🇲免签　　 旅游免签14日，不可延期</td></tr>
 </tbody>
 </table>
 
@@ -192,12 +192,12 @@
 
 | 需求 | 从这里开始 |
 | --- | --- |
-| 试住 | [国内还是出境](https://roamorrow.com/nomads/guides/first-nomad-domestic-or-abroad/) · [分配 5,000 元](https://roamorrow.com/nomads/guides/monthly-budget-5000/) |
-| 海边 | [岘港看房](https://roamorrow.com/nomads/guides/da-nang-rainy-season-seaside-room/) · [厦门与万宁的雨](https://roamorrow.com/nomads/guides/rain-calendar/?a=xiamen&b=wanning&month=1#calendar) |
-| 时差 | [按北京排班](https://roamorrow.com/nomads/guides/beijing-time-remote-work/) · [里斯本与马德里](https://roamorrow.com/nomads/guides/lisbon-madrid-beijing-workday/) |
-| 开会 | [何时到达](https://roamorrow.com/nomads/guides/arrival-meeting-time/) · [测速](https://roamorrow.com/nomads/guides/room-wifi-video-meetings/) · [断网预案](https://roamorrow.com/nomads/guides/backup-internet-plan/) |
-| 工位 | [咖啡馆每月花销](https://roamorrow.com/nomads/guides/working-from-cafes-cost/) · [日票和月卡](https://roamorrow.com/nomads/guides/coworking-day-pass-month-pass/) |
-| 做饭 | [算厨房房差](https://roamorrow.com/nomads/guides/kitchen-rent-break-even/) · [核对月租总价](https://roamorrow.com/nomads/guides/cheap-monthly-rental-confirmation/) |
+| 试住 | [第一次试住，选国内还是出境](https://roamorrow.com/nomads/guides/first-nomad-domestic-or-abroad/) · [5,000 元怎么分配](https://roamorrow.com/nomads/guides/monthly-budget-5000/) |
+| 海边 | [去岘港看房，雨季先查什么](https://roamorrow.com/nomads/guides/da-nang-rainy-season-seaside-room/) · [对照厦门和万宁的雨天](https://roamorrow.com/nomads/guides/rain-calendar/?a=xiamen&b=wanning&month=1#calendar) |
+| 时差 | [把北京时间换成当地作息](https://roamorrow.com/nomads/guides/beijing-time-remote-work/) · [里斯本和马德里，哪边早起](https://roamorrow.com/nomads/guides/lisbon-madrid-beijing-workday/) |
+| 开会 | [抵达当天能赶上会议吗](https://roamorrow.com/nomads/guides/arrival-meeting-time/) · [在房间里试网](https://roamorrow.com/nomads/guides/room-wifi-video-meetings/) · [断网时怎么接着开会](https://roamorrow.com/nomads/guides/backup-internet-plan/) |
+| 工位 | [天天去咖啡馆，一个月花多少](https://roamorrow.com/nomads/guides/working-from-cafes-cost/) · [每周去几天值得买月卡](https://roamorrow.com/nomads/guides/coworking-day-pass-month-pass/) |
+| 做饭 | [自己做几顿饭能抵掉房租差价](https://roamorrow.com/nomads/guides/kitchen-rent-break-even/) · [付订金前把月租问清楚](https://roamorrow.com/nomads/guides/cheap-monthly-rental-confirmation/) |
 
 <details>
 <summary>为什么做了 18 顿刚好回本，第 19 顿又多花 40 元？</summary>

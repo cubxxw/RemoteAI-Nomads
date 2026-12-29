@@ -7,7 +7,7 @@
       "slug": "chiang-mai",
       "reasons": [
         {
-          "text": "{temperature}，Baannoi，旺季押一付一",
+          "text": "{temperature}，旺季押一付一（Baannoi）",
           "facts": [
             {
               "kind": "climate"

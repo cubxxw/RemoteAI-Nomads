@@ -178,7 +178,7 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     '大陆普通护照的入境标签只供初筛，停留期限和工作许可请[分开查](guides/entry-and-work.md)。',
     '',
     `<table aria-label="${year}年${month}月十城推荐">`,
-    `<thead><tr><th scope="col" width="332">城市 · 月花费</th><th scope="col" width="458">${month}月舒适度与提醒</th></tr></thead>`,
+    `<thead><tr><th scope="col" width="379">城市月花费</th><th scope="col" width="411">${month}月舒适度与提醒</th></tr></thead>`,
     '<tbody>',
   ];
   for (const [i,city] of cities.entries()) {
@@ -190,7 +190,7 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     if (clauses.length > 1 && clauses[0] === temp) clauses.shift();
     const note = clauses.map(esc).join(/^[A-Za-z]+$/.test(clauses[0]) ? ' ' : '，');
     const position = i+1;
-    lines.push(`<tr><td>${position}&nbsp;${flag(city.countryCode)} ${link}　 <strong>${amount}</strong> ≈${cost(city)}</td><td>${temp} · ${comfort}分 ${visaLabels[city.visa.code]}　　 ${note}</td></tr>`);
+    lines.push(`<tr><td>${position}&nbsp;${link}　 <strong>${amount}</strong> ≈${cost(city)}</td><td>${temp} · ${comfort}分 ${flag(city.countryCode)}${visaLabels[city.visa.code]}　　 ${note}</td></tr>`);
   }
   lines.push('</tbody>','</table>','','</details>',END);
   const block=lines.join('\n');assertReaderCopy(block);return block;
