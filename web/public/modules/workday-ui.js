@@ -10,6 +10,12 @@ const question = panel.querySelector('blockquote');
 const copy = panel.querySelector('[data-copy-room]');
 const status = panel.querySelector('[data-copy-status]');
 
+// Browsers do not consistently reopen a closed <details> on fragment reload.
+function revealWorkday() {
+  if (location.hash==='#workday') panel.open=true;
+}
+revealWorkday();
+window.addEventListener('hashchange',revealWorkday);
 const {params} = workdayLink(location.href);
 if (params.has('desk')) city.value = params.get('desk');
 if (params.has('call')) start.value = params.get('call');
