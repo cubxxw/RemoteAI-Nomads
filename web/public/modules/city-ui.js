@@ -1,4 +1,4 @@
-import {exampleDate,linkedMeeting,meetingLink,roomQuestion,localRange,checkMeeting,onCopyRoom} from './workday.js';
+import {applyRankingContext,exampleDate,linkedMeeting,meetingLink,meetingRange,roomQuestion,localRange,checkMeeting,onCopyRoom,timeLabel} from './workday.js';
 import {TRAVELER_FIELDS,estimateTravelerBudget,budgetBalance} from './traveler-budget.js';
 import {TRIP_MONTH_KEY,planMonth,readCityPlan,writeCityPlan,restoredValues,restoreQuote} from './trip-state.js';
 export const numberOrNull = (value) => value === null || value === undefined || value === '' || !Number.isFinite(Number(value)) ? null : Number(value);
@@ -196,6 +196,12 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
     updateChart(values.month);
     if (exampleDay) refreshExample(values.month);
     root.querySelector('[data-selected-month]').textContent = `${values.month} 月`;
+    const back=root.querySelector('[data-workday-link]');
+    if (back) {
+      const home=new URL(back.href);
+      home.searchParams.set('month',String(values.month));
+      back.href=home.href;
+    }
     if(writeURL){const url=new URL(location.href);url.searchParams.set('month',String(values.month));history.replaceState(null,'',url);}
     try{localStorage.setItem(TRIP_MONTH_KEY,String(values.month));}catch{}
     document.dispatchEvent(new CustomEvent('nomads:journey-month',{detail:values.month}));
@@ -350,11 +356,14 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
     };
     function updateMeeting() {
       const result = meetingTime(date.value, Number(hour.value), data.timeZone);
-      root.querySelector('[data-meeting-time]').textContent = result?.time || '待补充';
+      const duration=Number(lengthInput?.value || 30);
+      const display=result && (lengthInput?meetingRange(result.time,duration):result.time);
+      root.querySelector('[data-meeting-time]').textContent = display || '待补充';
       root.querySelector('[data-meeting-date]').textContent = result ? `${result.date}${result.date !== date.value ? ' · 跨日' : ''}` : '请选择有效日期';
       root.querySelector('[data-time-difference]').textContent = timeDifference(date.value, data.timeZone, Number(hour.value));
-      root.querySelector('[data-time-difference-date]').textContent = result ? `${date.value} · 换算会议时间` : '选择会议日期后换算';
-      const duration=Number(lengthInput?.value || 30);
+      root.querySelector('[data-time-difference-date]').textContent = result && lengthInput
+        ? `北京 ${timeLabel(Number(hour.value)*60)}，当地 ${display} · 查日票 ↘`
+        : result ? `${date.value} · 换算会议时间` : '选择会议日期后换算';
       const local=result && localRange(result.time,duration);
       if (room) {
         room.hidden=!local;
@@ -368,6 +377,9 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
       const workday = root.querySelector('[data-workday-link]');
       if (workday) {
         const url = new URL(workday.href);
+        const params=new URL(location.href).searchParams;
+        applyRankingContext(url,{budget:params.get('budget'),budgetCurrency:params.get('budgetCurrency'),recommendedOnly:params.get('recommendedOnly')});
+        url.searchParams.set('month',monthSelect.value);
         const minutes = Number(hour.value)*60;
         if (minutes>=480 && minutes<=1320) url.searchParams.set('call',String(minutes));
         else url.searchParams.delete('call');

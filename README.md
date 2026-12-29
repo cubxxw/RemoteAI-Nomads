@@ -19,16 +19,18 @@
 <!-- january:example:start -->
 以下按工作日、已办入场计算。票价沿用门店当地货币。
 
-**[清迈](https://roamorrow.com/nomads/cities/chiang-mai/?month=1&desk=chiang-mai&call=1200#work)　≈¥5,679　雨天 2/93**
+**[清迈](https://roamorrow.com/nomads/cities/chiang-mai/?month=1&budget=6000&budgetCurrency=CNY&desk=chiang-mai&call=1200#work)　≈¥5,679　雨天 2/93**
 
 [RealSpace](https://realspacecm.com/day-pass)　300 泰铢，开到午夜。散会后还能坐 4 小时 30 分钟。换成北京早上九点开会，当地才八点，还没开门。
 
-**[岘港](https://roamorrow.com/nomads/cities/da-nang/?month=1&desk=da-nang&call=1200#work)　≈¥5,278　雨天 56/93**
+**[岘港](https://roamorrow.com/nomads/cities/da-nang/?month=1&budget=6000&budgetCurrency=CNY&desk=da-nang&call=1200#work)　≈¥5,278　雨天 56/93**
 
 - [Enosta 一号店](https://enostaspace.com/co-working)　110,000 越南盾。18:30 关门，赶不上。
 - [Space A](https://spacea-danang.com/pricing/)　250,000 越南盾。20:00 关门，散会后还剩 30 分钟。
 
-**[槟城](https://roamorrow.com/nomads/cities/penang/?month=1&desk=penang&call=1200#work)　≈¥6,280　雨天 52/93**
+[换成北京 19:30 开 90 分钟](https://roamorrow.com/nomads/cities/da-nang/?month=1&budget=6000&budgetCurrency=CNY&desk=da-nang&call=1170&callMinutes=90&roomLang=zh#work)，当地 18:30–20:00。Space A 刚好关门，留不出一分钟给临时加会。
+
+**[槟城](https://roamorrow.com/nomads/cities/penang/?month=1&budget=6000&budgetCurrency=CNY&desk=penang&call=1200#work)　≈¥6,280　雨天 52/93**
 
 [Settlements](https://settlements.work/coworking/)　30 林吉特。当地与北京同一时间，日票只到 17:00。历史月花费也超过了预算。
 
@@ -160,17 +162,17 @@
 <!-- seasonal:needs:start -->
 ## 按你在意的选
 
-除 1 月避寒外，各组均按 12 月排序。花费是人民币月参考，网络与安全列的是历史评分。
+除 1 月避寒外，各组均按 12 月排序。花费是人民币月参考，网络与安全为历史评分，满分 10 分。
 
 <table tabindex="0" aria-label="按预算、签证、网络、安全与季节选城市，可横向滚动">
-<thead><tr><th scope="col" nowrap>你在意什么</th><th scope="col" nowrap>先看这3座</th></tr></thead>
+<thead><tr><th scope="col" nowrap>需求</th><th scope="col" nowrap>城市与月花费</th></tr></thead>
 <tbody>
-<tr><th scope="row">月预算≤$1,000<br><a href="https://roamorrow.com/nomads/?preset=budget&amp;budget=1000&amp;month=12&amp;season=2026-12">查看32城 →</a></th><td><a href="https://roamorrow.com/nomads/cities/kathmandu/?month=12">加德满都</a> · ≈¥3,006/月<br><a href="https://roamorrow.com/nomads/cities/hurghada/?month=12">赫尔格达</a> · ≈¥3,340/月<br><a href="https://roamorrow.com/nomads/cities/bangalore/?month=12">班加罗尔</a> · ≈¥3,541/月</td></tr>
-<tr><th scope="row">大陆护照免签<br>≤$1,000<br><a href="https://roamorrow.com/nomads/?preset=visa&amp;budget=1000&amp;month=12&amp;season=2026-12">查看10城 →</a></th><td><a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a> · ≈¥5,679/月<br><a href="https://roamorrow.com/nomads/cities/baguio/?month=12">碧瑶</a> · ≈¥4,543/月<br><a href="https://roamorrow.com/nomads/cities/penang/?month=12">槟城</a> · ≈¥6,280/月</td></tr>
-<tr><th scope="row">国外<br>网络优先<br><a href="https://roamorrow.com/nomads/?preset=internet&amp;abroad=1&amp;month=12&amp;season=2026-12">查看74城 →</a></th><td><a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a> · 10/10 · ≈¥5,679/月<br><a href="https://roamorrow.com/nomads/cities/chiang-rai/?month=12">清莱</a> · 10/10 · ≈¥5,211/月<br><a href="https://roamorrow.com/nomads/cities/doha/?month=12">多哈</a> · 10/10 · ≈¥13,762/月</td></tr>
-<tr><th scope="row">国外<br>安全优先<br><a href="https://roamorrow.com/nomads/?preset=safe&amp;abroad=1&amp;month=12&amp;season=2026-12">查看74城 →</a></th><td><a href="https://roamorrow.com/nomads/cities/chiang-rai/?month=12">清莱</a> · 10/10 · ≈¥5,211/月<br><a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a> · 9/10 · ≈¥5,679/月<br><a href="https://roamorrow.com/nomads/cities/muscat/?month=12">马斯喀特</a> · 10/10 · ≈¥8,952/月</td></tr>
-<tr><th scope="row">12月温暖<br>18–28°C<br><a href="https://roamorrow.com/nomads/?warm=1&amp;abroad=1&amp;month=12&amp;season=2026-12">查看49城 →</a></th><td><a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a> · 24°C · ≈¥5,679/月<br><a href="https://roamorrow.com/nomads/cities/baguio/?month=12">碧瑶</a> · 19°C · ≈¥4,543/月<br><a href="https://roamorrow.com/nomads/cities/bangalore/?month=12">班加罗尔</a> · 21°C · ≈¥3,541/月</td></tr>
-<tr><th scope="row">1月避寒<br><a href="https://roamorrow.com/nomads/?preset=winter&amp;abroad=1">查看95城 →</a></th><td><a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=1">清迈</a> · 22°C · ≈¥5,679/月<br><a href="https://roamorrow.com/nomads/cities/da-nang/?month=1">岘港</a> · 22°C · ≈¥5,278/月<br><a href="https://roamorrow.com/nomads/cities/chiang-rai/?month=1">清莱</a> · 21°C · ≈¥5,211/月</td></tr>
+<tr><th scope="row">月预算<br>≤$1,000<br><a href="https://roamorrow.com/nomads/?preset=budget&amp;budget=1000&amp;month=12&amp;season=2026-12">32 城 ↗</a></th><td><a href="https://roamorrow.com/nomads/cities/kathmandu/?month=12">加德满都</a> ≈¥3,006<br><a href="https://roamorrow.com/nomads/cities/hurghada/?month=12">赫尔格达</a> ≈¥3,340<br><a href="https://roamorrow.com/nomads/cities/bangalore/?month=12">班加罗尔</a> ≈¥3,541</td></tr>
+<tr><th scope="row">大陆护照<br>免签<br>≤$1,000<br><a href="https://roamorrow.com/nomads/?preset=visa&amp;budget=1000&amp;month=12&amp;season=2026-12">10 城 ↗</a></th><td><a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a> ≈¥5,679<br><a href="https://roamorrow.com/nomads/cities/baguio/?month=12">碧瑶</a> ≈¥4,543<br><a href="https://roamorrow.com/nomads/cities/penang/?month=12">槟城</a> ≈¥6,280</td></tr>
+<tr><th scope="row">国外<br>网络优先<br><a href="https://roamorrow.com/nomads/?preset=internet&amp;abroad=1&amp;month=12&amp;season=2026-12">74 城 ↗</a></th><td><a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a> 10分 ≈¥5,679<br><a href="https://roamorrow.com/nomads/cities/chiang-rai/?month=12">清莱</a> 10分 ≈¥5,211<br><a href="https://roamorrow.com/nomads/cities/doha/?month=12">多哈</a> 10分 ≈¥13,762</td></tr>
+<tr><th scope="row">国外<br>安全优先<br><a href="https://roamorrow.com/nomads/?preset=safe&amp;abroad=1&amp;month=12&amp;season=2026-12">74 城 ↗</a></th><td><a href="https://roamorrow.com/nomads/cities/chiang-rai/?month=12">清莱</a> 10分 ≈¥5,211<br><a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a> 9分 ≈¥5,679<br><a href="https://roamorrow.com/nomads/cities/muscat/?month=12">马斯喀特</a> 10分 ≈¥8,952</td></tr>
+<tr><th scope="row">12月温暖<br>18–28°C<br><a href="https://roamorrow.com/nomads/?warm=1&amp;abroad=1&amp;month=12&amp;season=2026-12">49 城 ↗</a></th><td><a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a> 24°C ≈¥5,679<br><a href="https://roamorrow.com/nomads/cities/baguio/?month=12">碧瑶</a> 19°C ≈¥4,543<br><a href="https://roamorrow.com/nomads/cities/bangalore/?month=12">班加罗尔</a> 21°C ≈¥3,541</td></tr>
+<tr><th scope="row">1月避寒<br><a href="https://roamorrow.com/nomads/?preset=winter&amp;abroad=1">95 城 ↗</a></th><td><a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=1">清迈</a> 22°C ≈¥5,679<br><a href="https://roamorrow.com/nomads/cities/da-nang/?month=1">岘港</a> 22°C ≈¥5,278<br><a href="https://roamorrow.com/nomads/cities/chiang-rai/?month=1">清莱</a> 21°C ≈¥5,211</td></tr>
 </tbody>
 </table>
 <!-- seasonal:needs:end -->
@@ -182,14 +184,14 @@
 
 ## 出发前用得上的工具
 
-| 接下来要决定什么 | 从这里开始 |
+| 需求 | 从这里开始 |
 | --- | --- |
-| 第一次试住 | [国内还是出境](https://roamorrow.com/nomads/guides/first-nomad-domestic-or-abroad/) · [每月 5,000 元怎么分](https://roamorrow.com/nomads/guides/monthly-budget-5000/) |
-| 想住海边 | [岘港看房](https://roamorrow.com/nomads/guides/da-nang-rainy-season-seaside-room/) · [厦门与万宁的雨](https://roamorrow.com/nomads/guides/rain-calendar/?a=xiamen&b=wanning&month=1#calendar) |
-| 要跟国内团队上班 | [北京时间排班](https://roamorrow.com/nomads/guides/beijing-time-remote-work/) · [里斯本与马德里](https://roamorrow.com/nomads/guides/lisbon-madrid-beijing-workday/) |
-| 当天落地就要开会 | [倒推到达时间](https://roamorrow.com/nomads/guides/arrival-meeting-time/) · [房间测速](https://roamorrow.com/nomads/guides/room-wifi-video-meetings/) · [断网预案](https://roamorrow.com/nomads/guides/backup-internet-plan/) |
-| 每天去哪办公 | [咖啡馆每月花销](https://roamorrow.com/nomads/guides/working-from-cafes-cost/) · [日票和月卡](https://roamorrow.com/nomads/guides/coworking-day-pass-month-pass/) |
-| 房间带厨房值不值 | [算厨房房差](https://roamorrow.com/nomads/guides/kitchen-rent-break-even/) · [核对月租总价](https://roamorrow.com/nomads/guides/cheap-monthly-rental-confirmation/) |
+| 试住 | [国内还是出境](https://roamorrow.com/nomads/guides/first-nomad-domestic-or-abroad/) · [分配 5,000 元](https://roamorrow.com/nomads/guides/monthly-budget-5000/) |
+| 海边 | [岘港看房](https://roamorrow.com/nomads/guides/da-nang-rainy-season-seaside-room/) · [厦门与万宁的雨](https://roamorrow.com/nomads/guides/rain-calendar/?a=xiamen&b=wanning&month=1#calendar) |
+| 时差 | [按北京排班](https://roamorrow.com/nomads/guides/beijing-time-remote-work/) · [里斯本与马德里](https://roamorrow.com/nomads/guides/lisbon-madrid-beijing-workday/) |
+| 开会 | [何时到达](https://roamorrow.com/nomads/guides/arrival-meeting-time/) · [测速](https://roamorrow.com/nomads/guides/room-wifi-video-meetings/) · [断网预案](https://roamorrow.com/nomads/guides/backup-internet-plan/) |
+| 工位 | [咖啡馆每月花销](https://roamorrow.com/nomads/guides/working-from-cafes-cost/) · [日票和月卡](https://roamorrow.com/nomads/guides/coworking-day-pass-month-pass/) |
+| 做饭 | [算厨房房差](https://roamorrow.com/nomads/guides/kitchen-rent-break-even/) · [核对月租总价](https://roamorrow.com/nomads/guides/cheap-monthly-rental-confirmation/) |
 
 <details>
 <summary>为什么做了 18 顿刚好回本，第 19 顿又多花 40 元？</summary>

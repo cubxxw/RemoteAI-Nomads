@@ -1,4 +1,4 @@
-import {checkMeeting, desks, roomQuestion, timeLabel, workdayLink, onCopyRoom} from './workday.js';
+import {applyRankingContext,checkMeeting, desks, roomQuestion, timeLabel, workdayLink, onCopyRoom} from './workday.js';
 
 const panel = document.querySelector('.workday');
 const start = panel.querySelector('#call-start');
@@ -13,12 +13,17 @@ const status = panel.querySelector('[data-copy-status]');
 let comparing = false;
 // Carry the active example only to the three cities with day-pass evidence.
 function syncMeetingLinks() {
+  const {dataset}=document.querySelector('#ranking-root');
   for (const link of document.querySelectorAll('#ranking-root a[href*="/cities/"]')) {
     const url=new URL(link.href);
     const slug=url.pathname.match(/\/cities\/([^/]+)\/$/)?.[1];
     if (url.origin!==location.origin || !desks.some(d=>d.slug===slug)) continue;
-    if (!comparing && !link.hasAttribute('data-desk-city')) continue;
-    const month=document.querySelector('#ranking-root').dataset.planMonth;
+    applyRankingContext(url,dataset);
+    if (!comparing && !link.hasAttribute('data-desk-city')) {
+      if (link.href!==url.href) link.href=url.href;
+      continue;
+    }
+    const month=dataset.planMonth;
     if (link.hasAttribute('data-desk-city') && !month) url.searchParams.delete('month');
     if (month) url.searchParams.set('month',month);
     url.searchParams.set('desk',slug);

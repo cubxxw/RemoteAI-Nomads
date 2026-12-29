@@ -1,5 +1,5 @@
 import {monthlyReference, RANKING_FX} from '../public/modules/budget-currency.js';
-import {checkMeeting, desks, roomQuestion, timeLabel} from '../public/modules/workday.js';
+import {applyRankingContext,checkMeeting, desks, roomQuestion, timeLabel} from '../public/modules/workday.js';
 
 export function workday(catalog) {
   const slots = Array.from({length:29}, (_, i) => 480 + i * 30);
@@ -56,9 +56,17 @@ const otherPasses = {
   ],
 };
 
-export function cityDayPasses(slug) {
+export function cityDayPasses(slug,source) {
   const selected = desks.filter(d=>d.slug===slug);
   if (!selected.length) return '';
+  const back=new URL('https://nomads.invalid/');
+  back.searchParams.set('desk',slug);
+  if (source) {
+    const params=new URL(source).searchParams;
+    const month=Number(params.get('month'));
+    if (Number.isInteger(month) && month>=1 && month<=12) back.searchParams.set('month',String(month));
+    applyRankingContext(back,{budget:params.get('budget'),budgetCurrency:params.get('budgetCurrency'),recommendedOnly:params.get('recommendedOnly')});
+  }
   const rows = selected.map(d=>`<li><a href="${d.url}">${d.name} ↗</a> · ${d.price}
     <br>${timeLabel(d.open)}–${timeLabel(d.close)} <span data-desk-name="${d.name}" data-desk-hours="${d.open},${d.close}"></span></li>`).join('');
   const other = (otherPasses[slug] || []).map(([name, note, link, second])=>
@@ -66,7 +74,7 @@ export function cityDayPasses(slug) {
   return `<div class="city-day-passes"><h4>工作日日票 · 当地时间</h4>
     <p>按上面的时段判断，假设已办入场。电话亭、节假日和临时休店另问。</p>
     <ul>${rows}</ul><small>2026-12-29 查阅门店网页，未到店实测。</small>
-    <a data-workday-link href="/?desk=${slug}#workday">比较三城日票 ↗</a>
+    <a data-workday-link href="/${back.search.replaceAll('&','&amp;')}#workday">比较三城日票 ↗</a>
     <details class="room-request" hidden>
       <summary>复制看房询问 · 中 / EN</summary>
       <label>语言 <select data-room-language><option value="en">English</option><option value="zh">中文</option></select></label>

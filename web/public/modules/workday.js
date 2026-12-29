@@ -77,6 +77,27 @@ export function localRange(time, duration) {
   return end>1440 ? null : time+'–'+timeLabel(end);
 }
 
+export function meetingRange(time,duration) {
+  const range=localRange(time,duration);
+  if (range) return range;
+  const [h,m]=time.split(':').map(Number);
+  return time+'–次日 '+timeLabel(h*60+m+duration-1440);
+}
+
+// Forward only explicit, public ranking choices. Meeting shares use a clean city path.
+export function applyRankingContext(url,{budget,budgetCurrency,recommendedOnly}) {
+  if (recommendedOnly==='1') url.searchParams.set('recommendedOnly','1');
+  else url.searchParams.delete('recommendedOnly');
+  url.searchParams.delete('budget');
+  url.searchParams.delete('budgetCurrency');
+  const amount=Number(budget);
+  if (amount>=0.01 && amount<=10000000) {
+    url.searchParams.set('budget',String(Math.round(amount*100)/100));
+    url.searchParams.set('budgetCurrency',budgetCurrency==='CNY'?'CNY':'USD');
+  }
+  return url;
+}
+
 export function onCopyRoom(button, question, status) {
   button.hidden=false;
   button.addEventListener('click',async ()=>{
