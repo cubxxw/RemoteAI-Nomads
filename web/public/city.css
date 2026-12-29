@@ -405,3 +405,16 @@
 .city-seasonal-note h3 { margin: 18px 0 6px; font-size: clamp(19px, 2.2vw, 24px); font-weight: 500; text-wrap: pretty; }
 .city-seasonal-note .city-seasonal-heading h2 { scroll-margin-top: 84px; }
 .city-seasonal-note:has(h3) > p { max-width: 40em; margin-top: 8px; }
+
+/* Keep the in-page question button on phones, with no overlay on the guide. */
+@media (max-width:820px) {
+  body:has(#city-guide .city-secretary:enabled) #companion-launcher { display:none; }
+}
+#city-guide .city-day-passes { margin: 14px 0; padding: 16px; background: #e7eee7; border-radius: 8px; color: #193931; }
+#city-guide .city-day-passes h4 { font-size: 16px; margin: 12px 0 6px; }
+#city-guide .city-day-passes h4:first-child { margin-top: 0; }
+#city-guide .city-day-passes ul { padding: 0; margin: 0; list-style: none; }
+#city-guide .city-day-passes li { padding: 10px 0; border-top: 1px solid #cbd9cd; line-height: 1.65; }
+#city-guide .city-day-passes a { text-decoration: underline; text-underline-offset: 3px; color: var(--brand-brown); }
+#city-guide .city-day-passes [data-desk-hours] { font-weight: 600; margin-left: 6px; }
+#city-guide .city-day-passes small { display: block; margin-bottom: 10px; }

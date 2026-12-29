@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderCityPage, cityCostModel, climateChart } from '../src/city-page.js';
 import { planBudget, meetingTime, monthValues, formatAmount, timeDifference } from '../public/modules/city-ui.js';
+import { monthlyReference, RANKING_FX } from '../public/modules/budget-currency.js';
 import { shell } from '../src/render.js';
 
 const city = {
@@ -262,4 +263,21 @@ test('Singapore visitor transport does not default to a resident monthly pass',(
  assert.match(page,/id="budget-transport"[^>]*value=""/);
  assert.match(page,/新加坡短访交通按实际票种与路线填写/);
  assert.match(page,/Monthly pass|公共交通月票/);
+});
+
+test('reference CNY sits beside USD and dated day passes only appear in the three researched cities',()=>{
+  for (const [slug,operators] of Object.entries({
+    'chiang-mai':['RealSpace','Yellow','Alt_ChiangMai'],
+    'da-nang':['Space A','Enosta 一号店','Coworking Danang','Seaview'],
+    penang:['Settlements'],
+  })) {
+    const {body} = renderCityPage({...city,slug},{},{date:'2026-12-29'});
+    assert.ok(body.includes(monthlyReference(city.budget_amount,'CNY')));
+    assert.ok(body.includes(`850 · ${RANKING_FX.date} ECB`));
+    assert.ok(body.includes(`?desk=${slug}#workday`));
+    assert.doesNotMatch(body,/本栏暂时没有工位价格/);
+    for (const name of operators) assert.ok(body.includes(name),name);
+  }
+  const blank = renderCityPage({...city,budget_amount:null},{},{date:'2026-12-29'});
+  assert.doesNotMatch(blank.body,/≈¥0|RealSpace|city-day-passes/);
 });

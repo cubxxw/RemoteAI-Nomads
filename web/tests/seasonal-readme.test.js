@@ -34,14 +34,14 @@ test('the README top ten follow recomputed scores, never stored legacy totals or
  const changed=clone(catalog);for(const c of changed)c.baseScore=99;
  assert.deepEqual(seasonalTopTen(changed,editorial,edition).map(c=>c.slug),cities.map(c=>c.slug));
 });
-test('main table keeps ten five-column rows, concise factual reasons and month comfort',()=>{
+test('main table keeps ten narrow rows with five fields, concise factual reasons and month comfort',()=>{
  const block=renderSeasonalBlock(catalog,editorial,edition);
- const rows=block.split('\n').filter(line=>/^<tr><td nowrap>/.test(line));
- assert.equal(rows.length,10);assert.equal((block.match(/<td nowrap/g)||[]).length,50);
+ const rows=block.split('\n').filter(line=>/^<tr><td>/.test(line));
+ assert.equal(rows.length,10);assert.equal((block.match(/<td>/g)||[]).length,20);
  assert.ok(block.includes(`${SEASONAL_VIEW.month}月舒适度`));assert.ok(!block.includes('10月均温'));
  assert.ok(block.includes(`https://roamorrow.com/nomads/?month=${SEASONAL_VIEW.month}&season=${SEASONAL_VIEW.id}`));
  assert.ok(block.includes(`https://roamorrow.com/nomads/guides/${SEASONAL_VIEW.guideSlug}/`));
- for(const row of rows){const reason=row.match(/<td nowrap>([^<]+)<\/td><\/tr>$/)[1];assert.ok([...reason].length<=25);assert.ok(reason.length);}
+ for(const row of rows){assert.match(row, /<a href="[^"]+">[^<]+<\/a>.*<strong>≈¥[0-9,]+<\/strong>.*≈\$[0-9,]+<\/td><td>[0-9.]+ \/ 10 · [^<]+<br>/);const reason=row.match(/<br>([^<]+)<\/td><\/tr>$/)[1];assert.ok([...reason].length<=25);assert.ok(reason.length);}
  assertReaderCopy(block);
  const changed=clone(catalog),first=seasonalTopTen(catalog,editorial,edition)[0].slug;
  changed.find(c=>c.slug===first).name='<img onerror=alert(1)>';

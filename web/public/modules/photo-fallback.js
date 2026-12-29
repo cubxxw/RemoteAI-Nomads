@@ -27,6 +27,12 @@ export function photoFallbackNode(img, doc) {
 export function installPhotoFallback(doc) {
   const replaceFailed = img => {
     if (img?.tagName !== 'IMG' || img.dataset?.fallbackApplied === 'true') return;
+    // Only retry full-size city files. The thumbnail cannot match this pattern.
+    const src = img.getAttribute('src') || '';
+    if (img.closest?.('.rank-photo') && /^\/(?:nomads\/)?images\/city-[a-z0-9-]+\.webp$/.test(src)) {
+      img.setAttribute('src',src.replace(/\.webp$/,'.thumb.webp'));
+      return;
+    }
     if (img.dataset) img.dataset.fallbackApplied = 'true';
     // Keep the failed element out of the loading loop before replacing it.
     img.removeAttribute('srcset');

@@ -1,0 +1,48 @@
+// Opening hours for an ordinary Mon–Fri day pass, in local minutes.
+// Sources and scope: research/2026-12-29-workday.md.
+export const desks = [
+  {city:'清迈', slug:'chiang-mai', behind:60, name:'RealSpace', price:'300 泰铢', open:540, close:1440, url:'https://realspacecm.com/day-pass'},
+  {city:'岘港', slug:'da-nang', behind:60, name:'Enosta 一号店', price:'110,000 越南盾', open:480, close:1110, url:'https://enostaspace.com/co-working'},
+  {city:'岘港', slug:'da-nang', behind:60, name:'Space A', price:'250,000 越南盾', open:480, close:1200, url:'https://spacea-danang.com/pricing/'},
+  {city:'槟城', slug:'penang', behind:0, name:'Settlements', price:'30 林吉特', open:540, close:1020, url:'https://settlements.work/coworking/'},
+];
+
+const two = n => String(n).padStart(2,'0');
+export const timeLabel = minutes => two(Math.floor(minutes/60))+':'+two(minutes%60);
+
+export function checkMeeting(desk, beijing, duration) {
+  const start = beijing - desk.behind, end = start + duration;
+  const local = timeLabel(start)+'–'+timeLabel(end);
+  if (start < desk.open) return {local, fits:false, note:'开会时还没开门'};
+  if (start >= desk.close) return {local, fits:false, note:'开会时已关门'};
+  if (end > desk.close) return {local, fits:false, note:'散会前 '+(end-desk.close)+' 分钟关门'};
+  const spare = desk.close - end;
+  const hours = Math.floor(spare / 60);
+  const minutes = spare % 60;
+  const left = (hours ? hours+' 小时' : '') + (minutes ? ' '+minutes+' 分钟' : '');
+  return {local, fits:true, note:spare ? '散会后还剩 '+left.trim() : '散会即关门，不能超时'};
+}
+
+export function roomQuestion(local, lang='en') {
+  if (lang==='zh') return `你好，我一个人从 [入住日] 住到 [退房日]，工作日当地时间 ${local} 要开视频会。能在这个时段发一段从实际房间书桌拍的关窗视频，附上上传速度和丢包率吗？下午西晒到几点，空调会直吹桌子吗？含杂费的房租多少，水电单价怎么算？押金有收据吗，何时退还，取消怎么扣款？`;
+  return `Hi! I’m staying solo from [check-in] to [check-out]. I have video calls on weekdays from ${local} local time. Could you record a short video from the actual desk with the window closed at that time and share the Wi-Fi upload speed and packet loss? Does afternoon sun hit the screen or the AC blow onto the desk? What’s the total rent with fees, and what are the water and electricity rates? Do you give a deposit receipt? When is it refunded, and what’s the cancellation policy?`;
+}
+
+// A city can link to its desk without resetting the visitor's ranking filters.
+export function workdayLink(url) {
+  const ranking = new URL(url);
+  const desk = ranking.searchParams.get('desk');
+  const call = ranking.searchParams.get('call');
+  const extras = {callMinutes:['60','90','120'],roomLang:['zh'],fitsOnly:['1']};
+  const original = new URLSearchParams(ranking.search);
+  for (const key of ['desk','call',...Object.keys(extras)]) ranking.searchParams.delete(key);
+  const params = new URLSearchParams();
+  if (desks.some(d=>d.slug===desk)) {
+    params.set('desk',desk);
+    if (Number(call)>=480 && Number(call)<=1320 && Number(call)%30===0) params.set('call',String(Number(call)));
+    for (const [key,choices] of Object.entries(extras)) {
+      if (choices.includes(original.get(key))) params.set(key,original.get(key));
+    }
+  }
+  return {ranking,params};
+}

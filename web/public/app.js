@@ -15,6 +15,7 @@ function currentPlanMonth(){
 function syncJourneyLinks(){
   const month=currentPlanMonth();
   for(const link of document.querySelectorAll('a[href]')){
+    if(link.hasAttribute('data-fixed-month'))continue;
     const href=link.getAttribute('href'),path=appPath(href);
     // Ranking returns restore the entire saved view, including its weights.
     // A month-only query would incorrectly turn that return into a new view.

@@ -139,6 +139,16 @@ function messageNode(message,thread){
   }else{
     const p=document.createElement('p');p.textContent=message.content;content.append(p);
     if(message.role==='assistant'&&['failed','cancelled','interrupted'].includes(message.status)){
+      if(message.status==='failed'){
+        const help=document.createElement('p');
+        help.textContent='也可以直接查 ';
+        for(const [label,url] of [['城市排行','/'],['日票和开会时间','/#workday'],['出发指南','/guides/']]){
+          const link=document.createElement('a');
+          link.textContent=label;link.href=sitePath(url);link.addEventListener('click',close);
+          help.append(link,' ');
+        }
+        content.append(help);
+      }
       const user=thread.messages.find(m=>m.id===message.questionId);
       if(user){const button=document.createElement('button');button.type='button';button.className='agent-retry';button.textContent=message.status==='cancelled'?'重新查询':'重试这个问题';button.disabled=!!running;button.addEventListener('click',()=>ask(user.content,{thread,retry:message}));content.append(button);}
     }

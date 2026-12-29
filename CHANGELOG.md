@@ -1,5 +1,10 @@
 # 更新记录
 
+## 2026-12-29
+
+- 首页可以按北京时间和会议时长查四家工位的日票时段，复制带当地时间的英文询问。补查[四家日票与清迈入住费用](research/2026-12-29-workday.md)。
+- README 增加一月 6,000 元选城示例、国内候选、押金清单和中英文询问。月花费、城市数与网站同源。十城排名与当期数据不变。
+
 ## 2026-12-27
 
 - 新增[厨房房租差价](https://roamorrow.com/nomads/guides/kitchen-rent-break-even/)和[落地后的会议时间](https://roamorrow.com/nomads/guides/arrival-meeting-time/)两篇指南。咖啡馆预算可以分工作日和周末算，比较工位日票时保留周末消费。

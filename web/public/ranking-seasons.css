@@ -65,3 +65,9 @@ html[data-ranking-layout="list"] #ranking-root #ranking-list .rank-season-curren
   .rank-season-heading a { font-size: 11px; }
   .rank-season-dialog { padding: 20px; }
 }
+
+.rank-season .season-rain { display: block; padding: 8px 0 2px; font-size: 13px; line-height: 1.5; color: #275c50; }
+.rank-season .season-rain small { display: block; font-size: 12px; color: var(--ink-2); }
+.rank-season .season-rain[data-frequent="true"] { color: #99420d; font-weight: 600; }
+.rank-season .season-rain:hover { text-decoration: underline; text-underline-offset: 3px; }
+html[data-ranking-layout="list"] .rank-season .season-rain { font-size: 12px; }
