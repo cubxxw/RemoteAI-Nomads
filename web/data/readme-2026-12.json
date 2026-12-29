@@ -7,7 +7,7 @@
       "slug": "chiang-mai",
       "reasons": [
         {
-          "text": "{temperature}，Baannoi 旺季押一付一",
+          "text": "{temperature}，Baannoi，旺季押一付一",
           "facts": [
             {
               "kind": "climate"
@@ -25,7 +25,7 @@
       "slug": "baguio",
       "reasons": [
         {
-          "text": "{temperature}，14日免签限两座指定机场",
+          "text": "{temperature}，14日免签，限两座指定机场",
           "facts": [
             {
               "kind": "climate"
@@ -43,7 +43,7 @@
       "slug": "bangalore",
       "reasons": [
         {
-          "text": "{temperature}，这家 WeWork 周六16时关门",
+          "text": "{temperature}，这家 WeWork，周六16时关门",
           "facts": [
             {
               "kind": "climate"
@@ -61,7 +61,7 @@
       "slug": "bangkok",
       "reasons": [
         {
-          "text": "{temperature}，每次入境都要重填TDAC",
+          "text": "{temperature}，每次入境，都要重填TDAC",
           "facts": [
             {
               "kind": "climate"
@@ -79,7 +79,7 @@
       "slug": "da-lat",
       "reasons": [
         {
-          "text": "{temperature}，电子签最长90天，核对入境次数",
+          "text": "{temperature}，最长90天，核对入境次数",
           "facts": [
             {
               "kind": "climate"
@@ -115,7 +115,7 @@
       "slug": "penang",
       "reasons": [
         {
-          "text": "{temperature}，Settlements 日票9至17时",
+          "text": "{temperature}，Settlements，日票9至17时",
           "facts": [
             {
               "kind": "climate"
@@ -133,7 +133,7 @@
       "slug": "chiang-rai",
       "reasons": [
         {
-          "text": "{temperature}，短访每180日累计最多90日",
+          "text": "{temperature}，短访每180日，累计最多90日",
           "facts": [
             {
               "kind": "climate"
@@ -151,7 +151,7 @@
       "slug": "shenzhen",
       "reasons": [
         {
-          "text": "{temperature}，机场站往红岭南末班00:02",
+          "text": "{temperature}，机场站往红岭南，末班00:02",
           "facts": [
             {
               "kind": "climate"

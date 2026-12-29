@@ -79,7 +79,10 @@ function mountedRedirect(response, requestURL, env) {
 function mountedDocument(response) {
   const policy = response.headers.get('Cache-Control') || '';
   const type = response.headers.get('Content-Type') || '';
-  if (!/^public, max-age=0, s-maxage=\d+$/i.test(policy) || !/^(?:text\/html|application\/(?:json|xml))\b/i.test(type)) return response;
+  if (!/^(?:text\/html|application\/(?:json|xml))\b/i.test(type)) return response;
+  // A Worker cache hit may increase max-age to 14400 and reorder directives.
+  const directives = policy.toLowerCase().split(',').map(value => value.split('=')[0].trim());
+  if (!directives.includes('public') || !directives.includes('s-maxage') || directives.includes('no-store')) return response;
   const headers = new Headers(response.headers);
   headers.set('Cache-Control', 'private, max-age=0, must-revalidate');
   const vary = (headers.get('Vary') || '').toLowerCase().split(',').map(token => token.trim());

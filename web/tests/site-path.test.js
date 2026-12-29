@@ -10,13 +10,17 @@ const site = 'https://roamorrow.com/nomads';
 const context = {waitUntil() {}};
 
 test('only the Worker shares cached documents, before the proxy negotiates compression', async () => {
-  for (const method of ['GET','HEAD']) {
+  for (const [method,policy] of [
+    ['GET','public, max-age=0, s-maxage=300'],
+    ['GET','public, max-age=14400, s-maxage=300'],
+    ['HEAD','s-maxage=300, public, max-age=14400'],
+  ]) {
     const source = new Response(method === 'HEAD' ? null : '清迈', {headers:{
-      'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'public, max-age=0, s-maxage=300',
+      'Content-Type':'text/html; charset=utf-8', 'Cache-Control':policy,
       'Vary':'Origin', 'X-Robots-Tag':'index, follow'
     }});
     const response = await mountedRequest(new Request(site+'/', {method}), {SITE_ORIGIN:site}, context, () => source);
-    assert.equal(source.headers.get('Cache-Control'),'public, max-age=0, s-maxage=300');
+    assert.equal(source.headers.get('Cache-Control'),policy);
     assert.equal(response.headers.get('Cache-Control'),'private, max-age=0, must-revalidate');
     assert.equal(response.headers.get('Vary'),'Origin, Accept-Encoding');
     assert.equal(response.headers.get('X-Robots-Tag'),'index, follow');
