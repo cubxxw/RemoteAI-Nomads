@@ -1,3 +1,4 @@
+import {initStayTools} from './stay-tools.js';
 import {budgetSymbol} from './budget-currency.js';
 import {applyRankingContext,exampleDate,linkedMeeting,meetingLink,meetingRange,roomQuestion,localRange,checkMeeting,onCopyRoom,timeLabel} from './workday.js';
 import {TRAVELER_FIELDS,estimateTravelerBudget,budgetBalance} from './traveler-budget.js';
@@ -482,6 +483,7 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
   addEventListener('resize', scheduleSection);
   updateSection();
   updateMonth();
+  initStayTools(root,data);
 }
 
 if (typeof document !== 'undefined') initCityPage();

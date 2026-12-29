@@ -446,3 +446,59 @@
 #city-guide [data-share-ceiling]:not([hidden]) { display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-height:44px; font-size:14px; cursor:pointer; }
 #city-guide [data-share-ceiling] input { margin:0; width:18px; height:18px; accent-color:#195c4a; }
 #city-guide [data-share-ceiling] span { font-weight:600; }
+
+/* The quote and observation are separate working notes, outside saved plans. */
+#city-guide .stay-tool {
+  margin: 20px 0;
+  border-block: 1px solid var(--line);
+  scroll-margin-top: 118px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+#city-guide .stay-tool summary {
+  min-height: 48px;
+  padding: 14px 0;
+  color: #184e39;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 650;
+}
+#city-guide .stay-tool summary small {
+  display: block;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+#city-guide .stay-tool p { margin: 10px 0 16px; font-size: inherit; }
+#city-guide .stay-tool a, #city-guide .quote-correction { color: #185339; text-decoration: underline; text-underline-offset: 3px; }
+#city-guide .quote-correction { display: inline-block; padding: 6px 0; font-size: 14px; }
+#city-guide .stay-fields, #city-guide .stay-sums {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(154px, 100%), 1fr));
+  gap: 12px 16px;
+  margin: 16px 0;
+}
+#city-guide .stay-fields label { font-size: 14px; display: grid; gap: 6px; min-width: 0; }
+#city-guide .stay-tool :is(input,select,button) {
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid #a7aba0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+#city-guide .stay-fields :is(input,select) { width: 100%; min-width: 0; box-sizing: border-box; }
+#city-guide .stay-tool button { background: #184e39; color: white; cursor: pointer; border-color: transparent; margin: 0 8px 12px 0; }
+#city-guide .stay-tool button[data-clear] { border: 1px solid #a7aba0; color: #184e39; background: transparent; }
+#city-guide .stay-tool button:disabled { color: #5e665f; background: #e3e5df; cursor: default; }
+#city-guide .stay-sums, #city-guide [data-record] {
+  background: #e7eee7;
+  color: #193931;
+  padding: 16px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#city-guide .stay-sums strong { display: block; font-size: 21px; font-variant-numeric: tabular-nums; }
+#city-guide .stay-tool [role="status"] { display: block; font-size: 14px; }

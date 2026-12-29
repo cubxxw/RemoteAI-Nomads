@@ -30,9 +30,10 @@ export class RankMap {
       this.previewCountry(event.target.value);
       this.frameCountry(event.target.value);
     });
-    this.load();
   }
   async load() {
+    if (this.ready || this.loading) return;
+    this.loading = true;
     this.stage.setAttribute('aria-busy', 'true');
     try {
       const response = await fetch(sitePath('/map/world.json'));
@@ -65,6 +66,7 @@ export class RankMap {
       this.stage.innerHTML = mountMarkup('<div class="map-error" role="status"><strong>地图暂时没有加载成功</strong><p>可继续从国家目录浏览。</p><a href="/countries/">浏览国家目录</a><button type="button" class="quiet-button" id="retry-map">重新加载地图</button></div>');
       this.stage.querySelector('#retry-map').addEventListener('click', () => this.load());
     }
+    this.loading = false;
     this.stage.setAttribute('aria-busy', 'false');
   }
   bind() {

@@ -229,7 +229,7 @@ export async function generateSeasonalReadme({
   const updated=replaceSeasonalBlocks(original,table,changes,[
     {start:'<!-- reading:start -->',end:'<!-- reading:end -->',block:[
       '<!-- reading:start -->',
-      `**[官网选城 →](${siteOrigin}/)**　[一月试算](#一月6000-元怎么选)　[${SEASONAL_VIEW.month} 月十城](#每月十城)　[国内](#国内先看哪里)`,
+      `### [选城 ↗](${siteOrigin}/)　[一月试算](#一月6000-元怎么选)　[${SEASONAL_VIEW.month} 月十城](#每月十城)　[国内](#国内先看哪里)`,
       '<!-- reading:end -->',
     ].join('\n')},
     {start:JANUARY_START,end:JANUARY_END,block:januaryExample(catalog)},

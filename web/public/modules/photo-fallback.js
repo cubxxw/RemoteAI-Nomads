@@ -47,3 +47,40 @@ export function installPhotoFallback(doc) {
     if ((img.currentSrc || img.getAttribute('src') || img.getAttribute('srcset')) && img.complete && img.naturalWidth === 0) replaceFailed(img);
   }
 }
+
+// Native lazy loading may start several screens of photos during the first
+// layout and again when a sort animates the rows. Keep those URLs inert until
+// the card settles near the viewport. No-script readers get a normal lazy img.
+export function observeRankPhotos(list) {
+  const pending = new Map();
+  const activate = link => {
+    pending.delete(link);
+    const source = link.querySelector('template[data-rank-image]');
+    if (!source || !list.contains(link)) return;
+    const image = source.content.firstElementChild;
+    image.fetchPriority = 'low';
+    link.replaceChildren(image);
+  };
+  const observer = typeof IntersectionObserver === 'function' && new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      clearTimeout(pending.get(target));
+      pending.delete(target);
+      if (!isIntersecting) continue;
+      pending.set(target, setTimeout(() => {
+        observer.unobserve(target);
+        activate(target);
+      }, 180));
+    }
+  }, {rootMargin: '64px 0px'});
+
+  return () => {
+    if (observer) observer.disconnect();
+    for (const timer of pending.values()) clearTimeout(timer);
+    pending.clear();
+    for (const source of list.querySelectorAll('template[data-rank-image]')) {
+      const link = source.parentElement;
+      if (observer) observer.observe(link);
+      else activate(link);
+    }
+  };
+}

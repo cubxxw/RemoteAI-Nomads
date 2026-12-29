@@ -31,7 +31,7 @@ test('city query variants preserve the selected month and canonical but stay out
     assert.match(html, /rel="canonical" href="https:\/\/roamorrow\.com\/nomads\/cities\/sydney\/"/);
     if (query.includes('month=12')) assert.match(html, /option value="12" selected/);
     assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, follow');
-    assert.equal(response.headers.get('Cache-Control'), 'no-store');
+    assert.equal(response.headers.get('Cache-Control'), 'no-store, no-transform');
   }
 });
 

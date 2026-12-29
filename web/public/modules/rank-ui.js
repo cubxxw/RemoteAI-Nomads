@@ -23,6 +23,7 @@ import {
   renderRow,
   unratedHeading,
 } from "./ranking.js";
+import {observeRankPhotos} from './photo-fallback.js';
 import { RankMap } from "./rank-map.js";
 import { UI_PRESETS, additionalFilters, viewLabel, restorePreference, savePreference, commandItems, applyRankingFilter, quickFilters, toggleQuickFilter, recommendationsActive, togglePlannedRecommendations } from "./rank-controls.js";
 import {workdayLink} from './workday.js';
@@ -56,6 +57,7 @@ const map = new RankMap({
   catalog: data,
   initialCountry: state.country,
 });
+const refreshPhotos = observeRankPhotos(list);
 const spring = "cubic-bezier(0.16, 1, 0.3, 1)";
 function animate(el, frames, options = {}) {
   if (motion.matches) return;
@@ -162,6 +164,7 @@ function render(initial = false,editingBudget=false) {
   // Removed cards leave immediately. Cloning them under body would lose the
   // #ranking-list card styles; retained cards still animate on both axes below.
   list.replaceChildren(frag);
+  refreshPhotos();
   if (restoreFocus && focused.isConnected)
     focused.focus({ preventScroll: true });
   if (!initial && !motion.matches)
@@ -598,6 +601,7 @@ function setMapOpen(open, restore = true, remember = false) {
   restoreMapFocus = restore;
   if (open) {
     const focused = document.activeElement;
+    map.load();
     mapIsModal = matchMedia('(max-width:700px)').matches;
     root.dataset.mapOpen = 'true';
     if (!mapPanel.open) { if (mapIsModal) mapPanel.showModal();else mapPanel.show(); }

@@ -26,14 +26,32 @@ export function relocatePublishedHTML(html, source, env) {
 const dynamicFiles = new Set(['/release.json', '/robots.txt', '/sitemap.xml']);
 export const staticPath = path => !path.startsWith('/api/') && !path.startsWith('/map-tiles/') && !dynamicFiles.has(path) && /\.[a-z0-9]+$/i.test(path);
 
+// Each group preserves the original cascade and resolves relative media from
+// the same directory. Development and unrecognised layouts keep separate files.
+export const styleBundles = {
+  'nomads-frame.css':['style.css','rankings.css','agent.css','system.css','share.css'],
+  'nomads-rank.css':['ranking-controls.css','ranking-presentation.css','ranking-seasons.css'],
+};
+
 // A version on app.js alone is lost when the browser resolves ./modules/…
 // Include it in the directory so preloads, static imports and lazy imports
 // share a cache namespace. Only generated production IDs are used as paths.
 export function releaseScripts(html,env) {
   if (!/^nomads-[a-f0-9]{16}$/.test(env.RELEASE_ID || '')) return html;
   const {base}=siteLocation(env);
-  return html.replace(/\b(src|href)=(["'])(\/[^"'<>]+\.js)\2/g,(match,attr,q,path)=>{
+  const link=file=>`<link rel="stylesheet" href="${base}/${file}">`;
+  for (const [file,styles] of Object.entries(styleBundles)) {
+    html=html.replace(styles.map(link).join(''),link(file));
+  }
+  // The last sheet is near the end of a large document. Discover it early
+  // without moving its rules ahead of the page-specific CSS.
+  if (html.includes(link('editorial.css'))) {
+    html=html.replace('</head>',`<link rel="preload" as="style" href="${base}/editorial.css"></head>`);
+  }
+  return html.replace(/\b(src|href)=(["'])(\/[^"'<>]+\.(?:js|css))\2/g,(match,attr,q,path)=>{
     const local=appPath(path,base);
+    // Keep relative icon and image paths inside the existing mount.
+    if (attr==='href' && sheet.test(local)) return `${attr}=${q}${path}?v=${env.RELEASE_ID}${q}`;
     if (!/^\/(?:app|modules\/[a-z0-9-]+)\.js$/.test(local)) return match;
     return `${attr}=${q}${base}/client/${env.RELEASE_ID}${local}${q}`;
   });
@@ -43,16 +61,20 @@ export function releaseScripts(html,env) {
 // internal snapshot paths. Older open pages can still fetch lazy imports.
 const clientScript=/^\/client\/nomads-[a-f0-9]{16}\/(app\.js|modules\/[a-z0-9-]+\.js|guide-assets\/budget-model\.mjs|vendor\/(?:qrcode\/qrcode|fflate\/fflate)\.mjs)$/;
 
+const sheet=/^\/(?:[a-z0-9-]+|vendor\/leaflet\/leaflet)\.css$/;
 async function staticAsset(request, env) {
   const url=new URL(request.url);
   const script=url.pathname.match(clientScript);
-  if (script) {
-    const current = env.PREVIEW === 'false' && url.pathname.startsWith('/client/'+env.RELEASE_ID+'/');
-    url.pathname='/'+script[1];
+  const style=sheet.test(url.pathname) && /^\?v=nomads-[a-f0-9]{16}$/.test(url.search);
+  if (script || style) {
+    const current = env.PREVIEW === 'false' && (style ? url.search === '?v='+env.RELEASE_ID : url.pathname.startsWith('/client/'+env.RELEASE_ID+'/'));
+    if (script) url.pathname='/'+script[1];
+    if (style) url.search='';
     const asset = await env.ASSETS.fetch(new Request(url,request));
     // An old URL can resolve to newer bytes after a deploy. Only give the
     // current version a browser lifetime, never the compatibility route.
-    if (!current || asset.status !== 200 || !/javascript/i.test(asset.headers.get('Content-Type') || '')) return asset;
+    const mime=style ? /^text\/css\b/i : /javascript/i;
+    if (!current || asset.status !== 200 || !mime.test(asset.headers.get('Content-Type') || '')) return asset;
     const headers = new Headers(asset.headers);
     headers.set('Cache-Control', 'private, max-age=86400');
     return new Response(request.method === 'HEAD' ? null : asset.body, {headers});
@@ -76,17 +98,38 @@ function mountedRedirect(response, requestURL, env) {
 
 // Keep s-maxage on the Worker's release-keyed cache entry. The outer proxy
 // otherwise replays the first visitor's compressed HTML to incompatible clients.
-function mountedDocument(response) {
+function mountedDocument(response, request, env) {
   const policy = response.headers.get('Cache-Control') || '';
   const type = response.headers.get('Content-Type') || '';
   if (!/^(?:text\/html|application\/(?:json|xml))\b/i.test(type)) return response;
   // A Worker cache hit may increase max-age to 14400 and reorder directives.
   const directives = policy.toLowerCase().split(',').map(value => value.split('=')[0].trim());
-  if (!directives.includes('public') || !directives.includes('s-maxage') || directives.includes('no-store')) return response;
+  const shared = directives.includes('public') && directives.includes('s-maxage') && !directives.includes('no-store');
+  // The public reverse proxy does not serve Cloudflare's /cdn-cgi/rum.
+  // Suppress edge injection only here, after the Worker cache, not on APIs.
+  const proxiedHTML=env.PREVIEW==='false' && env.SITE_ORIGIN==='https://roamorrow.com/nomads'
+    && !staticPath(new URL(request.url).pathname) && /^text\/html\b/i.test(type) && response.status===200;
+  if (!shared && !proxiedHTML) return response;
   const headers = new Headers(response.headers);
-  headers.set('Cache-Control', 'private, max-age=0, must-revalidate');
+  if (shared) headers.set('Cache-Control', 'private, max-age=0, must-revalidate');
   const vary = (headers.get('Vary') || '').toLowerCase().split(',').map(token => token.trim());
   if (!vary.includes('*') && !vary.includes('accept-encoding')) headers.append('Vary', 'Accept-Encoding');
+  if (proxiedHTML) {
+    headers.append('Cache-Control','no-transform');
+    // no-transform also disables edge compression. Negotiate the original
+    // client's coding, never Cloudflare's rewritten Accept-Encoding header.
+    const accept=request.cf?.clientAcceptEncoding ?? request.headers.get('Accept-Encoding') ?? '';
+    const gzip=accept.split(',').some(part=>{
+      const coding=part.match(/^\s*gzip\s*(?:;\s*q\s*=\s*(1(?:\.0{0,3})?|0(?:\.\d{0,3})?)\s*)?$/i);
+      return coding && Number(coding[1] ?? 1)>0;
+    });
+    if (gzip && !headers.has('Content-Encoding') && (response.body || request.method==='HEAD')) {
+      headers.set('Content-Encoding','gzip');
+      headers.delete('Content-Length');
+      return new Response(response.body?.pipeThrough(new CompressionStream('gzip')) ?? null,
+        {status:response.status,headers,encodeBody:'manual'});
+    }
+  }
   return new Response(response.body, {status:response.status, statusText:response.statusText, headers});
 }
 
@@ -132,5 +175,5 @@ export async function mountedRequest(request, env, ctx, handler) {
   const internal = new Request(internalURL, request);
   const response = staticPath(internalURL.pathname) && env.ASSETS
     ? await staticAsset(internal, env) : await handler(internal, env, ctx);
-  return mountedDocument(mountedRedirect(response, internalURL, env));
+  return mountedDocument(mountedRedirect(response, internalURL, env),request,env);
 }
