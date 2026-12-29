@@ -16,13 +16,13 @@ RemoteAI Nomads 收录 **350 城**<br>
 **想避寒，晚间常开会**　暖和少雨，白天适合逛古城。晚间有会，RealSpace 的日票能用到午夜。
 
 **02 · [碧瑶](https://roamorrow.com/nomads/cities/baguio/?month=12)**　≈¥4,543 · 18.9°C · 155.1&nbsp;mm<br>
-**怕热，打算短住**　比清迈凉，但雨多。走 14 日免签仅限两座指定机场。
+**怕热，打算短住**　比清迈凉，雨量更大。中国普通护照走 14 日免签，须从马尼拉尼诺伊·阿基诺机场或麦克坦–宿务机场入境。
 
 **03 · [班加罗尔](https://roamorrow.com/nomads/cities/bangalore/?month=12)**　≈¥3,541 · 21.4°C · 39.6&nbsp;mm<br>
-**预算紧，周中坐班**　需办签证。Infinix Palladium 周中开到晚八点。
+**预算紧，工作日坐班**　月费低于清迈和碧瑶，需办签证。Infinix Palladium 日票周一至周五可用到 20 时。
 
 **国内 · [厦门](https://roamorrow.com/nomads/cities/xiamen/?month=12)**　≈¥5,211 · 16.6°C · 14.6&nbsp;mm<br>
-**六千元内，想看海**　留在国内，少办入境手续。比清迈凉，怕冷先问取暖条件。
+**六千元内，想看海**　比深圳凉一些，月费也更低。怕冷先问房间怎么取暖。
 
 [12 月攻略](https://roamorrow.com/nomads/guides/december-chiang-mai-penang-xiamen/)　·　[逐城来源](guides/seasonal-2026-12.md)　·　[租房与工位](research/2026-12-29-workday.md)　·　[官网选城](https://roamorrow.com/nomads/)
 
@@ -36,8 +36,8 @@ RemoteAI Nomads 收录 **350 城**<br>
 <thead><tr><th scope="col" width="396">城市与月费</th><th scope="col" width="394">12月舒适度</th></tr></thead>
 <tbody>
 <tr><td>1&nbsp;<a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a><br>🇹🇭免签<br><strong>≈¥5,679</strong> ≈$850</td><td><strong>想避寒，晚间常开会</strong><br>24°C · 9.9分<br>旺季押一付一（Baannoi）</td></tr>
-<tr><td>2&nbsp;<a href="https://roamorrow.com/nomads/cities/baguio/?month=12">碧瑶</a><br>🇵🇭免签<br><strong>≈¥4,543</strong> ≈$680</td><td><strong>怕热，打算短住</strong><br>19°C · 9.4分<br>14日免签，限两座指定机场</td></tr>
-<tr><td>3&nbsp;<a href="https://roamorrow.com/nomads/cities/bangalore/?month=12">班加罗尔</a><br>🇮🇳需签证<br><strong>≈¥3,541</strong> ≈$530</td><td><strong>预算紧，周中坐班</strong><br>21°C · 10.0分<br>这家 WeWork，周六16时关门</td></tr>
+<tr><td>2&nbsp;<a href="https://roamorrow.com/nomads/cities/baguio/?month=12">碧瑶</a><br>🇵🇭免签<br><strong>≈¥4,543</strong> ≈$680</td><td><strong>怕热，打算短住</strong><br>19°C · 9.4分<br>14日免签不可延期</td></tr>
+<tr><td>3&nbsp;<a href="https://roamorrow.com/nomads/cities/bangalore/?month=12">班加罗尔</a><br>🇮🇳需签证<br><strong>≈¥3,541</strong> ≈$530</td><td><strong>预算紧，工作日坐班</strong><br>21°C · 10.0分<br>这家店的日票周六16时截止</td></tr>
 <tr><td>4&nbsp;<a href="https://roamorrow.com/nomads/cities/bangkok/?month=12">曼谷</a><br>🇹🇭免签<br><strong>≈¥6,948</strong> ≈$1,040</td><td><strong>爱热闹，想住温暖大城</strong><br>27°C · 9.2分<br>每次入境，都要重填TDAC</td></tr>
 <tr><td>5&nbsp;<a href="https://roamorrow.com/nomads/cities/da-lat/?month=12">大叻</a><br>🇻🇳电子签<br><strong>≈¥4,877</strong> ≈$730</td><td><strong>怕热，喜欢高原小城</strong><br>17°C · 9.6分<br>最长90天，核对入境次数</td></tr>
 <tr><td>6&nbsp;<a href="https://roamorrow.com/nomads/cities/kathmandu/?month=12">加德满都</a><br>🇳🇵落地签<br><strong>≈¥3,006</strong> ≈$450</td><td><strong>少花钱，能接受冷天</strong><br>12°C · 7.8分<br>旅游签免签证费，禁止就业</td></tr>
