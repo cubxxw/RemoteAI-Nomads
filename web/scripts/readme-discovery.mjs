@@ -90,19 +90,19 @@ export function renderDomesticBlock(catalog) {
 }
 
 function needDetail(city, view) {
-  if (view.metric === 'budget') return money(city.budget) + '/月';
-  if (view.metric === 'temperature') return temperature(city, view.state.month) + ' · ' + money(city.budget) + '/月';
-  return city.scores[view.metric] + '/10 · ' + money(city.budget) + '/月';
+  if (view.metric === 'budget') return money(city.budget);
+  if (view.metric === 'temperature') return temperature(city, view.state.month) + ' ' + money(city.budget);
+  return city.scores[view.metric] + '分 ' + money(city.budget);
 }
 
 export function renderNeedsBlock(catalog) {
   const views = needRecommendations(catalog);
-  const lines = [NEEDS_START, '## 按你在意的选', '', `除 1 月避寒外，各组均按 ${SEASONAL_VIEW.month} 月排序。花费是人民币月参考，网络与安全列的是历史评分。`, '',
+  const lines = [NEEDS_START, '## 按你在意的选', '', `除 1 月避寒外，各组均按 ${SEASONAL_VIEW.month} 月排序。花费是人民币月参考，网络与安全为历史评分，满分 10 分。`, '',
     '<table tabindex="0" aria-label="按预算、签证、网络、安全与季节选城市，可横向滚动">',
-    '<thead><tr><th scope="col" nowrap>你在意什么</th><th scope="col" nowrap>先看这3座</th></tr></thead>', '<tbody>'];
+    '<thead><tr><th scope="col" nowrap>需求</th><th scope="col" nowrap>城市与月花费</th></tr></thead>', '<tbody>'];
   for (const view of views) {
-    const label=view.label.split(/＋| · /).map(esc).join('<br>');
-    lines.push(`<tr><th scope="row">${label}<br><a href="${esc(view.url)}">查看${view.total}城 →</a></th><td>${view.cities.map(city => `${cityLink(city,view.state.month)} · ${esc(needDetail(city, view))}`).join('<br>')}</td></tr>`);
+    const label=view.label.replace('月预算≤','月预算＋≤').replace('大陆护照免签','大陆护照＋免签').split(/＋| · /).map(esc).join('<br>');
+    lines.push(`<tr><th scope="row">${label}<br><a href="${esc(view.url)}">${view.total} 城 ↗</a></th><td>${view.cities.map(city => `${cityLink(city,view.state.month)} ${esc(needDetail(city, view))}`).join('<br>')}</td></tr>`);
   }
   lines.push('</tbody>', '</table>', NEEDS_END);
   return lines.join('\n');
@@ -142,6 +142,8 @@ export function januaryExample(catalog) {
     '',
     '- [Enosta 一号店](https://enostaspace.com/co-working)　110,000 越南盾。18:30 关门，赶不上。',
     '- [Space A](https://spacea-danang.com/pricing/)　250,000 越南盾。20:00 关门，散会后还剩 30 分钟。',
+    '',
+    `[换成北京 19:30 开 90 分钟](${origin}/cities/da-nang/?month=1&budget=6000&budgetCurrency=CNY&desk=da-nang&call=1170&callMinutes=90&roomLang=zh#work)，当地 18:30–20:00。Space A 刚好关门，留不出一分钟给临时加会。`,
     '',
     `**[槟城](${origin}/cities/penang/?month=1&desk=penang&call=1200#work)　${monthlyReference(penang.budget,'CNY')}　${rain('penang')}**`,
     '',

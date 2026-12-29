@@ -92,6 +92,8 @@ test('missing climate remains unknown while observed zero rain stays zero', () =
 
 test('every climate month exposes a named control, including missing values and zero rain', () => {
   const chart=climateChart([{month:1,mean_c:-2.4,rain_mm:0},{month:10,mean_c:12,rain_mm:78}],10);
+  assert.match(chart,/均温 °C.*降雨 mm/);
+  assert.doesNotMatch(chart,/<text class="chart-unit"|悬浮或点按月份/);
   const controls=[...chart.matchAll(/<button\b[^>]*data-climate-month="(\d+)"[^>]*>/g)];
   assert.equal(controls.length,12);
   assert.match(controls[0][0],/aria-label="1 月，历史均温 -2°C，月平均降雨 0 mm"/);
@@ -287,12 +289,13 @@ test('January day-pass meeting and rainfall are available in city markup before 
   const opts={date:'2026-12-29',month:1};
   const initial=renderCityPage(info,{},opts).body;
   assert.match(initial,/1 月雨天 56\/93 天/);
-  assert.match(initial,/data-meeting-time[^>]*>19:00/);
-  const url=new URL('https://roamorrow.com/nomads/cities/da-nang/?month=1&desk=da-nang&call=1170&callMinutes=90');
+  assert.match(initial,/data-meeting-time[^>]*>19:00–19:30/);
+  const url=new URL('https://roamorrow.com/nomads/cities/da-nang/?month=1&desk=da-nang&call=1170&callMinutes=90&budget=6000&budgetCurrency=CNY');
   const linked=renderCityPage(info,{},{...opts,url}).body;
   assert.match(linked,/value="19.5" selected>19:30/);
   assert.match(linked,/value="90" selected>90 分钟/);
-  assert.match(linked,/data-meeting-time[^>]*>18:30/);
+  assert.match(linked,/data-meeting-time[^>]*>18:30–20:00/);
+  assert.match(linked,/data-workday-link href="[^"]*budget=6000&amp;budgetCurrency=CNY/);
   assert.match(linked,/id="meeting-date" value="2027-01-04"/);
   url.searchParams.set('callDate','2027-01-11');
   const shared=renderCityPage(info,{},{...opts,url}).body;

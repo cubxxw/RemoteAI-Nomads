@@ -77,6 +77,26 @@ export function localRange(time, duration) {
   return end>1440 ? null : time+'–'+timeLabel(end);
 }
 
+export function meetingRange(time,duration) {
+  const range=localRange(time,duration);
+  if (range) return range;
+  const [h,m]=time.split(':').map(Number);
+  return time+'–次日 '+timeLabel(h*60+m+duration-1440);
+}
+
+// Only the public search ceiling belongs in the round trip. The dedicated
+// meeting-share URL starts from the city path and never calls this helper.
+export function applyRankingBudget(url,{budget,budgetCurrency}) {
+  url.searchParams.delete('budget');
+  url.searchParams.delete('budgetCurrency');
+  const amount=Number(budget);
+  if (amount>=0.01 && amount<=10000000) {
+    url.searchParams.set('budget',String(Math.round(amount*100)/100));
+    url.searchParams.set('budgetCurrency',budgetCurrency==='CNY'?'CNY':'USD');
+  }
+  return url;
+}
+
 export function onCopyRoom(button, question, status) {
   button.hidden=false;
   button.addEventListener('click',async ()=>{

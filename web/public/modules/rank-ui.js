@@ -201,6 +201,10 @@ function render(initial = false,editingBudget=false) {
     displayMonth(state) + "月舒适度";
   map.update(ranked);
   root.dataset.planMonth=state.month||'';
+  root.dataset.budget=state.budget||'';
+  root.dataset.budgetCurrency=state.budgetCurrency;
+  const headingMonth=root.querySelector('[data-rank-month]');
+  if (headingMonth) headingMonth.textContent=displayMonth(state)+' 月';
   document.dispatchEvent(new CustomEvent('nomads:journey-month',{detail:state.month}));
   if (active && ranked.some((c) => c.slug === active)) map.highlight(active);
   else if (active) {

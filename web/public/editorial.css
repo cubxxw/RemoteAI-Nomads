@@ -768,6 +768,10 @@ html[data-ranking-layout="list"] .rank-photo .photo-placeholder small { display:
   #ranking-root .rank-results-toolbar { margin-block:0; padding-block:0; row-gap:0; }
   #ranking-root .rank-month-context { margin: 0; padding-block: 4px; min-height:0; }
   #ranking-root .rank-quick-filters { padding-block:0; }
+  #ranking-root .rank-city-word { display:none; }
+}
+/* Let the city name and the monthly reference appear together on the first screen. */
+@media screen {
   html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .ranking-row { grid-template-rows:auto 0 auto auto auto; row-gap: 7px; }
   html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-photo {
     position: relative; grid-area: 1 / 1 / 2 / -1; margin:0; height:100%; min-height:140px; aspect-ratio:auto;
@@ -785,6 +789,8 @@ html[data-ranking-layout="list"] .rank-photo .photo-placeholder small { display:
   html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-identity a { pointer-events:auto; }
   html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-identity p { min-height:0; flex-basis:100%; line-height:1.45; }
   html:not([data-ranking-layout="list"]) #ranking-root #ranking-list :is(.rank-number,.rank-row-share,.rank-compare) { z-index:2; }
+}
+@media screen and (max-width:600px) {
   html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .cost-cell {
     display:flex; align-items:baseline; gap:1px 6px; flex-wrap:wrap; padding-inline:14px 0;
   }
@@ -795,4 +801,30 @@ html[data-ranking-layout="list"] .rank-photo .photo-placeholder small { display:
   html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-season-range { margin:0; font-size:17px; }
   html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-season-current { gap:6px; padding:0; border:none; }
   html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .season-rain { grid-column:1/-1; }
+}
+
+@media screen and (min-width: 981px) {
+  #ranking-root .rank-hero { margin:14px 0 0; }
+  #ranking-root .rank-hero[data-compact="false"] .rank-cover { padding: 16px 26px; display:grid; align-items:center; }
+  #ranking-root .rank-hero[data-compact="false"] h1 { font-size:clamp(28px,2.65vw,36px); }
+  #ranking-root .rank-hero[data-compact="false"] h1 > span { display:inline; }
+  #ranking-root .rank-hero-scene::after { background:linear-gradient(90deg,#0e2525db,#0d211daa 54%,#0d211d0a); }
+  #ranking-root .rain-preview .rain-sample { grid-template-columns:7.8em minmax(0,1fr) 2.9em; gap:8px; }
+  #ranking-root .rain-preview .rain-sample small { display:inline; margin-left:6px; }
+  #ranking-root .rain-preview .rain-links a { min-height:38px; }
+  #ranking-root .ranking-toolbar .rank-heading { gap:4px 14px; }
+  #ranking-root .ranking-toolbar { min-height:62px; }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .cost-cell .metric-mobile-label { display:none; }
+  #ranking-root .rank-hero-kicker { margin-bottom:8px; }
+  #ranking-root .rank-hero-lede { margin-top:6px; }
+  #ranking-root .rank-hero-actions { margin-top:10px; }
+  #ranking-root .rain-preview { padding:14px 24px 2px; }
+  #ranking-root .rain-preview h2 { margin-top:4px; }
+  #ranking-root .rain-preview .rain-samples { margin:8px 0; gap:6px; }
+  #ranking-root .rain-preview .rain-links { margin-top:6px; }
+  #ranking-root .rank-results-toolbar, #ranking-root .ranking-toolbar, #ranking-root .ranking-view-line { margin-block:0; padding-block:0; }
+  #ranking-root .rank-month-context { margin:0; min-height:0; padding-block:6px; }
+  #ranking-root .rank-quick-filters { padding-block:0; }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .ranking-row { grid-template-rows:minmax(148px,auto) 0 auto auto 1fr; row-gap:8px; align-self:stretch; }
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-season { align-self:stretch; }
 }

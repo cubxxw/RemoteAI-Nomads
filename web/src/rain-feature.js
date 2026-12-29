@@ -12,7 +12,7 @@ export function rainFeature(catalog) {
     return `<div class="rain-sample"><span>${city.name}${price}</span><span class="rain-strips" aria-hidden="true">${strip}</span><b>${total} 天</b></div>`;
   }).join('');
   if (catalog) return `<section class="rain-feature rain-preview" aria-label="清迈和岘港一月对比">
-    <span class="rain-eyebrow">一月选城 · 历史月花费 <span>降水 2023–2025</span></span>
+    <span class="rain-eyebrow">一月示例 · 历史月花费 <span>降水 2023–2025</span></span>
     <h2>同样约 <span class="rain-temp">22°C</span>，差了多少雨？</h2>
     <div class="rain-samples">${rows}</div>
     <p class="rain-caption">三个一月共 93 天，深色格为日降水 ≥ 1 mm。</p>

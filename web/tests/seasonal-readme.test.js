@@ -93,7 +93,11 @@ test('need-based views enforce their budgets, passport and seasonal conditions',
   if(['internet','safe','warm','winter'].includes(group.key))assert.ok(group.cities.every(c=>!['CN','HK','MO','TW'].includes(c.countryCode)));
   if(['warm','winter'].includes(group.key))assert.ok(group.cities.every(c=>c.months[group.state.month-1].meanC>=18&&c.months[group.state.month-1].meanC<=28));
  }
- assert.equal((renderNeedsBlock(catalog).match(/<th scope="row"/g)||[]).length,6);
+ const block=renderNeedsBlock(catalog);
+ assert.equal((block.match(/<th scope="row"/g)||[]).length,6);
+ assert.match(block,/城市与月花费/);
+ assert.equal((block.match(/≈¥[0-9,]+/g)||[]).length,18);
+ assert.doesNotMatch(block,/≈¥[0-9,]+\/月/);
 });
 test('removed maintenance notes cannot be regenerated into the README',()=>{
  const block=renderChangesBlock(catalog,editorial,edition);

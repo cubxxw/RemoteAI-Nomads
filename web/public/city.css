@@ -116,7 +116,7 @@
 .city-weather-chart{margin:8px -4px 0;position:relative}
 .city-weather-plot{position:relative}
 .city-weather-chart svg{display:block;width:100%;height:auto;overflow:visible}
-.chart-month-controls{position:absolute;inset:10.87% 2.7% 0 5.26%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.chart-month-controls{position:absolute;inset:10.68% 2.63% 0 7.87%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .city-guide .chart-month-controls button{display:block;width:100%;height:100%;min-width:0;min-height:0;padding:0;border:0;border-radius:4px;background:transparent;cursor:pointer;touch-action:pan-y}
 .chart-month-controls button:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
 .city-climate-preview{min-height:104px;display:flex;align-items:center;padding:0 4px 12px}
@@ -130,7 +130,12 @@
 .city-climate-tooltip dt{font-size:12px}
 .city-climate-tooltip dd{margin:0;font-size:17px;font-weight:600}
 .city-climate-tooltip small{grid-column:2;font-size:11px}
-.chart-unit{fill:var(--ink-3,var(--muted));font-size:13px}
+.weather-key{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:0 4px;color:var(--muted);font-size:13px}
+.weather-key span{display:flex;align-items:center;gap:6px}
+.weather-key span:first-child::before,.weather-key span:nth-child(2)::before{content:"";width:16px;height:3px;background:var(--green);border-radius:2px}
+.weather-key span:nth-child(2)::before{height:10px;background:color-mix(in srgb,var(--green) 42%,transparent)}
+.weather-key span:last-child{margin-left:auto}
+.city-weather-plot .chart-axis{text-anchor:end}
 .chart-axis{fill:var(--ink-3,var(--muted));font-size:13px}
 .chart-rule{stroke:var(--line);stroke-width:1}
 .chart-selection{fill:transparent}
@@ -224,7 +229,7 @@
 .city-guide .city-heading .city-action{font-size:14px}
 .city-guide .city-calculator>.city-caption:last-child{font-size:13px}
 @media(max-width:540px){.city-heading{padding-top:4px}.city-guide .city-heading h1>span{font-size:16px}.city-guide .city-heading .city-action{padding:8px 12px}.city-guide .city-heading .city-action[data-save]{padding:0}.city-guide .city-intro{font-size:15px;padding:20px 0;line-height:1.8}.city-at-a-glance{gap:16px 20px;padding-bottom:20px}.city-at-a-glance>a{min-height:104px;padding-top:12px}.city-at-a-glance strong{font-size:22px}.city-at-a-glance small{font-size:12px}.city-guide .city-section-nav a{font-size:14px}.city-guide .city-plan p,.city-guide .city-disclosure p{font-size:15px}.city-guide .city-plan ul{font-size:14px}.city-guide .city-budget-inputs>label{grid-template-columns:100px minmax(0,1fr)}.city-guide .city-month-readout strong{font-size:28px}.city-guide .city-month-readout .city-season-status{font-size:15px}.city-guide .city-guide h2{font-size:24px}.city-guide .city-meeting h3{font-size:18px}.city-guide .city-trip-result span{font-size:14px}.city-guide .city-ai-list small{font-size:13px}}
-@media(max-width:540px){.city-weather-chart .chart-unit,.city-weather-chart .chart-axis{font-size:23px}.city-weather-chart .chart-month{font-size:22px}.city-weather-chart .chart-unit{transform:translateY(-4px)}}
+@media(max-width:540px){.city-weather-chart .chart-axis{font-size:22px}.city-weather-chart .chart-month{font-size:25px}.weather-key{font-size:12px;gap:6px 12px}}
 
 .city-section-toolbar+.city-calculator{margin-top:0}
 .city-price-references{margin-top:32px}
@@ -432,6 +437,8 @@
 #city-guide .room-request [data-copy-status] { display:block; }
 .city-meeting-result [data-pass-summary] { max-width:22em; font-size:15px; line-height:1.65; font-weight:500; margin-top:8px; }
 .city-meeting-result [data-pass-summary]:empty { display:none; }
+.city-meeting-result output[for~="meeting-duration"]{font-size:clamp(23px,3vw,32px);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.city-at-a-glance [data-time-difference-date]{white-space:normal}
 #city-guide [data-copy-meeting] { color:#195c4a; font:inherit; min-height:44px; cursor:pointer; text-decoration:underline; text-underline-offset:4px; border:0; background:none; padding:0; }
 #city-guide [data-meeting-feedback] { overflow-wrap:anywhere; max-width:100%; }
 #city-guide [data-meeting-feedback]:empty { display:none; }
