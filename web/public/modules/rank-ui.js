@@ -246,11 +246,11 @@ function checkpoint() {
 }
 function commit(replace = false) {
   const params = stateParams(state);
-  if (replace && location.hash === '#workday') {
+  if (location.hash === '#workday') {
     for (const [name,value] of workdayLink(location.href).params) params.set(name,value);
   }
   const query = params.toString(), url = location.pathname + (query ? '?' + query : '');
-  if (location.pathname + location.search !== url) history[replace ? 'replaceState' : 'pushState']({nomads:true},'',url + (replace && location.hash === '#workday' ? location.hash : ''));
+  if (location.pathname + location.search !== url) history[replace ? 'replaceState' : 'pushState']({nomads:true},'',url + (location.hash === '#workday' ? location.hash : ''));
   savePreference(state, preferenceStorage);
 }
 function finishSearch() {

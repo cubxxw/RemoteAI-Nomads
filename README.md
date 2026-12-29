@@ -1,34 +1,36 @@
-# RemoteAI Nomads · 数字游民城市指南
+# RemoteAI Nomads
 
-想换个地方住一个月，又得照常上班？这里收录了 [350 座城市](https://roamorrow.com/nomads/destinations/)，可以按人民币预算选城，查入境条件，算算散会时工位还开不开门。
+想换个地方住一个月，又得照常上班？这份中文旅居指南收录了 **350 座城市**。先按人民币预算选，再看下雨的日子有多少、散会时工位还开不开门。
 
-**[去 Roamorrow 选城](https://roamorrow.com/nomads/)**　·　[本月十城](#本月十城)　·　[国内旅居](#国内先看哪里)　·　[出发指南](#出发前用得上的工具)　·　[接入 AI](#开发与接入)
-
-## 一月选城 · 预算 6,000 元，晚八点开会
-
-**[按 6,000 元选城](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1)** · [查北京晚八点的工位](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1#workday) · [付押金前问房东](#付押金之前)
-
-**怕雨，先看清迈。想住海边，看看岘港。** 北京晚八点开会，两地都是当地 19:00。只开半小时，岘港的 Space A 还能用，便宜一半多的 Enosta 一号店已经关门了。
-
-<!-- january:example:start -->
-| 历史月参考 | 工作日买日票，提前办好入场 |
-| --- | --- |
-| **[清迈](https://roamorrow.com/nomads/cities/chiang-mai/?month=1)**<br>≈¥5,679 | [RealSpace](https://realspacecm.com/day-pass) 300 泰铢，可坐到午夜。换成北京早上九点开会，当地才八点，还没开门。 |
-| **[岘港](https://roamorrow.com/nomads/cities/da-nang/?month=1)**<br>≈¥5,278 | [Enosta 一号店](https://enostaspace.com/co-working) 110,000 越南盾，18:30 关门。[Space A](https://spacea-danang.com/pricing/) 250,000 越南盾，到 20:00，散会后还有半小时。 |
-| **[槟城](https://roamorrow.com/nomads/cities/penang/?month=1)**<br>≈¥6,280 | 和北京同一时间。[Settlements](https://settlements.work/coworking/) 日票 30 林吉特，只到 17:00。月花费参考也超过了预算。 |
-
-[一月 ¥6,000 以内的 62 城](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1) · [其中一月适合出发的 34 城（按原资料）](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1&recommendedOnly=1) · [国内看成都、厦门](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1&country=CN) · [住一个月要查哪些手续](guides/entry-and-work.md)
-
-月花费取自历史资料，房型和包含项不统一，按 [2026-12-11 欧洲央行汇率](https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261211.pdf)换算。[2026-12-29 核对日票](research/2026-12-29-workday.md)，未到店实测，电话亭空位需另问。
-<!-- january:example:end -->
-
-**怕雨，差别有多大？**　[对比清迈与岘港](https://roamorrow.com/nomads/compare/chiang-mai-vs-da-nang/?month=1)
+**[去官网选城 →](https://roamorrow.com/nomads/)**　[每月十城](#每月十城)　[国内旅居](#国内先看哪里)　[出发工具](#出发前用得上的工具)
 
 [![清迈与岘港一月均温都约 22°C。2023 至 2025 年的 93 个一月样本日里，日降水达到 1 毫米的天数分别是 2 天和 56 天。](docs/images/rain-calendar.svg)](https://roamorrow.com/nomads/guides/rain-calendar/)
 
-**读图时留意**　一天的雨可能都下在半夜。图上是 2023–2025 年的 UTC 日网格估算，订房前再看临行预报。清迈日最高气温的平均值是 30.4°C，岘港是 23.6°C。下午常在屋里开会，可以问问房东，书桌几点开始西晒。
+每座城市的三行依次是 2023、2024、2025 年的一月，一格一天。日降水达到 1 毫米算一个雨天。数据为 Open-Meteo / ECMWF ERA5 的 UTC 日网格估算。[换城市或月份](https://roamorrow.com/nomads/guides/rain-calendar/) · [来源与复算](research/2026-12-27-rain-calendar.md)
 
-[换城市或月份](https://roamorrow.com/nomads/guides/rain-calendar/)　·　[只看日降水 ≥ 10 毫米的日子](https://roamorrow.com/nomads/guides/rain-calendar/?a=chiang-mai&b=da-nang&month=1&mm=10#calendar)　·　[气象来源与复算](research/2026-12-27-rain-calendar.md)
+## 一月，6,000 元怎么选？
+
+**怕雨先看清迈，想住海边看看岘港。** 假设一个人住一个月，北京时间晚八点有半小时视频会。两地都是当地 19:00，岘港便宜一半多的 Enosta 一号店已经关门，Space A 还能坐到 20:00。
+
+[筛一月预算](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1)　[查会议时间](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1#workday)　[付押金前问什么](#付押金之前)
+
+<!-- january:example:start -->
+| 月参考 | 工作日日票 · 已办入场 |
+| --- | --- |
+| **[清迈](https://roamorrow.com/nomads/cities/chiang-mai/?month=1)**<br>≈¥5,679<br>雨天 2/93 | [RealSpace](https://realspacecm.com/day-pass) 300 泰铢，可坐到午夜。换成北京早上九点开会，当地才八点，还没开门。 |
+| **[岘港](https://roamorrow.com/nomads/cities/da-nang/?month=1)**<br>≈¥5,278<br>雨天 56/93 | [Enosta 一号店](https://enostaspace.com/co-working) 110,000 越南盾，18:30 关门。[Space A](https://spacea-danang.com/pricing/) 250,000 越南盾，到 20:00，散会后还有半小时。 |
+| **[槟城](https://roamorrow.com/nomads/cities/penang/?month=1)**<br>≈¥6,280<br>雨天 52/93 | 和北京同一时间。[Settlements](https://settlements.work/coworking/) 日票 30 林吉特，只到 17:00。月花费参考也超过了预算。 |
+
+预算 6,000 元以内，一月可以选 [62 城](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1)，其中原资料推荐一月去的有 [34 城](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1&recommendedOnly=1)。国内可以先看[成都、厦门](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1&country=CN)。
+
+每城只有一个历史月花费参考值，原资料未列样本量，房型和包含项也不统一。人民币按 [2026-12-11 欧洲央行汇率](https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261211.pdf)换算，日票另列。雨天取三个一月的合计。
+
+[2026-12-29 核对门店日票](research/2026-12-29-workday.md)，未到店实测。能待到散会也未必有电话亭，预订前另问。
+<!-- january:example:end -->
+
+**一天下的雨，可能都在半夜。** 订房前再看临行预报。清迈一月日最高气温的平均值是 30.4°C，岘港是 23.6°C。下午常在屋里开会，可以问问房东，书桌几点开始西晒。
+
+[对比两城开销](https://roamorrow.com/nomads/compare/chiang-mai-vs-da-nang/?month=1) · [只看日降水 ≥ 10 毫米的日子](https://roamorrow.com/nomads/guides/rain-calendar/?a=chiang-mai&b=da-nang&month=1&mm=10#calendar)
 
 <details>
 <summary>还有三组城市，换个月或者换一年，结论会跟着变</summary>
@@ -78,15 +80,22 @@
 </details>
 
 <!-- seasonal:table:start -->
-## 2026 年 12 月，去哪住一阵？
+## 每月十城
+
+**2026 年 12 月刊**　按 12 月的出行条件排序。计划一月出发，可以[切到一月排行](https://roamorrow.com/nomads/?month=1&recommendedOnly=1)。
+
+<details>
+<summary>展开 12 月十城、三城气温图与订房提醒</summary>
 
 [![三城全年气温曲线与12月历史花费](docs/images/nomads-climate.svg)](https://roamorrow.com/nomads/guides/december-chiang-mai-penang-xiamen/)
 
 [月预算 ¥6,000 以内](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=12&season=2026-12) · [12 月国内旅居](https://roamorrow.com/nomads/?country=CN&month=12) · [提前看 1 月避寒](https://roamorrow.com/nomads/?preset=winter&abroad=1)
 
+曲线从一月读到十二月，纵轴统一为 10–35°C，圆点标出当期。
+
 [对比清迈与槟城](https://roamorrow.com/nomads/compare/chiang-mai-vs-penang/?month=12) · [对比清迈与厦门](https://roamorrow.com/nomads/compare/chiang-mai-vs-xiamen/?month=12) · [对比槟城与厦门](https://roamorrow.com/nomads/compare/penang-vs-xiamen/?month=12)
 
-### 本月十城
+### 12 月十城
 
 [看12月全部推荐](https://roamorrow.com/nomads/?month=12&season=2026-12) · [读12月旅居指南](https://roamorrow.com/nomads/guides/december-chiang-mai-penang-xiamen/) · [本期城市观察](guides/seasonal-2026-12.md)
 
@@ -109,12 +118,14 @@
 <tr><td>10. <a href="https://roamorrow.com/nomads/cities/muscat/?month=12">马斯喀特</a> 🇴🇲<br><strong>≈¥8,952</strong> · ≈$1,340</td><td>10.0 / 10 · 免签<br>24°C，旅游免签14日，不可延期</td></tr>
 </tbody>
 </table>
+
+</details>
 <!-- seasonal:table:end -->
 
 <!-- seasonal:domestic:start -->
 ## 国内先看哪里
 
-国内收录 14 座城市，其中 5 座有足够数据参与排名。
+以下是 12 月的国内推荐。收录 14 座城市，其中 5 座有足够数据参与排名。
 
 <table tabindex="0" aria-label="国内综合推荐">
 <thead><tr><th scope="col">城市与月参考</th><th scope="col">12月舒适度 · 推荐月份</th></tr></thead>

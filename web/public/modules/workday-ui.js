@@ -10,16 +10,6 @@ const question = panel.querySelector('blockquote');
 const copy = panel.querySelector('[data-copy-room]');
 const status = panel.querySelector('[data-copy-status]');
 
-// Browsers do not consistently reopen a closed <details> on fragment reload.
-function revealWorkday() {
-  if (location.hash==='#workday') panel.open=true;
-}
-revealWorkday();
-window.addEventListener('hashchange',revealWorkday);
-const {params} = workdayLink(location.href);
-if (params.has('desk')) city.value = params.get('desk');
-if (params.has('call')) start.value = params.get('call');
-
 function update() {
   const results = desks.map(desk=>checkMeeting(desk, Number(start.value), Number(duration.value)));
   panel.querySelectorAll('[data-desk]').forEach((row, i)=>{
@@ -46,14 +36,32 @@ function update() {
 }
 
 panel.querySelector('.workday-fields').hidden = city.parentElement.hidden = language.parentElement.hidden = copy.hidden = false;
-panel.addEventListener('change', event=>{
+// Browsers do not consistently reopen a closed <details> on fragment reload.
+function restoreWorkday() {
+  if (location.hash !== '#workday') return;
+  const {params} = workdayLink(location.href);
+  panel.open = true;
+  city.value = params.get('desk') || desks[0].slug;
+  start.value = params.get('call') || '1200';
+  duration.value = params.get('callMinutes') || '30';
+  language.value = params.get('roomLang') || 'en';
+  fitsOnly.checked = params.has('fitsOnly');
   update();
-  if (location.hash==='#workday' && (event.target===city || event.target===start)) {
-    const url = new URL(location.href);
-    url.searchParams.set('desk',city.value);
-    url.searchParams.set('call',start.value);
-    history.replaceState(history.state,'',url);
+}
+window.addEventListener('hashchange',restoreWorkday);
+window.addEventListener('popstate',restoreWorkday);
+restoreWorkday();
+panel.addEventListener('change', ()=>{
+  update();
+  const url = new URL(location.href);
+  url.hash = 'workday';
+  url.searchParams.set('desk',city.value);
+  url.searchParams.set('call',start.value);
+  for (const [key,value] of [['callMinutes',duration.value!=='30' && duration.value],['roomLang',language.value==='zh' && 'zh'],['fitsOnly',fitsOnly.checked && '1']]) {
+    if (value) url.searchParams.set(key,value);
+    else url.searchParams.delete(key);
   }
+  history.replaceState(history.state,'',url);
 });
 copy.addEventListener('click', async ()=>{
   const text = question.textContent;

@@ -1,3 +1,5 @@
+import rainCities from '../data/rain-calendar.json' with {type:'json'};
+import {summarize} from '../public/modules/rain-calendar.js';
 import {monthlyReference, RANKING_FX} from '../public/modules/budget-currency.js';
 import {climateComfort} from '../public/modules/places.js';
 import { KEYS, SEASONAL_VIEW, parseState, rankCities, esc } from '../public/modules/ranking.js';
@@ -75,7 +77,7 @@ export function recommendedMonths(city) {
 export function renderDomesticBlock(catalog) {
   const group = domesticRecommendations(catalog);
   const month = SEASONAL_VIEW.month;
-  const lines = [DOMESTIC_START, '## 国内先看哪里', '', `国内收录 ${group.total} 座城市，其中 ${group.scoredCount} 座有足够数据参与排名。`, '',
+  const lines = [DOMESTIC_START, '## 国内先看哪里', '', `以下是 ${SEASONAL_VIEW.month} 月的国内推荐。收录 ${group.total} 座城市，其中 ${group.scoredCount} 座有足够数据参与排名。`, '',
     `<table tabindex="0" aria-label="国内综合推荐">`,
     `<thead><tr><th scope="col">城市与月参考</th><th scope="col">${month}月舒适度 · 推荐月份</th></tr></thead>`, '<tbody>'];
   for (const [i, city] of group.cities.entries()) lines.push(`<tr><td>${i+1}. ${cityLink(city)}<br>${monthlyReference(city.budget,"CNY")}</td><td>${climateComfort(city.months[month-1])?.toFixed(1)??'—'} / 10<br>${recommendedMonths(city)}</td></tr>`);
@@ -113,6 +115,10 @@ export const JANUARY_END = '<!-- january:example:end -->';
 export function januaryExample(catalog) {
   const url = origin+'/?budget=6000&budgetCurrency=CNY&month=1';
   const domestic = url+'&country=CN';
+  const rain = slug => {
+    const {total,size} = summarize(rainCities[slug],1);
+    return `雨天 ${total}/${size}`;
+  };
   const candidates = ranked(catalog, url);
   const recommended = url+'&recommendedOnly=1';
   const penang = catalog.find(c=>c.slug==='penang');
@@ -126,15 +132,17 @@ export function januaryExample(catalog) {
   };
   return [
     JANUARY_START,
-    '| 历史月参考 | 工作日买日票，提前办好入场 |',
+    '| 月参考 | 工作日日票 · 已办入场 |',
     '| --- | --- |',
-    `| **[清迈](${origin}/cities/chiang-mai/?month=1)**<br>${amount('chiang-mai')} | [RealSpace](https://realspacecm.com/day-pass) 300 泰铢，可坐到午夜。换成北京早上九点开会，当地才八点，还没开门。 |`,
-    `| **[岘港](${origin}/cities/da-nang/?month=1)**<br>${amount('da-nang')} | [Enosta 一号店](https://enostaspace.com/co-working) 110,000 越南盾，18:30 关门。[Space A](https://spacea-danang.com/pricing/) 250,000 越南盾，到 20:00，散会后还有半小时。 |`,
-    `| **[槟城](${origin}/cities/penang/?month=1)**<br>${monthlyReference(penang.budget,'CNY')} | 和北京同一时间。[Settlements](https://settlements.work/coworking/) 日票 30 林吉特，只到 17:00。月花费参考也超过了预算。 |`,
+    `| **[清迈](${origin}/cities/chiang-mai/?month=1)**<br>${amount('chiang-mai')}<br>${rain('chiang-mai')} | [RealSpace](https://realspacecm.com/day-pass) 300 泰铢，可坐到午夜。换成北京早上九点开会，当地才八点，还没开门。 |`,
+    `| **[岘港](${origin}/cities/da-nang/?month=1)**<br>${amount('da-nang')}<br>${rain('da-nang')} | [Enosta 一号店](https://enostaspace.com/co-working) 110,000 越南盾，18:30 关门。[Space A](https://spacea-danang.com/pricing/) 250,000 越南盾，到 20:00，散会后还有半小时。 |`,
+    `| **[槟城](${origin}/cities/penang/?month=1)**<br>${monthlyReference(penang.budget,'CNY')}<br>${rain('penang')} | 和北京同一时间。[Settlements](https://settlements.work/coworking/) 日票 30 林吉特，只到 17:00。月花费参考也超过了预算。 |`,
     '',
-    `[一月 ¥6,000 以内的 ${candidates.length} 城](${url}) · [其中一月适合出发的 ${ranked(catalog,recommended).length} 城（按原资料）](${recommended}) · [国内看${ranked(catalog,domestic).map(c=>esc(cityName(c))).join('、')}](${domestic}) · [住一个月要查哪些手续](guides/entry-and-work.md)`,
+    `预算 6,000 元以内，一月可以选 [${candidates.length} 城](${url})，其中原资料推荐一月去的有 [${ranked(catalog,recommended).length} 城](${recommended})。国内可以先看[${ranked(catalog,domestic).map(c=>esc(cityName(c))).join('、')}](${domestic})。`,
     '',
-    `月花费取自历史资料，房型和包含项不统一，按 [${RANKING_FX.date} 欧洲央行汇率](${RANKING_FX.source})换算。[2026-12-29 核对日票](research/2026-12-29-workday.md)，未到店实测，电话亭空位需另问。`,
+    `每城只有一个历史月花费参考值，原资料未列样本量，房型和包含项也不统一。人民币按 [${RANKING_FX.date} 欧洲央行汇率](${RANKING_FX.source})换算，日票另列。雨天取三个一月的合计。`,
+    '',
+    '[2026-12-29 核对门店日票](research/2026-12-29-workday.md)，未到店实测。能待到散会也未必有电话亭，预订前另问。',
     JANUARY_END,
   ].join('\n');
 }

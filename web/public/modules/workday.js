@@ -33,12 +33,16 @@ export function workdayLink(url) {
   const ranking = new URL(url);
   const desk = ranking.searchParams.get('desk');
   const call = ranking.searchParams.get('call');
-  ranking.searchParams.delete('desk');
-  ranking.searchParams.delete('call');
+  const extras = {callMinutes:['60','90','120'],roomLang:['zh'],fitsOnly:['1']};
+  const original = new URLSearchParams(ranking.search);
+  for (const key of ['desk','call',...Object.keys(extras)]) ranking.searchParams.delete(key);
   const params = new URLSearchParams();
   if (desks.some(d=>d.slug===desk)) {
     params.set('desk',desk);
     if (Number(call)>=480 && Number(call)<=1320 && Number(call)%30===0) params.set('call',String(Number(call)));
+    for (const [key,choices] of Object.entries(extras)) {
+      if (choices.includes(original.get(key))) params.set(key,original.get(key));
+    }
   }
   return {ranking,params};
 }

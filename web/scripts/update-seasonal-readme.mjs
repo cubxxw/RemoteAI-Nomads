@@ -153,15 +153,22 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
   // Two stacked lines keep the five facts together on a phone.
   const lines = [
     START,
-    `## ${year} 年 ${month} 月，去哪住一阵？`,
+    '## 每月十城',
+    '',
+    `**${year} 年 ${month} 月刊**　按 ${month} 月的出行条件排序。计划一月出发，可以[切到一月排行](${siteOrigin}/?month=1&recommendedOnly=1)。`,
+    '',
+    '<details>',
+    `<summary>展开 ${month} 月十城、三城气温图与订房提醒</summary>`,
     '',
     `[![三城全年气温曲线与${month}月历史花费](docs/images/nomads-climate.svg)](${guideUrl})`,
     '',
     `[月预算 ¥6,000 以内](${siteOrigin}/?budget=6000&budgetCurrency=CNY&month=${month}&season=${edition.month}) · [${month} 月国内旅居](${siteOrigin}/?country=CN&month=${month}) · [提前看 1 月避寒](${siteOrigin}/?preset=winter&abroad=1)`,
     '',
+    '曲线从一月读到十二月，纵轴统一为 10–35°C，圆点标出当期。',
+    '',
     pairs.join(' · '),
     '',
-    '### 本月十城',
+    `### ${month} 月十城`,
 
     '',
     `[看${month}月全部推荐](${rankingUrl}) · [读${month}月旅居指南](${guideUrl}) · [本期城市观察](guides/seasonal-${edition.month}.md)`,
@@ -180,7 +187,7 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     const comfort = climateComfort(city.months[month-1]).toFixed(1);
     lines.push(`<tr><td>${i+1}. ${link} ${flag(city.countryCode)}<br><strong>${amount}</strong> · ≈${cost(city)}</td><td>${comfort} / 10 · ${visaLabels[city.visa.code]}<br>${esc(city.reason)}</td></tr>`);
   }
-  lines.push('</tbody>','</table>',END);
+  lines.push('</tbody>','</table>','','</details>',END);
   const block=lines.join('\n');assertReaderCopy(block);return block;
 }
 

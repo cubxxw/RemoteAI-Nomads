@@ -70,35 +70,33 @@ for(const [file,content] of [[source,result],[figure,chart()]]){
 }
 
 function chart(){
-  const stacks=[firstPair.a,firstPair.b].map((slug,i)=>{
-    const city=cities[slug],row=summarize(city,1);
+  const rows=[firstPair.a,firstPair.b].map(slug=>summarize(cities[slug],1));
+  const stacks=rows.map((row,i)=>{
+    const city=cities[i?firstPair.b:firstPair.a];
     const lines=row.days.map((year,y)=>{
-      const cells=Array.from(year,(band,d)=>`<rect x="${d*21}" width="17" height="25" rx="3" fill="${['#355954','#78cdb6','#ffcc7d'][band]}"/>`).join('');
-      return `<g transform="translate(318 ${y*34})"><text class="year" x="-72" y="20">202${3+y}</text>${cells}</g>`;
+      const cells=Array.from(year,(band,d)=>`<rect x="${d*14}" width="11" height="21" rx="2" fill="${['#3d625d','#89dfc8','#ffd18a'][band]}"/>`).join('');
+      return `<g transform="translate(160 ${y*25})">${cells}</g>`;
     }).join('\n');
-    return `<g transform="translate(0 ${205+i*156})">
-      <text x="60" y="41" font-size="42" font-weight="600">${city.name}</text>
-      <text class="muted" x="60" y="85">${(Math.round(row.mean*10)/10).toFixed(1)}°C</text>
+    return `<g transform="translate(0 ${141+i*104})">
+      <text x="28" y="32" font-size="36" font-weight="600">${city.name}</text>
+      <text x="28" y="70" font-size="30" fill="#bbe1d3">${row.mean.toFixed(1)}°C</text>
       ${lines}
-      <text x="1136" y="63" text-anchor="end" font-size="65" font-weight="600">${row.total}<tspan font-size="27" font-weight="400"> 天</tspan></text>
+      <text x="738" y="54" text-anchor="end" font-size="52" font-weight="600">${row.total}<tspan font-size="32"> 天</tspan></text>
     </g>`;
   }).join('\n');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 400" width="768" height="400" role="img" aria-labelledby="title desc" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" fill="#fff9ea">
   <title id="title">一月都约 22°C，清迈和岘港差了多少雨？</title>
-  <desc id="desc">2023–2025 年三个一月共 93 天，清迈有 2 天、岘港有 56 天日降水达到 1 毫米。每行从当月 1 日向右读。</desc>
-  <style>text{font-family:Inter,Arial,"PingFang SC","Microsoft YaHei",sans-serif;fill:#fff9ea}.year{font-size:20px;fill:#bad6c7}.muted{font-size:26px;fill:#bad6c7}</style>
-  <rect width="1200" height="630" rx="22" fill="#143935"/>
-  <text x="60" y="63" font-size="23" letter-spacing="2">Roamorrow Nomads　 /　 一月选城</text>
-  <text x="1138" y="63" text-anchor="end" class="muted">2023 – 2025</text>
-  <text x="58" y="146" font-size="55" font-weight="600">同样约 22°C，三个一月里有几天下雨？</text>
+  <desc id="desc">清迈 2 天、岘港 56 天日降水达到 1 毫米。三行依次为 2023 至 2025 年的一月，每格一天。Open-Meteo / ECMWF ERA5，UTC 日网格估算。</desc>
+  <rect width="768" height="400" rx="20" fill="#143935"/>
+  <text x="28" y="49" font-size="30" fill="#bbe1d3">一月选城　/　2023 – 2025</text>
+  <text x="738" y="49" text-anchor="end" font-size="30" fill="#bbe1d3">每城 93 天</text>
+  <text x="26" y="106" font-size="42" font-weight="600">同样约 22°C，雨天相差 ${rows[1].total-rows[0].total} 天</text>
   ${stacks}
-  <path d="M60 329H1140M60 501H1140" stroke="#51716a"/>
-  <g font-size="24" transform="translate(60 537)">
-    <rect width="22" height="22" rx="4" fill="#355954"/><text x="34" y="20">不足 1 mm</text>
-    <rect x="205" width="22" height="22" rx="4" fill="#78cdb6"/><text x="239" y="20">1 至不足 10 mm</text>
-    <rect x="460" width="22" height="22" rx="4" fill="#ffcc7d"/><text x="494" y="20">≥ 10 mm</text>
-    <text x="1078" y="20" text-anchor="end">右侧合计日降水 ≥ 1 mm 的天数</text>
-    <text x="0" y="63" class="year">一格一天，共 93 天　·　Open-Meteo / ECMWF ERA5　·　UTC 日网格估算</text>
+  <path d="M28 231H740M28 341H740" stroke="#557870"/>
+  <g font-size="30" transform="translate(28 357)">
+    <rect width="24" height="24" rx="4" fill="#3d625d"/><text x="35" y="23">不足 1 mm</text>
+    <rect x="224" width="24" height="24" rx="4" fill="#89dfc8"/><text x="259" y="23">1 至不足 10 mm</text>
+    <rect x="532" width="24" height="24" rx="4" fill="#ffd18a"/><text x="567" y="23">≥ 10 mm</text>
   </g>
 </svg>\n`;
 }

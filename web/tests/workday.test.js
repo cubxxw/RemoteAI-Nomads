@@ -49,10 +49,11 @@ test('the public snapshot, first screen, README and no-script fallback agree',()
   assert.match(page,/src="\/nomads\/modules\/workday-ui.js"/);
   assert.match(page,/href="\/nomads\/compare\/chiang-mai-vs-da-nang\/\?month=1" data-fixed-month/);
   assert.match(readme,/成都、厦门/);
+  assert.match(readme,/雨天 2\/93[\s\S]*雨天 56\/93/);
   const url = new URL('https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1');
   assert.ok(readme.includes(`${rankCities(catalog,parseState(url)).length} 城](${url})`));
   url.searchParams.set('recommendedOnly','1');
-  assert.ok(readme.includes(`${rankCities(catalog,parseState(url)).length} 城（按原资料）](${url})`));
+  assert.ok(readme.includes(`${rankCities(catalog,parseState(url)).length} 城](${url})`));
   assert.doesNotMatch(workday([]),/¥0/);
   for (const slug of ['penang','chiang-mai','da-nang']) {
     assert.throws(()=>januaryExample(catalog.filter(c=>c.slug!==slug)),/示例/);
@@ -108,5 +109,8 @@ test('a city handoff keeps saved ranking filters and validates the desk and time
   const direct=workdayLink('https://roamorrow.com/nomads/?desk=da-nang&month=9&call=1380#workday');
   assert.equal(restorePreference(direct.ranking,storage).month,9);
   assert.equal(direct.params.toString(),'desk=da-nang');
+  const shared=workdayLink('https://roamorrow.com/?desk=penang&call=570&roomLang=zh&callMinutes=90&fitsOnly=1#workday');
+  assert.equal(shared.ranking.search,'');
+  assert.equal(shared.params.toString(),'desk=penang&call=570&callMinutes=90&roomLang=zh&fitsOnly=1');
   assert.equal(workdayLink('https://roamorrow.com/?desk=other&call=540').params.size,0);
 });
