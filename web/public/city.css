@@ -483,13 +483,14 @@
   font: inherit;
   font-size: 16px;
   color: inherit;
-  background: var(--paper);
+  background-color: var(--paper);
   border: 1px solid #a7aba0;
   min-height: 44px;
   padding: 8px 10px;
   border-radius: 6px;
 }
 #city-guide .stay-fields :is(input,select) { width: 100%; min-width: 0; box-sizing: border-box; }
+#city-guide .stay-fields select { padding-right: 32px; }
 #city-guide .stay-tool button { background: #184e39; color: white; cursor: pointer; border-color: transparent; margin: 0 8px 12px 0; }
 #city-guide .stay-tool button[data-clear] { border: 1px solid #a7aba0; color: #184e39; background: transparent; }
 #city-guide .stay-tool button:disabled { color: #5e665f; background: #e3e5df; cursor: default; }

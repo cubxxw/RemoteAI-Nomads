@@ -130,7 +130,10 @@ export class RankMap {
   update(cities, filterCountry = this.filterCountry) {
     this.cities = cities;
     this.filterCountry = filterCountry;
-    if (!this.ready) return;
+    if (!this.ready) {
+      if (this.active && !cities.some(city => city.slug === this.active)) this.active = null;
+      return;
+    }
     this.groups = countryGroups(this.countries,this.catalog,cities);
     const mapped = cities.filter(located), covered = new Set(cities.map(countryCode));
     document.querySelector('#map-count').textContent = `${covered.size} 个国家与地区 · ${mapped.length} 个位置${cities.length>mapped.length?` · ${cities.length-mapped.length} 个待补`:''}`;

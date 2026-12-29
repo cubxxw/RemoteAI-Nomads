@@ -16,6 +16,8 @@ test('a deferred map follows focus and the latest country filter, ignoring remov
   assert.deepEqual(mapSelection(map.cities,groups,map),['VN','da-nang']);
   map.update(cities.slice(0,1), '');
   assert.deepEqual(mapSelection(map.cities,groups,map),['TH',null]);
+  map.update(cities, '');
+  assert.deepEqual(mapSelection(map.cities,groups,map),['TH',null]);
   map.update([], 'CN');
   assert.deepEqual(mapSelection(map.cities,groups,map),['CN',null]);
   map.clear();
