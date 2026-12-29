@@ -31,6 +31,10 @@ export function applyRankingFilter(state, key, value) {
     if (state.month !== SEASONAL_VIEW.month) state.season = '';
   }
 }
+export const recommendationsActive=state=>state.recommendedOnly || state.season===SEASONAL_VIEW.id;
+export function togglePlannedRecommendations(state) {
+  applyRankingFilter(state,'recommendedOnly',!recommendationsActive(state));
+}
 export function quickFilters(state, date = new Date()) {
   const month = state.month || currentMonth(date);
   return [
@@ -38,7 +42,7 @@ export function quickFilters(state, date = new Date()) {
     {key:'asia',label:'亚洲',selected:state.region==='亚洲'&&!state.country},
     {key:'domestic',label:'国内',selected:state.country==='CN'},
     {key:'abroad',label:'国外',selected:!!state.abroad},
-    {key:'month',label:state.month?'只看推荐':'本月推荐',detail:month+'月',selected:state.recommendedOnly},
+    {key:'month',label:state.month?'只看推荐':'本月推荐',detail:month+'月',selected:recommendationsActive(state)},
   ];
 }
 export function toggleQuickFilter(state, key, date = new Date()) {

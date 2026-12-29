@@ -24,7 +24,7 @@ import {
   unratedHeading,
 } from "./ranking.js";
 import { RankMap } from "./rank-map.js";
-import { UI_PRESETS, additionalFilters, viewLabel, restorePreference, savePreference, commandItems, applyRankingFilter, quickFilters, toggleQuickFilter } from "./rank-controls.js";
+import { UI_PRESETS, additionalFilters, viewLabel, restorePreference, savePreference, commandItems, applyRankingFilter, quickFilters, toggleQuickFilter, recommendationsActive, togglePlannedRecommendations } from "./rank-controls.js";
 import {workdayLink} from './workday.js';
 const root = document.querySelector("#ranking-root");
 const data = unpackRankingData(
@@ -314,7 +314,7 @@ function syncControls(editingBudget=false) {
     document.querySelector('#output-' + key).value = state.weights[key];
   }
   if (!composing && document.activeElement !== search) search.value = state.q;
-  document.querySelector('#recommended-only').checked=state.recommendedOnly||state.season===SEASONAL_VIEW.id;
+  document.querySelector('#recommended-only').checked=recommendationsActive(state);
   document.querySelector('#ranking-month-context').textContent=monthContext(state);
   document.querySelector('[data-follow-current-month]').hidden=!state.month;
   document.querySelector('#include-incomplete').checked = state.incomplete || state.country==='CN';
@@ -441,7 +441,7 @@ root.addEventListener('click', event => {
   });
   const quick=event.target.closest('[data-quick-filter]');if(quick)change(()=>{
     if(quick.dataset.quickFilter==='month' && state.month){
-      applyRankingFilter(state,'recommendedOnly',!state.recommendedOnly);
+      togglePlannedRecommendations(state);
       return;
     }
     toggleQuickFilter(state,quick.dataset.quickFilter);
