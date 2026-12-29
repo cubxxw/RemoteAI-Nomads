@@ -57,12 +57,16 @@ test('homepage features the published guide for the current recommendation editi
   assert.ok(topic.includes(`<strong>${SEASONAL_VIEW.month} 月去哪旅居</strong>`));
 });
 
-test('an entry-module fetch failure reveals the public fallback independently of app.js',async()=>{
-  const h=await startupFixture({records:{'nomads-ranking-view-v1':preference('country=CN')}});
-  assert.equal(typeof h.events.get('error'),'function','startup must own recovery outside the app dependency graph');
-  h.events.get('error')({target:{tagName:'SCRIPT',getAttribute:()=>'/nomads/app.js'}});
-  assert.equal(h.dataset.rankingRestoring,undefined);
-  assert.match(h.status.textContent,/默认排行|公共排行/);
+test('both entry scripts immediately restore public links on failure',async()=>{
+  for (const src of ['/nomads/app.js','/nomads/client/nomads-1234567812345678/ranking-app.js']) {
+    const h=await startupFixture({records:{'nomads-ranking-view-v1':preference('country=CN')}});
+    const fail=path=>h.events.get('error')({target:{tagName:'SCRIPT',getAttribute:()=>path}});
+    fail('/nomads/other-app.js');
+    assert.equal(h.dataset.rankingRestoring,'true');
+    fail(src);
+    assert.equal(h.dataset.rankingRestoring,undefined,src);
+    assert.match(h.status.textContent,/默认排行|公共排行/);
+  }
 });
 test('a stalled entry module cannot mask public city links indefinitely',async()=>{
   const h=await startupFixture({records:{'nomads-trip-month-v1':'10'}});

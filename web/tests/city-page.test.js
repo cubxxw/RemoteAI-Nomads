@@ -287,13 +287,15 @@ test('reference CNY sits beside USD and dated day passes only appear in the thre
   })) {
     const {body} = renderCityPage({...city,slug},{},{date:'2026-12-29'});
     assert.ok(body.includes(monthlyReference(city.budget_amount,'CNY')));
+    assert.match(body,/选城用 · 历史月参考/);
+    assert.match(body,/按停留天数和已填单价另算，两笔金额不用相加/);
     assert.ok(body.includes(`850 · ${RANKING_FX.date} ECB`));
     assert.ok(body.includes(`?desk=${slug}#workday`));
     assert.doesNotMatch(body,/本栏暂时没有工位价格/);
     for (const name of operators) assert.ok(body.includes(name),name);
   }
   const blank = renderCityPage({...city,budget_amount:null},{},{date:'2026-12-29'});
-  assert.doesNotMatch(blank.body,/≈¥0|RealSpace|city-day-passes/);
+  assert.doesNotMatch(blank.body,/≈¥0|RealSpace|city-day-passes|两笔金额不用相加/);
 });
 
 test('January day-pass meeting and rainfall are available in city markup before hydration',()=>{

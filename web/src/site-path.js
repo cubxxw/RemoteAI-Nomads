@@ -33,12 +33,33 @@ export const styleBundles = {
   'nomads-rank.css':['ranking-controls.css','ranking-presentation.css','ranking-seasons.css'],
 };
 
+export const pageEntries = {
+  ranking:['workday-ui'],
+  city:['city-ui','city-places','city-profile-invitation'],
+};
+
+// Live and published fallback pages use the same entry points. Only replace
+// a complete set, so an old snapshot never loses its initializer.
+function pageApp(html,base) {
+  const common=`<script src="${base}/app.js" type="module"></script>`;
+  if (!html.includes(common)) return html;
+  for (const [page,modules] of Object.entries(pageEntries)) {
+    const entries=modules.map(name=>`<script type="module" src="${base}/modules/${name}.js"></script>`);
+    if (!entries.every(entry=>html.includes(entry))) continue;
+    for (const entry of entries) html=html.replace(entry,'');
+    return html.replace(common,`<script src="${base}/${page}-app.js" type="module"></script>`)
+      .replace(/<link rel="modulepreload" href="[^"]*\/modules\/[a-z0-9-]+\.js">/g,'');
+  }
+  return html;
+}
+
 // A version on app.js alone is lost when the browser resolves ./modules/…
 // Include it in the directory so preloads, static imports and lazy imports
 // share a cache namespace. Only generated production IDs are used as paths.
 export function releaseScripts(html,env) {
   if (!/^nomads-[a-f0-9]{16}$/.test(env.RELEASE_ID || '')) return html;
   const {base}=siteLocation(env);
+  if (env.PAGE_APPS==='true') html=pageApp(html,base);
   const link=file=>`<link rel="stylesheet" href="${base}/${file}">`;
   for (const [file,styles] of Object.entries(styleBundles)) {
     html=html.replace(styles.map(link).join(''),link(file));
@@ -54,14 +75,14 @@ export function releaseScripts(html,env) {
     const local=appPath(path,base);
     // Keep relative icon and image paths inside the existing mount.
     if (attr==='href' && sheet.test(local)) return `${attr}=${q}${path}?v=${env.RELEASE_ID}${q}`;
-    if (!/^\/(?:app|modules\/[a-z0-9-]+)\.js$/.test(local)) return match;
+    if (!/^\/(?:(?:city-|ranking-)?app|modules\/[a-z0-9-]+)\.js$/.test(local)) return match;
     return `${attr}=${q}${base}/client/${env.RELEASE_ID}${local}${q}`;
   });
 }
 
 // Resolve only the public module graph, never arbitrary public files or
 // internal snapshot paths. Older open pages can still fetch lazy imports.
-const clientScript=/^\/client\/nomads-[a-f0-9]{16}\/(app\.js|modules\/[a-z0-9-]+\.js|guide-assets\/budget-model\.mjs|vendor\/(?:qrcode\/qrcode|fflate\/fflate)\.mjs)$/;
+const clientScript=/^\/client\/nomads-[a-f0-9]{16}\/((?:city-|ranking-)?app\.js|modules\/[a-z0-9-]+\.js|guide-assets\/budget-model\.mjs|vendor\/(?:qrcode\/qrcode|fflate\/fflate)\.mjs)$/;
 
 const sheet=/^\/(?:[a-z0-9-]+|vendor\/leaflet\/leaflet)\.css$/;
 async function staticAsset(request, env) {
