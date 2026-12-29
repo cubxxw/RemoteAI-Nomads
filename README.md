@@ -1,9 +1,9 @@
 # RemoteAI Nomads
 
-想换个地方住一个月，又得照常上班？这份中文旅居指南收录了 **350 座城市**。先按人民币预算选，再看下雨的日子有多少、散会时工位还开不开门。
+想换个地方住一个月，又得照常上班？这份中文旅居指南收录了 **350 座城市**。先[按人民币预算选城 ↗](https://roamorrow.com/nomads/)，再看下雨的日子有多少、散会时工位还开不开门。
 
 <!-- reading:start -->
-### [选城 ↗](https://roamorrow.com/nomads/)　[一月试算](#一月6000-元怎么选)　[12 月十城](#每月十城)　[国内](#国内先看哪里)
+### [一月试算](#一月6000-元怎么选)　[12 月十城](#每月十城)　[国内](#国内先看哪里)
 <!-- reading:end -->
 
 [![清迈与岘港一月均温都约 22°C。2023 至 2025 年的 93 个一月样本日里，日降水达到 1 毫米的天数分别是 2 天和 56 天。](docs/images/rain-calendar.svg)](https://roamorrow.com/nomads/guides/rain-calendar/)
@@ -145,17 +145,21 @@
 <table tabindex="0" aria-label="国内综合推荐">
 <thead><tr><th scope="col" width="260">城市月参考</th><th scope="col" width="490">12月舒适度 · 推荐月份</th></tr></thead>
 <tbody>
-<tr><td>1. <a href="https://roamorrow.com/nomads/cities/shenzhen/?month=12">深圳</a>　 ≈¥7,215</td><td>10.0 / 10<br>1–3月 · 10–12月</td></tr>
-<tr><td>2. <a href="https://roamorrow.com/nomads/cities/xiamen/?month=12">厦门</a>　 ≈¥5,211</td><td>9.5 / 10<br>1–3月 · 11–12月</td></tr>
-<tr><td>3. <a href="https://roamorrow.com/nomads/cities/hangzhou/?month=12">杭州</a>　 ≈¥6,347</td><td>6.0 / 10<br>3月 · 10–11月</td></tr>
-<tr><td>4. <a href="https://roamorrow.com/nomads/cities/chengdu/?month=12">成都</a>　 ≈¥4,877</td><td>6.1 / 10<br>3–5月 · 10月</td></tr>
-<tr><td>5. <a href="https://roamorrow.com/nomads/cities/shanghai/?month=12">上海</a>　 ≈¥8,017</td><td>5.7 / 10<br>4月 · 10–11月</td></tr>
+<tr><td>1. <a href="https://roamorrow.com/nomads/cities/shenzhen/?month=12">深圳</a>　 ≈¥7,215</td><td>10.0 / 10<br>1–3、10–12月</td></tr>
+<tr><td>2. <a href="https://roamorrow.com/nomads/cities/xiamen/?month=12">厦门</a>　 ≈¥5,211</td><td>9.5 / 10<br>1–3、11–12月</td></tr>
+<tr><td>3. <a href="https://roamorrow.com/nomads/cities/hangzhou/?month=12">杭州</a>　 ≈¥6,347</td><td>6.0 / 10<br>3、10–11月</td></tr>
+<tr><td>4. <a href="https://roamorrow.com/nomads/cities/chengdu/?month=12">成都</a>　 ≈¥4,877</td><td>6.1 / 10<br>3–5、10月</td></tr>
+<tr><td>5. <a href="https://roamorrow.com/nomads/cities/shanghai/?month=12">上海</a>　 ≈¥8,017</td><td>5.7 / 10<br>4、10–11月</td></tr>
 </tbody>
 </table>
 
 [查看全部国内目的地 →](https://roamorrow.com/nomads/?country=CN&month=12)
 
-也可以看<a href="https://roamorrow.com/nomads/cities/dali/?month=12">大理</a>（11°C） · <a href="https://roamorrow.com/nomads/cities/anji/?month=12">安吉</a>（5°C） · <a href="https://roamorrow.com/nomads/cities/beijing/?month=12">北京</a>（-4°C） · <a href="https://roamorrow.com/nomads/cities/guangzhou/?month=12">广州</a>（16°C） · <a href="https://roamorrow.com/nomads/cities/kunming/?month=12">昆明</a>（11°C） · <a href="https://roamorrow.com/nomads/cities/quanzhou/?month=12">泉州</a>（16°C） · <a href="https://roamorrow.com/nomads/cities/tengchong/?month=12">腾冲</a>（11°C） · <a href="https://roamorrow.com/nomads/cities/wanning/?month=12">万宁</a>（22°C） · <a href="https://roamorrow.com/nomads/cities/wuxi/?month=12">无锡</a>（7°C）。气温取12月均温，这9座的月预算与评分还在补充。
+另外 9 座城市先看 12 月均温，月预算和评分还在补充。
+
+<a href="https://roamorrow.com/nomads/cities/dali/?month=12">大理</a>&nbsp;11°C · <a href="https://roamorrow.com/nomads/cities/anji/?month=12">安吉</a>&nbsp;5°C · <a href="https://roamorrow.com/nomads/cities/beijing/?month=12">北京</a>&nbsp;-4°C<br>
+<a href="https://roamorrow.com/nomads/cities/guangzhou/?month=12">广州</a>&nbsp;16°C · <a href="https://roamorrow.com/nomads/cities/kunming/?month=12">昆明</a>&nbsp;11°C · <a href="https://roamorrow.com/nomads/cities/quanzhou/?month=12">泉州</a>&nbsp;16°C<br>
+<a href="https://roamorrow.com/nomads/cities/tengchong/?month=12">腾冲</a>&nbsp;11°C · <a href="https://roamorrow.com/nomads/cities/wanning/?month=12">万宁</a>&nbsp;22°C · <a href="https://roamorrow.com/nomads/cities/wuxi/?month=12">无锡</a>&nbsp;7°C
 <!-- seasonal:domestic:end -->
 
 <details>
