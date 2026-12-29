@@ -74,7 +74,7 @@ export function cityDayPasses(slug,source) {
     ${correction(city,d.name,`工作日日票 ${d.price}，${timeLabel(d.open)}–${timeLabel(d.close)}`,d.url,'2026-12-29')}</li>`).join('');
   const other = (otherPasses[slug] || []).map(([name, note, link, second])=>
     `<li><a href="${link}">${name} ↗</a> · ${note}${second ? ` · <a href="${second}">另一处说明 ↗</a>` : ''} ${correction(city,name,note,link,'2026-12-27')}</li>`).join('');
-  return `<div class="city-day-passes"><h4>工作日日票 · 当地时间</h4>
+  return `<div id="day-passes" class="city-day-passes"><h4>工作日日票 · 当地时间</h4>
     <p>按上面的时段判断，假设已办入场。电话亭、节假日和临时休店另问。</p>
     <ul>${rows}</ul><small>2026-12-29 查阅门店网页，未到店实测。更新链接会打开 GitHub 草稿，请核对后自行提交。</small>
     <a data-workday-link href="/${back.search.replaceAll('&','&amp;')}#workday">比较三城日票 ↗</a>

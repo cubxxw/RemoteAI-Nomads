@@ -55,7 +55,6 @@ const map = new RankMap({
   stage: document.querySelector("#map-stage"),
   selection: document.querySelector("#map-selection"),
   catalog: data,
-  initialCountry: state.country,
 });
 const refreshPhotos = observeRankPhotos(list);
 const spring = "cubic-bezier(0.16, 1, 0.3, 1)";
@@ -204,7 +203,7 @@ function render(initial = false,editingBudget=false) {
     " 座城市";
   document.querySelector(".ranking-columns span:nth-child(6)").textContent =
     displayMonth(state) + "月舒适度";
-  map.update(ranked);
+  map.update(ranked, state.country || '');
   root.dataset.planMonth=state.month||'';
   root.dataset.budget=state.budget||'';
   root.dataset.budgetCurrency=state.budgetCurrency;

@@ -4,6 +4,24 @@ import {readFile} from 'node:fs/promises';
 import worker from '../src/worker.js';
 import {rankingPageFromData} from '../src/rank-pages.js';
 import {shell} from '../src/render.js';
+import {RankMap, mapSelection} from '../public/modules/rank-map.js';
+
+test('a deferred map follows focus and the latest country filter, ignoring removed results',()=>{
+  const cities=[{slug:'chiang-mai',countryId:'TH'},{slug:'da-nang',countryId:'VN'}];
+  const groups=new Map([['TH',{visible:[cities[0]]}],['VN',{visible:[cities[1]]}],['CN',{visible:[]}]]);
+  const map=Object.create(RankMap.prototype);
+  map.update([], 'CN');
+  map.update(cities, '');
+  map.highlight('da-nang');
+  assert.deepEqual(mapSelection(map.cities,groups,map),['VN','da-nang']);
+  map.update(cities.slice(0,1), '');
+  assert.deepEqual(mapSelection(map.cities,groups,map),['TH',null]);
+  map.update([], 'CN');
+  assert.deepEqual(mapSelection(map.cities,groups,map),['CN',null]);
+  map.clear();
+  map.update([], '');
+  assert.deepEqual(mapSelection(map.cities,groups,map),[undefined,null]);
+});
 
 test('ranking hints match only the modules used at startup, including mounted pages',async()=>{
   const root=new URL('../public/',import.meta.url);

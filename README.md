@@ -226,7 +226,7 @@ npm run demo
 
 ## 补一条你亲自遇到的情况
 
-日票涨价了，或者周六进不去？打开[岘港工位](https://roamorrow.com/nomads/cities/da-nang/#desk-check)，点店名下方的「更新这条」。草稿会带上原价、日期和出处，核对后再提交，别附房号或订单。
+日票涨价了，或者周六进不去？打开[岘港工位](https://roamorrow.com/nomads/cities/da-nang/#day-passes)，点店名下方的「更新这条」。草稿会带上原价、日期和出处，核对后再提交，别附房号或订单。
 
 欢迎补充住过的城市、更新失效报价或纠正资料。请在反馈里带上观察日期、适用条件和公开来源。[提 Issue](https://github.com/cubxxw/RemoteAI-Nomads/issues/new) · [贡献指南](CONTRIBUTING.md)
 

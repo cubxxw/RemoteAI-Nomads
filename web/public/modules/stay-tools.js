@@ -46,6 +46,7 @@ function initArrival(panel) {
   const fields=Array.from(form.querySelectorAll('[data-field]'));
   const [unit,rent,deposit]=fields;
   const example=panel.querySelector('[data-arrival-example]');
+  if(example)example.hidden=false;
   const update=()=>{
     const values=read(fields),result=arrivalCash(values);
     const bad=result.invalid||fields.some(field=>!field.validity.valid);
@@ -78,6 +79,7 @@ function initArrival(panel) {
 
 function initDesk(panel,city) {
   const form=panel.querySelector('[data-desk-form]');
+  panel.querySelector('[data-desk-privacy]').hidden=false;
   form.innerHTML=`<div class="stay-fields">
     ${input('date','实测日期','type="date" required')}
     ${input('time','当地时间','type="time" required')}
@@ -131,16 +133,17 @@ export function initStayTools(root,data) {
   for(const [id,build] of [['arrival',initArrival],['desk-check',initDesk]]){
     const panel=root.querySelector('#'+id);
     if(!panel)continue;
-    panel.hidden=false;
     const open=()=>{
       if(!panel.open)return;
       panel.removeEventListener('toggle',open);
       build(panel,city);
     };
     panel.addEventListener('toggle',open);
-    if(location.hash==='#'+id){
-      panel.open=true;
-      open();
+    const linked=location.hash==='#'+id;
+    if(linked)panel.open=true;
+    // Native details can already be open by the time the client arrives.
+    open();
+    if(linked){
       requestAnimationFrame(()=>panel.scrollIntoView({block:'start'}));
     }
   }

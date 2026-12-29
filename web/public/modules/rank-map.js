@@ -11,9 +11,18 @@ export const project = (lat, lon) => [((lon + 180) / 360) * 1000, ((85 - Math.ma
 const countryCode = city => city.countryId || city.countryCode;
 const located = city => Number.isFinite(city.lat) && Number.isFinite(city.lon);
 
+// The reader may have moved through the list while the map was closed or loading.
+export function mapSelection(cities, groups, {active, country, filterCountry}) {
+  const focused = active && cities.find(city => city.slug === active);
+  if (focused) return [countryCode(focused), active];
+  if (groups.has(filterCountry)) return [filterCountry, null];
+  if (groups.get(country)?.visible.length) return [country, null];
+  return [countryCode(cities[0] || {}), null];
+}
+
 export class RankMap {
-  constructor({stage, selection, catalog, initialCountry}) {
-    Object.assign(this, {stage, selection, catalog, initialCountry});
+  constructor({stage, selection, catalog}) {
+    Object.assign(this, {stage, selection, catalog});
     this.cities = [];
     this.nodes = new Map();
     this.lands = new Map();
@@ -118,8 +127,9 @@ export class RankMap {
     for (const type of ['pointerup','pointercancel','lostpointercapture']) this.svg.addEventListener(type,()=>{this.dragStart=null;});
     window.addEventListener('pointerup',()=>{this.dragStart=null;});
   }
-  update(cities) {
+  update(cities, filterCountry = this.filterCountry) {
     this.cities = cities;
+    this.filterCountry = filterCountry;
     if (!this.ready) return;
     this.groups = countryGroups(this.countries,this.catalog,cities);
     const mapped = cities.filter(located), covered = new Set(cities.map(countryCode));
@@ -140,9 +150,9 @@ export class RankMap {
     }
     this.dots.replaceChildren(fragment);
     for (const [code,node] of this.lands) node.classList.toggle('has-cities',!!this.groups.get(code).visible.length);
-    const code = this.country || (this.groups.has(this.initialCountry) ? this.initialCountry : countryCode(cities[0] || this.catalog[0] || {}));
+    const [code, slug] = mapSelection(cities, this.groups, this);
     this.country = null;
-    if (this.groups.has(code)) this.previewCountry(code,this.active);
+    if (this.groups.has(code)) this.previewCountry(code,slug);
     else this.clear();
   }
   previewCountry(code, slug = null) {
@@ -183,6 +193,7 @@ export class RankMap {
     },200);
   }
   highlight(slug) {
+    if (!this.ready) { this.active = slug; return; }
     const city = this.catalog.find(city=>city.slug===slug);
     if (city) this.previewCountry(countryCode(city),slug);
   }

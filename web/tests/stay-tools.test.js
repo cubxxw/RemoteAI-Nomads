@@ -1,7 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {arrivalCash, deskRecord} from '../public/modules/stay-tools.js';
-import {correction} from '../src/stay-tools.js';
+import {arrivalPanel, correction, deskPanel} from '../src/stay-tools.js';
+import {cityDayPasses} from '../src/workday.js';
+
+test('README destinations keep prices and field instructions usable without scripts',()=>{
+  const arrival=arrivalPanel({slug:'chiang-mai',country_id:'TH',name_zh:'清迈'});
+  assert.doesNotMatch(arrival+deskPanel(),/<details[^>]* hidden/);
+  assert.match(arrival,/data-arrival-example hidden/);
+  assert.match(arrival,/扣掉可退押金/);
+  assert.match(deskPanel(),/上传速度（Mbps）/);
+  assert.match(cityDayPasses('da-nang'),/id="day-passes"/);
+});
 
 test('amount due today and housing cost keep deposits, later bills and missing quotes separate',()=>{
   assert.deepEqual(arrivalCash({rent:'15000',deposit:'15000',fee:'0',bills:'200'}),{
