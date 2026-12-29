@@ -79,7 +79,7 @@ export function renderDomesticBlock(catalog) {
   const month = SEASONAL_VIEW.month;
   const lines = [DOMESTIC_START, '## 国内先看哪里', '', `以下是 ${SEASONAL_VIEW.month} 月的国内推荐。收录 ${group.total} 座城市，其中 ${group.scoredCount} 座有足够数据参与排名。`, '',
     `<table tabindex="0" aria-label="国内综合推荐">`,
-    `<thead><tr><th scope="col">城市与月参考</th><th scope="col">${month}月舒适度 · 推荐月份</th></tr></thead>`, '<tbody>'];
+    `<thead><tr><th scope="col">月参考</th><th scope="col">${month}月舒适度 · 推荐月份</th></tr></thead>`, '<tbody>'];
   for (const [i, city] of group.cities.entries()) lines.push(`<tr><td>${i+1}. ${cityLink(city)}<br>${monthlyReference(city.budget,"CNY")}</td><td>${climateComfort(city.months[month-1])?.toFixed(1)??'—'} / 10<br>${recommendedMonths(city)}</td></tr>`);
   lines.push('</tbody>', '</table>', '', `[查看全部国内目的地 →](${group.url})`);
   if (group.other.length) {
@@ -132,11 +132,20 @@ export function januaryExample(catalog) {
   };
   return [
     JANUARY_START,
-    '| 月参考 | 工作日日票 · 已办入场 |',
-    '| --- | --- |',
-    `| **[清迈](${origin}/cities/chiang-mai/?month=1)**<br>${amount('chiang-mai')}<br>${rain('chiang-mai')} | [RealSpace](https://realspacecm.com/day-pass) 300 泰铢，可坐到午夜。换成北京早上九点开会，当地才八点，还没开门。 |`,
-    `| **[岘港](${origin}/cities/da-nang/?month=1)**<br>${amount('da-nang')}<br>${rain('da-nang')} | [Enosta 一号店](https://enostaspace.com/co-working) 110,000 越南盾，18:30 关门。[Space A](https://spacea-danang.com/pricing/) 250,000 越南盾，到 20:00，散会后还有半小时。 |`,
-    `| **[槟城](${origin}/cities/penang/?month=1)**<br>${monthlyReference(penang.budget,'CNY')}<br>${rain('penang')} | 和北京同一时间。[Settlements](https://settlements.work/coworking/) 日票 30 林吉特，只到 17:00。月花费参考也超过了预算。 |`,
+    '以下按工作日、已办入场计算。票价沿用门店当地货币。',
+    '',
+    `**[清迈](${origin}/cities/chiang-mai/?month=1&desk=chiang-mai&call=1200#work)　${amount('chiang-mai')}　${rain('chiang-mai')}**`,
+    '',
+    '[RealSpace](https://realspacecm.com/day-pass)　300 泰铢，开到午夜。散会后还能坐 4 小时 30 分钟。换成北京早上九点开会，当地才八点，还没开门。',
+    '',
+    `**[岘港](${origin}/cities/da-nang/?month=1&desk=da-nang&call=1200#work)　${amount('da-nang')}　${rain('da-nang')}**`,
+    '',
+    '- [Enosta 一号店](https://enostaspace.com/co-working)　110,000 越南盾。18:30 关门，赶不上。',
+    '- [Space A](https://spacea-danang.com/pricing/)　250,000 越南盾。20:00 关门，散会后还剩 30 分钟。',
+    '',
+    `**[槟城](${origin}/cities/penang/?month=1&desk=penang&call=1200#work)　${monthlyReference(penang.budget,'CNY')}　${rain('penang')}**`,
+    '',
+    '[Settlements](https://settlements.work/coworking/)　30 林吉特。当地与北京同一时间，日票只到 17:00。历史月花费也超过了预算。',
     '',
     `预算 6,000 元以内，一月可以选 [${candidates.length} 城](${url})，其中原资料推荐一月去的有 [${ranked(catalog,recommended).length} 城](${recommended})。国内可以先看[${ranked(catalog,domestic).map(c=>esc(cityName(c))).join('、')}](${domestic})。`,
     '',

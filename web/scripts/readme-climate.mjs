@@ -25,8 +25,8 @@ export function climateStrip(catalog, edition) {
         <polyline points="${line}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
         <circle cx="${cx}" cy="${cy}" r="8" fill="${colors[i]}" stroke="#fbf7ef" stroke-width="2"/>
       </g>
-      <text x="551" y="51" text-anchor="end" font-size="32" fill="${colors[i]}" font-weight="600">${city.months[month-1].meanC.toFixed(1)}°C</text>
-      <text x="742" y="51" text-anchor="end" font-size="33">${monthlyReference(city.budget,'CNY')}</text>
+      <text x="558" y="51" text-anchor="end" font-size="36" fill="${colors[i]}" font-weight="600">${city.months[month-1].meanC.toFixed(1)}°C</text>
+      <text x="742" y="51" text-anchor="end" font-size="36">${monthlyReference(city.budget,'CNY')}</text>
     </g>`;
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 404" width="768" height="404" role="img" aria-labelledby="title desc" font-family="Inter, Arial, PingFang SC, Noto Sans CJK SC, sans-serif">
@@ -34,9 +34,9 @@ export function climateStrip(catalog, edition) {
   <desc id="desc">从一月到十二月的历史月均温，纵轴统一为 10–35°C，圆点标出${month}月。金额按历史美元月参考换算。</desc>
   <rect width="768" height="404" fill="#fbf7ef" rx="18"/>
   <path d="M24 74H744 M24 180H744 M24 282H744" stroke="#dcd2c2"/>
-  <g fill="#665748" font-size="30">
-    <text x="24" y="49">城市</text><text x="271" y="49" text-anchor="middle">全年均温走势</text>
-    <text x="551" y="49" text-anchor="end">${month} 月均温</text>
+  <g fill="#665748" font-size="34">
+    <text x="24" y="49">城市</text><text x="271" y="49" text-anchor="middle">全年走势</text>
+    <text x="558" y="49" text-anchor="end">${month}月</text>
     <text x="742" y="49" text-anchor="end">月参考</text>
   </g>
   ${panels.join('\n  ')}

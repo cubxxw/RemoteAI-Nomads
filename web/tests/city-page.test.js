@@ -281,3 +281,17 @@ test('reference CNY sits beside USD and dated day passes only appear in the thre
   const blank = renderCityPage({...city,budget_amount:null},{},{date:'2026-12-29'});
   assert.doesNotMatch(blank.body,/≈¥0|RealSpace|city-day-passes/);
 });
+
+test('January day-pass meeting and rainfall are available in city markup before hydration',()=>{
+  const info={...city,slug:'da-nang',name_zh:'岘港',location:{timezone:'Asia/Ho_Chi_Minh'}};
+  const opts={date:'2026-12-29',month:1};
+  const initial=renderCityPage(info,{},opts).body;
+  assert.match(initial,/1 月雨天 56\/93 天/);
+  assert.match(initial,/data-meeting-time[^>]*>19:00/);
+  const url=new URL('https://roamorrow.com/nomads/cities/da-nang/?month=1&desk=da-nang&call=1170&callMinutes=90');
+  const linked=renderCityPage(info,{},{...opts,url}).body;
+  assert.match(linked,/value="19.5" selected>19:30/);
+  assert.match(linked,/value="90" selected>90 分钟/);
+  assert.match(linked,/data-meeting-time[^>]*>18:30/);
+  assert.match(linked,/id="meeting-date" value="2027-01-04"/);
+});

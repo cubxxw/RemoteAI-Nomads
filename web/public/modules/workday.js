@@ -46,3 +46,41 @@ export function workdayLink(url) {
   }
   return {ranking,params};
 }
+
+export function linkedMeeting(url, slug) {
+  if (!url) return null;
+  const {params}=workdayLink(url);
+  if (params.get('desk')!==slug || !params.has('call')) return null;
+  return {hour:Number(params.get('call'))/60, duration:Number(params.get('callMinutes')||30), lang:params.get('roomLang')||'en'};
+}
+
+export function localRange(time, duration) {
+  const [h,m]=time.split(':').map(Number);
+  const end=h*60+m+duration;
+  return end>1440 ? null : time+'–'+timeLabel(end);
+}
+
+export function onCopyRoom(button, question, status) {
+  button.hidden=false;
+  button.addEventListener('click',async ()=>{
+    const text=question.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (text===question.textContent) status.textContent='已复制，记得替换日期。';
+    } catch {
+      if (text!==question.textContent) return;
+      getSelection()?.selectAllChildren(question);
+      status.textContent='请手动复制上方文字。';
+    }
+  });
+}
+
+// Choose a workday in the requested month for the day-pass example.
+// Avoid assuming that a particular holiday is open.
+export function exampleDate(today,month) {
+  const current=new Date(today+'T00:00:00Z');
+  const now=current.getUTCMonth()+1;
+  const day=month===now?current:new Date(Date.UTC(current.getUTCFullYear()+Number(month<now),month-1,4));
+  while ([0,6].includes(day.getUTCDay())) day.setUTCDate(day.getUTCDate()+1);
+  return day.toISOString().slice(0,10);
+}

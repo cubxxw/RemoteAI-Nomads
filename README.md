@@ -17,11 +17,20 @@
 [筛一月预算](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1)　[查会议时间](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1#workday)　[付押金前问什么](#付押金之前)
 
 <!-- january:example:start -->
-| 月参考 | 工作日日票 · 已办入场 |
-| --- | --- |
-| **[清迈](https://roamorrow.com/nomads/cities/chiang-mai/?month=1)**<br>≈¥5,679<br>雨天 2/93 | [RealSpace](https://realspacecm.com/day-pass) 300 泰铢，可坐到午夜。换成北京早上九点开会，当地才八点，还没开门。 |
-| **[岘港](https://roamorrow.com/nomads/cities/da-nang/?month=1)**<br>≈¥5,278<br>雨天 56/93 | [Enosta 一号店](https://enostaspace.com/co-working) 110,000 越南盾，18:30 关门。[Space A](https://spacea-danang.com/pricing/) 250,000 越南盾，到 20:00，散会后还有半小时。 |
-| **[槟城](https://roamorrow.com/nomads/cities/penang/?month=1)**<br>≈¥6,280<br>雨天 52/93 | 和北京同一时间。[Settlements](https://settlements.work/coworking/) 日票 30 林吉特，只到 17:00。月花费参考也超过了预算。 |
+以下按工作日、已办入场计算。票价沿用门店当地货币。
+
+**[清迈](https://roamorrow.com/nomads/cities/chiang-mai/?month=1&desk=chiang-mai&call=1200#work)　≈¥5,679　雨天 2/93**
+
+[RealSpace](https://realspacecm.com/day-pass)　300 泰铢，开到午夜。散会后还能坐 4 小时 30 分钟。换成北京早上九点开会，当地才八点，还没开门。
+
+**[岘港](https://roamorrow.com/nomads/cities/da-nang/?month=1&desk=da-nang&call=1200#work)　≈¥5,278　雨天 56/93**
+
+- [Enosta 一号店](https://enostaspace.com/co-working)　110,000 越南盾。18:30 关门，赶不上。
+- [Space A](https://spacea-danang.com/pricing/)　250,000 越南盾。20:00 关门，散会后还剩 30 分钟。
+
+**[槟城](https://roamorrow.com/nomads/cities/penang/?month=1&desk=penang&call=1200#work)　≈¥6,280　雨天 52/93**
+
+[Settlements](https://settlements.work/coworking/)　30 林吉特。当地与北京同一时间，日票只到 17:00。历史月花费也超过了预算。
 
 预算 6,000 元以内，一月可以选 [62 城](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1)，其中原资料推荐一月去的有 [34 城](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1&recommendedOnly=1)。国内可以先看[成都、厦门](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1&country=CN)。
 
@@ -93,7 +102,7 @@
 
 [月预算 ¥6,000 以内](https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=12&season=2026-12) · [12 月国内旅居](https://roamorrow.com/nomads/?country=CN&month=12) · [提前看 1 月避寒](https://roamorrow.com/nomads/?preset=winter&abroad=1)
 
-曲线从一月读到十二月，纵轴统一为 10–35°C，圆点标出当期。
+曲线从一月读到十二月，纵轴统一为 10–35°C。圆点标出12月均温，清迈 23.6°C，槟城 28.1°C，厦门 16.6°C。
 
 [对比清迈与槟城](https://roamorrow.com/nomads/compare/chiang-mai-vs-penang/?month=12) · [对比清迈与厦门](https://roamorrow.com/nomads/compare/chiang-mai-vs-xiamen/?month=12) · [对比槟城与厦门](https://roamorrow.com/nomads/compare/penang-vs-xiamen/?month=12)
 
@@ -106,7 +115,7 @@
 大陆普通护照的入境标签只供初筛，停留期限和工作许可请[分开查](guides/entry-and-work.md)。
 
 <table aria-label="2026年12月十城推荐">
-<thead><tr><th scope="col">城市与月花费</th><th scope="col">12月舒适度 · 大陆护照 · 订房提醒</th></tr></thead>
+<thead><tr><th scope="col">月参考</th><th scope="col">12月舒适度 · 大陆护照 · 订房提醒</th></tr></thead>
 <tbody>
 <tr><td>1. <a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a> 🇹🇭<br><strong>≈¥5,679</strong> · ≈$850</td><td>9.9 / 10 · 免签<br>24°C，Baannoi 旺季押一付一</td></tr>
 <tr><td>2. <a href="https://roamorrow.com/nomads/cities/baguio/?month=12">碧瑶</a> 🇵🇭<br><strong>≈¥4,543</strong> · ≈$680</td><td>9.4 / 10 · 免签<br>19°C，14日免签限两座指定机场</td></tr>
@@ -130,7 +139,7 @@
 以下是 12 月的国内推荐。收录 14 座城市，其中 5 座有足够数据参与排名。
 
 <table tabindex="0" aria-label="国内综合推荐">
-<thead><tr><th scope="col">城市与月参考</th><th scope="col">12月舒适度 · 推荐月份</th></tr></thead>
+<thead><tr><th scope="col">月参考</th><th scope="col">12月舒适度 · 推荐月份</th></tr></thead>
 <tbody>
 <tr><td>1. <a href="https://roamorrow.com/nomads/cities/shenzhen/?month=12">深圳</a><br>≈¥7,215</td><td>10.0 / 10<br>1–3月 · 10–12月</td></tr>
 <tr><td>2. <a href="https://roamorrow.com/nomads/cities/xiamen/?month=12">厦门</a><br>≈¥5,211</td><td>9.5 / 10<br>1–3月 · 11–12月</td></tr>

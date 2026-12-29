@@ -114,3 +114,19 @@ test('a city handoff keeps saved ranking filters and validates the desk and time
   assert.equal(shared.params.toString(),'desk=penang&call=570&callMinutes=90&roomLang=zh&fitsOnly=1');
   assert.equal(workdayLink('https://roamorrow.com/?desk=other&call=540').params.size,0);
 });
+
+test('a half-hour URL and a longer meeting keep their meaning on the city page',async()=>{
+  const {linkedMeeting,localRange,exampleDate}=await import('../public/modules/workday.js');
+  const {meetingTime,timeDifference}=await import('../public/modules/city-ui.js');
+  const url='https://roamorrow.com/nomads/cities/da-nang/?month=1&desk=da-nang&call=1170&callMinutes=90&roomLang=zh#work';
+  assert.equal(linkedMeeting(url,'penang'),null);
+  const meeting=linkedMeeting(url,'da-nang');
+  assert.deepEqual(meeting,{hour:19.5,duration:90,lang:'zh'});
+  assert.equal(exampleDate('2026-12-29',1),'2027-01-04');
+  const date='2027-01-04',zone='Asia/Ho_Chi_Minh';
+  const result=meetingTime(date,meeting.hour,zone);
+  assert.equal(localRange(result.time,meeting.duration),'18:30–20:00');
+  assert.equal(timeDifference(date,zone,meeting.hour),'比北京慢 1 小时');
+  assert.equal(checkMeeting(space,1170,90).note,'散会即关门，不能超时');
+  assert.equal(localRange('23:30',90),null);
+});
