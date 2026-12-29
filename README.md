@@ -2,11 +2,13 @@
 
 想换个地方住一个月，又得照常上班？这份中文旅居指南收录了 **350 座城市**。先按人民币预算选，再看下雨的日子有多少、散会时工位还开不开门。
 
-**[去官网选城 →](https://roamorrow.com/nomads/)**　[每月十城](#每月十城)　[国内旅居](#国内先看哪里)　[出发工具](#出发前用得上的工具)
+**[官网选城 →](https://roamorrow.com/nomads/)**　[每月十城](#每月十城)　[国内](#国内先看哪里)　[出发前](#出发前用得上的工具)
 
 [![清迈与岘港一月均温都约 22°C。2023 至 2025 年的 93 个一月样本日里，日降水达到 1 毫米的天数分别是 2 天和 56 天。](docs/images/rain-calendar.svg)](https://roamorrow.com/nomads/guides/rain-calendar/)
 
-每座城市的三行依次是 2023、2024、2025 年的一月，一格一天。日降水达到 1 毫米算一个雨天。数据为 Open-Meteo / ECMWF ERA5 的 UTC 日网格估算。[换城市或月份](https://roamorrow.com/nomads/guides/rain-calendar/) · [来源与复算](research/2026-12-27-rain-calendar.md)
+每城三行，从上到下是 2023、2024、2025 年的一月。一格一天，日降水达到 1 毫米算一个雨天。图中是 Open-Meteo / ECMWF ERA5 的 UTC 日网格估算。
+
+[换城市或月份](https://roamorrow.com/nomads/guides/rain-calendar/) · [来源与复算](research/2026-12-27-rain-calendar.md)
 
 ## 一月，6,000 元怎么选？
 
