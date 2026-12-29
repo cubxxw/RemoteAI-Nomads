@@ -171,7 +171,7 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     '',
     `[${month} 月攻略](${guideUrl})　·　[逐城来源](guides/seasonal-${edition.month}.md)　·　[租房与工位](research/2026-12-29-workday.md)　·　[官网选城](${siteOrigin}/)`,
     '',
-    `### [${film.label}选城短片 · ${film.title}](${siteOrigin}${film.path})`,
+    `### [${film.id.replace('-', '.')} 短片 · ${film.title}](${siteOrigin}${film.path})`,
     '',
     `[![播放短片 · ${film.question}（${film.length}）](web/public${film.path}banner.webp)](${siteOrigin}${film.path})`,
     '',

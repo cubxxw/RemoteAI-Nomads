@@ -85,6 +85,41 @@ export function releaseScripts(html,env) {
 const clientScript=/^\/client\/nomads-[a-f0-9]{16}\/((?:city-|ranking-)?app\.js|modules\/[a-z0-9-]+\.js|guide-assets\/budget-model\.mjs|vendor\/(?:qrcode\/qrcode|fflate\/fflate)\.mjs)$/;
 
 const sheet=/^\/(?:[a-z0-9-]+|vendor\/leaflet\/leaflet)\.css$/;
+
+// The static binding can ignore Range. A player probes the first bytes and
+// then requests a single byte span near the selected chapter.
+async function filmResponse(request, asset) {
+  if (asset.status !== 200 || !/^video\/mp4\b/i.test(asset.headers.get('Content-Type') || '')
+      || asset.headers.has('Content-Encoding')) return asset;
+  const headers = new Headers(asset.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  const full = () => new Response(request.method === 'HEAD' ? null : asset.body, {headers});
+  const range = /^bytes=(\d*)-(\d*)$/i.exec(request.headers.get('Range') || '');
+  if (request.method !== 'GET' || !range || (!range[1] && !range[2])) return full();
+  const validator = request.headers.get('If-Range');
+  if (validator && (!validator.startsWith('"') || validator !== headers.get('ETag'))) return full();
+
+  // The publication check caps each clip at 4.4 MB. Keep ordinary playback
+  // streaming and only buffer a slice when the binding cannot serve it.
+  const knownLength = Number(headers.get('Content-Length'));
+  const bytes = knownLength > 0 ? null : await asset.arrayBuffer();
+  const size = bytes ? bytes.byteLength : knownLength;
+  const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  const end = range[1] && range[2] ? Math.min(size - 1, Number(range[2])) : size - 1;
+  if (start > end) {
+    if (!bytes) await asset.body?.cancel();
+    headers.set('Content-Range', 'bytes */' + size);
+    headers.set('Content-Length', '0');
+    return new Response(null, {status:416, headers});
+  }
+  headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  headers.set('Content-Length', String(end - start + 1));
+  const body = start === 0 && end === size - 1
+    ? bytes || asset.body
+    : new Uint8Array(bytes || await asset.arrayBuffer(), start, end - start + 1);
+  return new Response(body, {status:206, headers});
+}
+
 async function staticAsset(request, env) {
   const url=new URL(request.url);
   const script=url.pathname.match(clientScript);
@@ -103,7 +138,8 @@ async function staticAsset(request, env) {
     return new Response(request.method === 'HEAD' ? null : asset.body, {headers});
   }
   const asset = await env.ASSETS.fetch(request);
-  if (!new URL(request.url).pathname.startsWith('/city-guides/')) return asset;
+  if (/^\/films\/\d{4}-\d{2}\/tour\.mp4$/.test(url.pathname)) return filmResponse(request, asset);
+  if (!url.pathname.startsWith('/city-guides/')) return asset;
   const headers = new Headers(asset.headers);
   headers.set('X-Robots-Tag', 'noindex, nofollow');
   return new Response(request.method === 'HEAD' ? null : asset.body, {status:asset.status, headers});
