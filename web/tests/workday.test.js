@@ -81,12 +81,14 @@ test('a failed catalog photo retries its own thumbnail only once',async()=>{
     createElement(){ return {setAttribute(){},append(){}}; },
   };
   const img = {
-    tagName:'IMG',dataset:{},src:'/nomads/images/city-goa.webp',
+    tagName:'IMG',dataset:{},src:'/nomads/rank-photos/city-goa.webp',
     getAttribute(key){return this[key];},setAttribute(key,value){this[key]=value;},
     removeAttribute(key){delete this[key];},closest(){return true;},
     replaceWith(node){replacement=node;},
   };
   installPhotoFallback(doc);
+  error({target:img});
+  assert.equal(img.src,'/nomads/images/city-goa.webp');
   error({target:img});
   assert.equal(img.src,'/nomads/images/city-goa.thumb.webp');
   assert.equal(replacement,undefined);

@@ -4,6 +4,7 @@ node_modules/
 dist/
 public/nomads-frame.css
 public/nomads-rank.css
+public/rank-photos/
 output/
 .dev.vars
 .dev.vars.*

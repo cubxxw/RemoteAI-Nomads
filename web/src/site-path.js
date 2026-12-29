@@ -43,6 +43,8 @@ export function releaseScripts(html,env) {
   for (const [file,styles] of Object.entries(styleBundles)) {
     html=html.replace(styles.map(link).join(''),link(file));
   }
+  // Local previews without a release build still use the source photos.
+  html=html.replace('<div id="ranking-list">','<div id="ranking-list" data-card-photos>');
   // The last sheet is near the end of a large document. Discover it early
   // without moving its rules ahead of the page-specific CSS.
   if (html.includes(link('editorial.css'))) {

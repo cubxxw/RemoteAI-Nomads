@@ -1,5 +1,7 @@
 # 正式部署与维护
 
+发布构建用锁定版本的 sharp 从公开城市清单生成宽度不超过 480 像素的 WebP 卡片，保存在 `public/rank-photos/`，与原图分开。此目录只放可重建的卡片，清单中已撤下的卡片会在下次构建时移除。确认榜单使用同一城市的小图、详情仍用原图，并检查点击后旧列表不再发起新的照片请求。本地未生成发布清单时仍可用原图预览。
+
 正式入口：https://roamorrow.com/nomads 。网页、图片和远程 D1 继续由独立的 Cloudflare Worker 提供，Roamorrow 主站只转发 `/nomads` 下的请求。原生 Flash 助手保持原有开放范围，全量消费云端月更仍未启用。
 
 旧域名 `nomads.cubxxw.com` 保留为 Worker 上游。切换后，旧公开页面逐项永久跳转到新目录并保留查询参数；已打开页面的助手接口继续兼容。`https://nomads.cubxxw.com/local-data/` 保留本机记录导出，新站的 `/nomads/local-data/` 支持导入；没有自动跨域同步，也不上传备份文件。

@@ -2,6 +2,7 @@ import {readFile,writeFile,readdir,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {buildPublicPages} from './build-public-pages.mjs';
 import {styleBundles} from '../src/site-path.js';
+import {buildRankPhotos} from './rank-photos.mjs';
 const configPath='wrangler.production.jsonc';
 let config;
 try { config=JSON.parse(await readFile(configPath,'utf8')); }
@@ -9,6 +10,7 @@ catch(error) { if(error.code==='ENOENT') throw new Error('Copy wrangler.producti
 // Rebuild the public fallback before hashing, so every release includes its
 // current components and passes the published-only privacy gate first.
 await buildPublicPages({origin:config.vars.SITE_ORIGIN});
+await buildRankPhotos();
 for(const [file,styles] of Object.entries(styleBundles)){
   const parts=await Promise.all(styles.map(name=>readFile('public/'+name,'utf8')));
   await writeFile('public/'+file,parts.join('\n'));
