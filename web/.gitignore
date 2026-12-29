@@ -2,6 +2,8 @@ node_modules/
 .wrangler/
 .data/
 dist/
+public/nomads-frame.css
+public/nomads-rank.css
 output/
 .dev.vars
 .dev.vars.*

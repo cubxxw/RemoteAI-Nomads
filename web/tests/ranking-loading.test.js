@@ -4,6 +4,26 @@ import {readFile} from 'node:fs/promises';
 import worker from '../src/worker.js';
 import {rankingPageFromData} from '../src/rank-pages.js';
 import {shell} from '../src/render.js';
+import {RankMap, mapSelection} from '../public/modules/rank-map.js';
+
+test('a deferred map follows focus and the latest country filter, ignoring removed results',()=>{
+  const cities=[{slug:'chiang-mai',countryId:'TH'},{slug:'da-nang',countryId:'VN'}];
+  const groups=new Map([['TH',{visible:[cities[0]]}],['VN',{visible:[cities[1]]}],['CN',{visible:[]}]]);
+  const map=Object.create(RankMap.prototype);
+  map.update([], 'CN');
+  map.update(cities, '');
+  map.highlight('da-nang');
+  assert.deepEqual(mapSelection(map.cities,groups,map),['VN','da-nang']);
+  map.update(cities.slice(0,1), '');
+  assert.deepEqual(mapSelection(map.cities,groups,map),['TH',null]);
+  map.update(cities, '');
+  assert.deepEqual(mapSelection(map.cities,groups,map),['TH',null]);
+  map.update([], 'CN');
+  assert.deepEqual(mapSelection(map.cities,groups,map),['CN',null]);
+  map.clear();
+  map.update([], '');
+  assert.deepEqual(mapSelection(map.cities,groups,map),[undefined,null]);
+});
 
 test('ranking hints match only the modules used at startup, including mounted pages',async()=>{
   const root=new URL('../public/',import.meta.url);
@@ -28,8 +48,23 @@ test('ranking hints match only the modules used at startup, including mounted pa
     assert.doesNotMatch(head,/InterVariable|agent-ui\.js|share-render\.js/);
     const detail=shell({env,path:'/cities/da-nang/',title:'岘港',description:'',body:''});
     assert.doesNotMatch(detail,/modulepreload/);
-    assert.match(detail,/InterVariable/);
+    assert.doesNotMatch(detail,/InterVariable/);
   }
+});
+
+test('ranking photos wait for the viewport, with a native lazy fallback when scripting is disabled',async()=>{
+  const catalog=JSON.parse(await readFile(new URL('../public/published-pages/rankings.json',import.meta.url)));
+  const page=rankingPageFromData(catalog,new URL('https://example.org/'));
+  const html=shell({env:{SITE_ORIGIN:'https://example.org/nomads'},...page});
+  const photos=Array.from(html.matchAll(/<a class="rank-photo"[^>]*>(.*?)<\/a>/gs),m=>m[1]);
+  assert.equal(photos.length,40);
+  for(const item of photos){
+    const pair=item.match(/^<template data-rank-image>(.+)<\/template><noscript>(.+)<\/noscript>$/s);
+    assert.ok(pair,item);
+    assert.equal(pair[1],pair[2]);
+    assert.match(pair[1],/<img src="\/nomads\/images\/city-[\w-]+\.webp" .*loading="lazy"/);
+  }
+  assert.doesNotMatch(await readFile(new URL('../public/rankings.css',import.meta.url),'utf8'), /url\(.*InterVariable/);
 });
 
 test('missing pages do not preload the ranking client',async()=>{

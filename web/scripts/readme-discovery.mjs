@@ -71,7 +71,7 @@ export function recommendedMonths(city) {
     if (last && value === last[1] + 1) last[1] = value;
     else ranges.push([value, value]);
   }
-  return ranges.map(([start,end]) => (start === end ? start : `${start}–${end}`) + '月').join(' · ') || '—';
+  return ranges.length ? ranges.map(([start,end]) => start === end ? start : `${start}–${end}`).join('、') + '月' : '—';
 }
 
 export function renderDomesticBlock(catalog) {
@@ -79,11 +79,15 @@ export function renderDomesticBlock(catalog) {
   const month = SEASONAL_VIEW.month;
   const lines = [DOMESTIC_START, '## 国内先看哪里', '', `以下是 ${SEASONAL_VIEW.month} 月的国内推荐。收录 ${group.total} 座城市，其中 ${group.scoredCount} 座有足够数据参与排名。`, '',
     `<table tabindex="0" aria-label="国内综合推荐">`,
-    `<thead><tr><th scope="col" width="260">城市月参考</th><th scope="col" width="490">${month}月舒适度 · 推荐月份</th></tr></thead>`, '<tbody>'];
-  for (const [i, city] of group.cities.entries()) lines.push(`<tr><td>${i+1}. ${cityLink(city)}　 ${monthlyReference(city.budget,"CNY")}</td><td>${climateComfort(city.months[month-1])?.toFixed(1)??'—'} / 10　 ${recommendedMonths(city)}</td></tr>`);
+    `<thead><tr><th scope="col" width="220">城市月参考</th><th scope="col" width="530">${month}月舒适度 · 推荐月份</th></tr></thead>`, '<tbody>'];
+  for (const [i, city] of group.cities.entries()) lines.push(`<tr><td>${i+1}. ${cityLink(city)}　 ${monthlyReference(city.budget,"CNY")}</td><td>${climateComfort(city.months[month-1])?.toFixed(1)??'—'} / 10<br>${recommendedMonths(city)}</td></tr>`);
   lines.push('</tbody>', '</table>', '', `[查看全部国内目的地 →](${group.url})`);
   if (group.other.length) {
-    lines.push('', `也可以看${group.other.map(city => `${cityLink(city)}${Number.isFinite(monthMean(city,month)) ? '（'+temperature(city,month)+'）' : ''}`).join(' · ')}。气温取${month}月均温，这${group.other.length}座的月预算与评分还在补充。`);
+    lines.push('', `另外 ${group.other.length} 座城市先看 ${month} 月均温，月预算和评分还在补充。`, '');
+    const local = group.other.map(city => cityLink(city) + (Number.isFinite(monthMean(city,month)) ? '&nbsp;'+temperature(city,month) : ''));
+    for (let i=0; i<local.length; i+=3) {
+      lines.push(local.slice(i,i+3).join(' · ') + (i+3<local.length ? '<br>' : ''));
+    }
   }
   lines.push(DOMESTIC_END);
   return lines.join('\n');
@@ -101,7 +105,7 @@ export function renderNeedsBlock(catalog) {
     '<thead><tr><th scope="col">筛选条件</th><th scope="col" width="595">城市与月花费</th></tr></thead>', '<tbody>'];
   for (const view of views) {
     const label=view.label.replace('月预算≤','月预算＋≤').replace('大陆护照免签','大陆护照＋免签').split(/＋| · /).map(esc).join('<br>');
-    lines.push(`<tr><th scope="row" width="166">${label}<br><a href="${esc(view.url)}">${view.total} 城 ↗</a></th><td>${view.cities.map(city => `${cityLink(city,view.state.month)} ${esc(needDetail(city, view))}`).join('　　 　')}</td></tr>`);
+    lines.push(`<tr><th scope="row" width="166">${label}<br><a href="${esc(view.url)}">${view.total} 城 ↗</a></th><td>${view.cities.map(city => `${cityLink(city,view.state.month)} ${esc(needDetail(city, view))}`).join('<br>')}</td></tr>`);
   }
   lines.push('</tbody>', '</table>', NEEDS_END);
   return lines.join('\n');

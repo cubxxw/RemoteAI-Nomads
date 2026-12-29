@@ -76,6 +76,14 @@ npx wrangler deploy --config wrangler.production.jsonc
 
 至少在实际浏览器核验：排行预设与 URL、手机菜单、城市预算/月份、对比页月份、指南、真实图片和不存在的 URL。生产 canonical 使用正式域名；筛选页和薄内容保留 noindex。网站地图发布成功不等于搜索引擎已收录。
 
+### 首页加载和跨页检查
+
+发布清单脚本按原顺序生成公共样式 `nomads-frame.css` 和排行样式 `nomads-rank.css`。它们在计算版本号前生成，和静态目录一起发布。上线后在新浏览器中确认两个文件均返回 CSS。与当前版本匹配的样式可以在浏览器复用一天。
+
+正式网站由外层代理转发，站点根路径没有 Cloudflare 的统计接收端。仅在这个入口的 HTML 响应上用 `no-transform` 阻止自动插入统计脚本。此指令也会影响边缘压缩，Worker 按原请求是否接受 gzip 决定是否压缩。检查正常浏览器请求的脚本、压缩格式、线上传输体积和控制台，保留带参数页面原有的 `no-store`。参见 [Cloudflare 注入规则](https://developers.cloudflare.com/web-analytics/get-started/)和[压缩说明](https://developers.cloudflare.com/speed/optimization/content/compression/)。
+
+用空白会话从首页点一月 6,000 元，进入岘港。分别记录首页可筛选、点击到详情首字节、正文传完、会议工具可用四个时刻。关注跳转时还有多少城市图片在下载、是否同一连接。切到靠后的卡片确认图片正确，打开两次地图确认仅取一次数据。不要把单独请求 HTML 的时间当成整页体验。
+
 ## 原生 Flash 助手
 
 当前采用 Workers + D1 + DeepSeek API。模型固定为官方 `deepseek-flash`，规划开启 low 思考，事实核对关闭额外思考。没有将模型切回 Pro，也没有部署容器或开通 Workers Paid。

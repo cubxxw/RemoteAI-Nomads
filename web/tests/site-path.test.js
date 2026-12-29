@@ -171,3 +171,40 @@ test('lazy application modules resolve below the public mount', async () => {
   assert.ok(modules.length>=3);
   for(const path of modules) assert.ok(new URL(path,site+'/app.js').pathname.startsWith('/nomads/'),'mounted lazy module: '+path);
 });
+
+test('production proxy suppresses injected analytics and streams HTML in a supported encoding only', async()=>{
+  for(const [method,accept,original,gzip] of [
+    ['GET','br, gzip',undefined,true],['GET','identity',undefined,false],['GET','gzip, br','identity',false],
+    ['GET','gzip','gzip;q=0, br, zstd',false],['GET','gzip','',false],['GET','br','GZip; q=0.2',true],
+    ['HEAD','gzip',undefined,true],['GET','gzip','gzip;q=0.00',false],
+  ]) {
+    const request=new Request(site+'/?month=1',{method,headers:{'Accept-Encoding':accept}});
+    if(original!==undefined)Object.defineProperty(request,'cf',{value:{clientAcceptEncoding:original}});
+    const response=await mountedRequest(request,{SITE_ORIGIN:site,PREVIEW:'false'},context,()=>new Response(
+      method==='HEAD'?null:'清迈',{headers:{'Content-Type':'text/html','Cache-Control':'no-store'}}));
+    assert.equal(response.headers.get('cache-control'),'no-store, no-transform');
+    assert.equal(response.headers.get('Content-Encoding'),gzip?'gzip':null);
+    assert.equal(response.headers.get('Vary'),'Accept-Encoding');
+    if(method==='HEAD')assert.equal(response.body,null);
+    else assert.equal(gzip?await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).text():await response.text(),'清迈');
+  }
+});
+
+test('only styles from this release with the correct MIME type can skip revalidation',async()=>{
+  const version='nomads-a1b2c3d4e5f67890';
+  for(const [url,type,cache] of [
+    ['/style.css?v='+version,'text/css',true],['/city.css?v='+version,'text/html',false],
+    ['/city.css?v=nomads-1111111111111111','text/css',false],['/style.css','text/css',false],
+    ['/vendor/leaflet/leaflet.css?v='+version,'text/css; charset=UTF-8',true]
+  ]){
+    const env={SITE_ORIGIN:site,PREVIEW:'false',RELEASE_ID:version,ASSETS:{
+      fetch:req=>new Response(new URL(req.url).pathname,{headers:{'Content-Type':type}})
+    }};
+    const html=shell({env,title:'test',body:''});
+    assert.ok(html.includes('href="/nomads/nomads-frame.css?v='+version+'"'));
+    assert.ok(!html.includes('/nomads/style.css'));
+    const response=await mountedRequest(new Request(site+url),env,context);
+    assert.equal(response.headers.get('Cache-Control'),cache?'private, max-age=86400':null);
+    assert.equal(await response.text(),url.split('?')[0]);
+  }
+});
