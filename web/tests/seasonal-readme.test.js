@@ -44,10 +44,11 @@ test('main table keeps ten narrow rows with five fields, concise factual reasons
  const cities=seasonalTopTen(catalog,editorial,edition);
  for(const [index,row] of rows.entries()){
   assert.ok(row.startsWith('<tr><td>'+(index+1)+'&nbsp;'));
-  assert.match(row, /<a href="[^"]+">[^<]+<\/a>\s+<strong>≈¥[0-9,]+<\/strong> ≈\$[0-9,]+<\/td><td>-?\d+°C · [0-9.]+分 /);
-  const [,temp,entry,note]=row.match(/<\/td><td>(-?\d+°C) · [0-9.]+分 (\S+)\s+(.+)<\/td><\/tr>/);
+  assert.match(row, /<a href="[^"]+">[^<]+<\/a><br><strong>≈¥[0-9,]+<\/strong> ≈\$[0-9,]+<\/td>/);
+  const [,fit,temp,entry,note]=row.match(/<td><strong>([^<]+)<\/strong><br>(-?\d+°C) · [0-9.]+分\s+(\S+)<br>([^<]+)<\/td><\/tr>/);
   const reason=cities[index].reason;
-  assert.ok(entry && note && !row.includes('<br>'));
+  assert.equal(fit,editorial.cities.find(c=>c.slug===cities[index].slug).fit);
+  assert.ok(entry && note);
   assert.ok([...reason].length<=25);
   assert.equal([temp,note.replace(/^([A-Za-z]+) /,'$1，')].join('，'),reason);
  }
@@ -104,7 +105,7 @@ test('removed maintenance notes cannot be regenerated into the README',()=>{
  assert.equal(block,CHANGES_START+'\n'+CHANGES_END);
  for(const phrase of ['本月10城之外','国内目录已收录14座目的地','主权重从80%降到50%','7座有明确暂勿前往提醒'])assert.ok(!block.includes(phrase));
 });
-test('checked-in README has three tables, no removed notes and no generator drift',async()=>{
+test('checked-in README has three generated tables, no removed notes and no generator drift',async()=>{
  const result=await generateSeasonalReadme();assert.equal(result.original,result.updated);
  assert.ok(result.updated.includes('['+SEASONAL_VIEW.month+' 月十城](#每月十城)'));
  assert.ok(result.updated.includes('[一月试算](#一月6000-元怎么选)'));
@@ -185,4 +186,51 @@ test('city and data-method links retain source and publication boundaries behind
  const method=await readFile(new URL('../docs/data-and-methods.md',import.meta.url),'utf8');
  for(const city of editorial.cities)assert.ok(guide.includes(`id="${city.slug}"`));
  for(const phrase of ['2023–2025','不能视为','不是实测Mbps','并非四个平台的正文都已读到'])assert.ok(method.includes(phrase));
+});
+
+test('the issue leads the README and homepage with the same dated, actionable recommendations',async()=>{
+ const {monthlyPicks}=await import('../src/monthly-picks.js');
+ const {rankingPageFromData}=await import('../src/rank-pages.js');
+ const issue=monthlyPicks(catalog,editorial);
+ const order=path=>rankCities(catalog,parseState(new URL(path,'https://roamorrow.com')));
+ const ranked=order(issue.all);
+ assert.equal(issue.count,ranked.length);
+ assert.equal(issue.withinBudget,order(issue.budget).length);
+ assert.deepEqual(issue.top.map(c=>c.slug),ranked.slice(0,10).map(c=>c.slug));
+ assert.deepEqual(issue.picks.map(c=>c.slug),[...ranked.slice(0,3),order(issue.domestic)[0]].map(c=>c.slug));
+ const {updated}=await generateSeasonalReadme();
+ const intro=updated.slice(0,updated.indexOf('## 每月十城'));
+ const first=rankingPageFromData(catalog,new URL('https://roamorrow.com/')).body;
+ const hero=first.slice(0,first.indexOf('class="workday"'));
+ assert.doesNotMatch(intro,/一月试算|<details>|rain-calendar/);
+ assert.ok(updated.indexOf('<!-- seasonal:needs:end -->')<updated.indexOf('<details>'));
+ assert.ok(first.indexOf('class="month-choices"')<first.indexOf('class="workday"'));
+ assert.ok(first.indexOf('id="ranking-list"')<first.indexOf('class="rain-feature rain-preview"'));
+ for(const c of issue.picks){
+  for(const value of [c.name,c.cost,c.fit,c.advice]){
+   assert.ok(intro.includes(value),value);
+   assert.ok(hero.includes(value),value);
+  }
+  assert.ok(intro.includes('https://roamorrow.com/nomads'+c.path));
+  assert.ok(hero.includes('href="'+c.path+'" data-fixed-month'));
+ }
+ const table=hero.split('<ol>')[1].split('</ol>')[0];
+ assert.deepEqual([...table.matchAll(/href="\/cities\/([a-z-]+)\//g)].map(m=>m[1]),issue.top.map(c=>c.slug));
+ for(const c of issue.top){
+  assert.ok(c.fit && [...c.fit].length<=25);
+  assert.ok(table.includes(c.fit) && table.includes(c.warning));
+  assert.ok(table.includes(c.temperature) && table.includes(c.rain));
+ }
+});
+
+test('a domestic winner is shown once and archived copy never substitutes for a new month',async()=>{
+ const {monthlyPicks}=await import('../src/monthly-picks.js');
+ const cn=catalog.filter(c=>c.countryCode==='CN');
+ const {picks}=monthlyPicks(cn,editorial);
+ assert.ok(picks.length>0);
+ assert.equal(new Set(picks.map(c=>c.slug)).size,picks.length);
+ assert.throws(()=>monthlyPicks(catalog,historical),/期号/);
+ const sparse=clone(catalog);
+ for(const c of sparse)c.months[SEASONAL_VIEW.month-1].rainMm=null;
+ assert.ok(monthlyPicks(sparse,editorial).picks.every(c=>c.rain==='降水待补'));
 });

@@ -82,7 +82,7 @@ figcaption { font-size: 12px; color: var(--ink-3); }
 /* The illustration sets the scene. Only the chart encodes weather. */
 #ranking-root .rank-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(370px, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(370px, 1fr);
   margin: 20px 0 8px;
   overflow: hidden;
   border-radius: 14px;
@@ -218,8 +218,8 @@ html[data-ranking-intro="compact"] #ranking-root .rank-hero {
   margin: 0;
   clip-path: inset(50%);
 }
-#ranking-root .rank-hero[data-compact="true"] :is(.rank-hero-scene,.rank-hero-actions,.rain-feature,.rank-hero-lede,.rank-hero-kicker),
-html[data-ranking-intro="compact"] #ranking-root .rank-hero :is(.rank-hero-scene,.rank-hero-actions,.rain-feature,.rank-hero-lede,.rank-hero-kicker) { display: none; }
+#ranking-root .rank-hero[data-compact="true"] :is(.rank-hero-scene,.rank-hero-actions,.rain-feature,.rank-hero-lede,.pick-alternatives,.rank-hero-kicker),
+html[data-ranking-intro="compact"] #ranking-root .rank-hero :is(.rank-hero-scene,.rank-hero-actions,.rain-feature,.rank-hero-lede,.pick-alternatives,.rank-hero-kicker) { display: none; }
 #ranking-root .rain-preview {
   background: #e7eee7;
   color: #193931;
@@ -238,8 +238,7 @@ html[data-ranking-intro="compact"] #ranking-root .rank-hero :is(.rank-hero-scene
 .rain-preview .rain-links { display: flex; justify-content: space-between; border-top: 1px solid #bfcfc6; margin-top: 10px; }
 #ranking-root .rain-preview .rain-links a { color: var(--brand-brown); }
 #ranking-root .rain-preview a:focus-visible { outline-color: var(--brand-brown); }
-#ranking-root .rank-hero[data-compact="true"] .rain-preview,
-html[data-ranking-intro="compact"] #ranking-root .rank-hero .rain-preview { display: none; }
+
 
 .workday { color: var(--ink-1); margin: 8px 0; border-bottom: 1px solid var(--line); }
 .workday [hidden] { display: none; }
@@ -742,7 +741,7 @@ html[data-ranking-layout="list"] .rank-photo .photo-placeholder small { display:
 .workday .desk-filter input { width: 18px; height: 18px; accent-color: var(--brand-brown); }
 .workday-question label + label { margin-left: 10px; }
 
-/* Keep both January examples and the first ranked city within reach on phones. */
+/* Keep monthly choices and ranking controls usable on narrow screens. */
 @media screen and (max-width: 600px) {
   #ranking-root .rank-heading:has(.rank-display-options) [data-issue-budget] { display:none; }
   #ranking-root .rank-heading .rank-display-options { width:auto; gap:8px; }
@@ -856,4 +855,76 @@ html[data-ranking-layout="list"] .rank-photo .photo-placeholder small { display:
     .climate-cell { grid-column:3; }
     .internet-cell { grid-column:4; }
   }
+}
+
+/* The lead and its alternatives belong to the dated edition, not the active filters. */
+#ranking-root .pick-data {
+  margin: 10px 0 0;
+  font-size: clamp(13px, 1.2vw, 16px);
+  display:flex;
+  flex-wrap:wrap;
+  gap:2px 0.8em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #ffe6ae;
+}
+#ranking-root .rank-hero-lede { max-width: 25em; }
+#ranking-root .pick-alternatives {
+  padding: 16px clamp(16px, 2vw, 28px) 8px;
+  background: #e7eee7;
+  color: #193931;
+}
+.pick-alternatives h2 { margin: 0 0 4px; color: inherit; font: 600 21px/1.45 "Songti SC",serif; }
+.pick-alternatives ul, .month-choices ol { list-style: none; padding: 0; margin: 0; }
+.pick-alternatives li + li, .month-choices li + li { border-top: 1px solid #234e412b; }
+#ranking-root .pick-alternatives a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 2px 12px;
+  padding: 9px 0;
+}
+#ranking-root .pick-alternatives a:focus-visible { outline-color: var(--green); outline-offset: -1px; }
+.pick-alternatives strong { font-size: 17px; }
+.pick-alternatives small { grid-column: 1/-1; font-size: 13px; line-height: 1.55; color: #395749; }
+.pick-alternatives b, .month-choices b { font-variant-numeric: tabular-nums; font-weight: 600; }
+.month-guide { display:flex; align-items:center; justify-content:space-between; gap:0 20px; flex-wrap:wrap; border-bottom:1px solid var(--line); }
+.month-guide nav { display:flex; gap:0 clamp(16px,2vw,32px); flex-wrap:wrap; }
+.month-guide summary, .month-guide a, .rank-example > a {
+  color: var(--brand-brown-strong);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height:1.5;
+  padding: 12px 0;
+}
+.month-guide nav a, .rank-example > a { display:inline-flex; align-items:center; }
+.month-guide summary { color:var(--green); font-size:16px; }
+.month-choices[open] { width:100%; }
+.month-choices p { margin:0 0 10px; color:var(--ink-2); font-size:14px; }
+.month-choices li { display:grid; align-items:baseline; grid-template-columns: 14em 10em 1fr; gap:4px 16px; padding: 10px 0; line-height:1.6; font-size:14px; }
+.month-choices li a { font-size:16px; margin:0 6px; text-decoration:underline; text-underline-offset:3px; }
+.rank-example { margin:28px auto; max-width:600px; }
+.rank-example .rain-preview { border-radius:10px; }
+.rank-example .rain-links a { display:inline-flex; align-items:center; min-height:44px; font-size:14px; }
+@media (max-width: 980px) {
+  .month-choices li { grid-template-columns: 1fr auto; }
+  .month-choices li div:last-child { grid-column: 1/-1; }
+  #ranking-root .pick-alternatives a { gap: 2px 8px; }
+}
+@media (max-width: 760px) {
+  #ranking-root .pick-alternatives { padding: 10px 16px 4px; }
+  .pick-alternatives h2 { font-size:18px; margin:0; }
+  #ranking-root .pick-alternatives a { padding:7px 0; }
+  #ranking-root .pick-data { margin-top:6px; font-size:clamp(12px,3.4vw,14px); }
+  .month-guide nav { width:100%; justify-content:space-between; gap:0 10px; }
+  .month-guide nav a { font-size:13px; }
+  .month-guide summary { padding-bottom:7px; }
+  .month-choices li { column-gap:6px; }
+}
+@media (max-width: 410px) {
+  .month-guide nav { display:grid; grid-template-columns:1fr 1fr; }
+  .month-guide nav a { padding:9px 0; min-height:44px; }
+  .month-choices li { grid-template-columns:1fr; }
+  .pick-alternatives strong { font-size:15px; }
+  #ranking-root .pick-alternatives a { font-size:13px; }
 }

@@ -4,6 +4,7 @@ import novemberEdition from '../data/seasonal-2026-11.json' with {type:'json'};
 import {esc,external} from './render.js';
 import currentEdition from '../data/seasonal-2026-12.json' with {type:'json'};
 
+export {currentEdition};
 const editions=[previousEdition,novemberEdition,currentEdition];
 const profiles=new Map(editions.flatMap(edition=>edition.cities.map(city=>[city.slug,city])));
 export const seasonalProfile=slug=>profiles.get(slug)||null;
