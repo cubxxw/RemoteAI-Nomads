@@ -725,7 +725,7 @@ html[data-ranking-intro="compact"] #ranking-root .rank-hero .rain-preview { disp
 
 #ranking-list .rank-photo { position: relative; isolation: isolate; }
 #ranking-list .rank-photo::before {
-  content: attr(data-placeholder);
+  content: "";
   position: absolute;
   inset: 0;
   display: grid;
@@ -733,7 +733,7 @@ html[data-ranking-intro="compact"] #ranking-root .rank-hero .rain-preview { disp
   z-index: -1;
   font-size: 14px;
   color: #426356;
-  background: #e7eee7;
+  background: linear-gradient(125deg,#597660,#345057);
 }
 html[data-ranking-layout="list"] .rank-photo .photo-placeholder { padding: 2px; min-height: 0; }
 html[data-ranking-layout="list"] .rank-photo .photo-placeholder > span { font-size: 11px; }
@@ -827,4 +827,33 @@ html[data-ranking-layout="list"] .rank-photo .photo-placeholder small { display:
   #ranking-root .rank-quick-filters { padding-block:0; }
   html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .ranking-row { grid-template-rows:minmax(148px,auto) 0 auto auto 1fr; row-gap:8px; align-self:stretch; }
   html:not([data-ranking-layout="list"]) #ranking-root #ranking-list .rank-season { align-self:stretch; }
+}
+
+/* Put the monthly amount at the leading edge of a card on small screens. */
+#ranking-root .ranking-toolbar { scroll-margin-top:80px; }
+#ranking-list .rank-identity p { text-wrap:balance; }
+@media screen and (max-width:600px) {
+  html:not([data-ranking-layout="list"]) #ranking-root #ranking-list {
+    .ranking-row { grid-template-columns: 1fr 1fr 1.45fr 1fr; grid-template-rows:auto 0 0 auto 1fr; row-gap:4px; column-gap:2px; }
+    .rank-photo { min-height:126px; }
+    .rank-identity { padding:58px 14px 10px; }
+    .rank-number { top:11px; margin:0; padding:0; height:32px; background:#142b25e6; }
+    .rank-number .rank-digit { line-height:32px; color:white; }
+    .cost-cell {
+      grid-area:1/1/2/-1; z-index:1; align-self:start; justify-self:start;
+      margin:11px 0 0 49px; padding:3px 9px; border-radius:7px;
+      color:white; background:#142b25e6; pointer-events:none;
+    }
+    .cost-cell .metric-mobile-label, .cost-cell small { display:none; }
+    .cost-cell strong { margin:0; line-height:24px; color:white; font-size:16px; }
+    .cost-cell strong::after { content:" / 月"; font-size:12px; font-weight:450; }
+    .rank-score { grid-area:4/1; flex-direction:column-reverse; align-items:center; justify-content:flex-end; padding:0; }
+    .rank-score small { font-size:12px; line-height:1.6; margin:0; }
+    .rank-score strong { font-size:18px; line-height:1.6; margin:3px 0 0; }
+    .rank-metric:not(.cost-cell) { text-align:center; padding:0; }
+    .rank-metric :is(.metric-mobile-label,strong) { line-height:1.6; }
+    .safety-cell { grid-column:2; }
+    .climate-cell { grid-column:3; }
+    .internet-cell { grid-column:4; }
+  }
 }

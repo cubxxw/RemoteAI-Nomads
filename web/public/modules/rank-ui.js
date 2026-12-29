@@ -127,6 +127,8 @@ function render(initial = false,editingBudget=false) {
       pool.set(c.slug, el);
     } else {
       rankNumber(el, c.rank);
+      const photo=el.querySelector('.rank-photo img');
+      if (photo) photo.fetchPriority=c.rank && c.rank<=3?'auto':'low';
       const price = el.querySelector('.cost-cell strong');
       const formatted = monthlyReference(c.budget, state.budgetCurrency);
       if (price.textContent !== formatted) price.textContent = formatted;
@@ -437,6 +439,17 @@ function applyPreset(key) {
   change(() => { state.weights = {...preset.weights};state.warm = !!preset.warm;state.visa = preset.visa || '';applyRankingFilter(state,'month',preset.month || state.month); });
 }
 root.addEventListener('click', event => {
+  const shortcut = event.target.closest('a.rank-issue-link,a[data-issue-budget]');
+  if (shortcut && !event.defaultPrevented && event.button===0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && shortcut.origin===location.origin) {
+    event.preventDefault();
+    const example = parseState(new URL(shortcut.href));
+    change(() => { state=example; search.value=state.q; });
+    const heading=root.querySelector('.rank-heading h2');
+    heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
+    root.querySelector('.ranking-toolbar').scrollIntoView({block:'start'});
+    return;
+  }
   if(event.target.closest('#entry-filters-toggle')) {
     openFilters();document.querySelector('#entry-filters-toggle').setAttribute('aria-expanded','true');document.querySelector('#filter-visa').focus({preventScroll:true});
   }

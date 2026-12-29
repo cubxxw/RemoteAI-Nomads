@@ -1,3 +1,4 @@
+import {budgetSymbol} from './budget-currency.js';
 import {applyRankingContext,exampleDate,linkedMeeting,meetingLink,meetingRange,roomQuestion,localRange,checkMeeting,onCopyRoom,timeLabel} from './workday.js';
 import {TRAVELER_FIELDS,estimateTravelerBudget,budgetBalance} from './traveler-budget.js';
 import {TRIP_MONTH_KEY,planMonth,readCityPlan,writeCityPlan,restoredValues,restoreQuote} from './trip-state.js';
@@ -418,15 +419,29 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
     const shareCall=root.querySelector('[data-copy-meeting]');
     if (shareCall) {
       shareCall.hidden=false;
+      // The public search ceiling is optional. Never read amounts from the expense form.
+      const optIn=root.querySelector('[data-share-ceiling]');
+      const checkbox=optIn?.querySelector('input');
+      const params=new URL(location.href).searchParams;
+      const ceiling={budget:params.get('budget'),budgetCurrency:params.get('budgetCurrency')};
+      const allowed=applyRankingContext(new URL(location.origin),ceiling).searchParams;
+      if (checkbox) checkbox.checked=false;
+      if (checkbox && allowed.has('budget')) {
+        optIn.hidden=false;
+        optIn.querySelector('span').textContent=budgetSymbol(allowed.get('budgetCurrency'))+Number(allowed.get('budget')).toLocaleString('en-US');
+        checkbox.addEventListener('change',invalidateCopy);
+        window.addEventListener('pageshow',()=>{ checkbox.checked=false;invalidateCopy(); });
+      }
       shareCall.addEventListener('click',async()=>{
         const link=new URL(location.pathname,location.origin);
         link.searchParams.set('month',monthSelect.value);
         link.hash='work';
+        if (checkbox?.checked && !optIn.hidden) applyRankingContext(link,ceiling);
         const href=meetingLink(link,slug,{date:exampleDay?null:date.value,hour:Number(hour.value),
           duration:Number(lengthInput.value),lang:language.value});
         invalidateCopy();
         const operation=copyGeneration;
-        const confirmation=exampleDay?'已复制月份和时段。':'已复制日期和时段。';
+        const confirmation=(exampleDay?'已复制月份和时段':'已复制日期和时段')+(link.searchParams.has('budget')?'，含月预算上限。':'，未含预算。');
         try{
           await navigator.clipboard.writeText(href);
           if (operation===copyGeneration) feedback.textContent=confirmation;

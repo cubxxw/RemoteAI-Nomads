@@ -43,13 +43,13 @@ test('main table keeps ten narrow rows with five fields, concise factual reasons
  assert.ok(block.includes(`https://roamorrow.com/nomads/guides/${SEASONAL_VIEW.guideSlug}/`));
  const cities=seasonalTopTen(catalog,editorial,edition);
  for(const [index,row] of rows.entries()){
-  assert.ok(row.startsWith('<tr><td>'+String(index+1).padStart(2,'0')+'　'));
-  assert.match(row, /<br><a href="[^"]+">[^<]+<\/a><br><strong>≈¥[0-9,]+<\/strong><br>≈\$[0-9,]+<\/td><td>-?\d+°C · [0-9.]+ 分<br>[^<]+<br>/);
-  const [weather,entry,...lines]=row.split('</td><td>')[1].replace('</td></tr>','').split('<br>');
+  assert.ok(row.startsWith('<tr><td>'+(index+1)+'&nbsp;'));
+  assert.match(row, /<a href="[^"]+">[^<]+<\/a>\s+<strong>≈¥[0-9,]+<\/strong> ≈\$[0-9,]+<\/td><td>-?\d+°C · [0-9.]+分 /);
+  const [,temp,entry,note]=row.match(/<\/td><td>(-?\d+°C) · [0-9.]+分 (\S+)\s+(.+)<\/td><\/tr>/);
   const reason=cities[index].reason;
-  assert.ok(entry && lines.length && lines.every(Boolean));
+  assert.ok(entry && note && !row.includes('<br>'));
   assert.ok([...reason].length<=25);
-  assert.equal([weather.split(' · ')[0],...lines].join('，'),reason);
+  assert.equal([temp,note.replace(/^([A-Za-z]+) /,'$1，')].join('，'),reason);
  }
  assertReaderCopy(block);
  const changed=clone(catalog),first=seasonalTopTen(catalog,editorial,edition)[0].slug;
@@ -106,6 +106,8 @@ test('removed maintenance notes cannot be regenerated into the README',()=>{
 });
 test('checked-in README has three tables, no removed notes and no generator drift',async()=>{
  const result=await generateSeasonalReadme();assert.equal(result.original,result.updated);
+ assert.ok(result.updated.includes('['+SEASONAL_VIEW.month+' 月十城](#每月十城)'));
+ assert.ok(result.updated.includes('[一月试算](#一月6000-元怎么选)'));
  const desks=[...result.updated.matchAll(/\((https:\/\/roamorrow\.com\/nomads\/cities\/[^)]*#work)\)/g)];
  assert.equal(desks.length,4);
  for(const [,href] of desks){

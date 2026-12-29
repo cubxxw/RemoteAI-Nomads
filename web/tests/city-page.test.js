@@ -295,6 +295,7 @@ test('January day-pass meeting and rainfall are available in city markup before 
   assert.match(linked,/value="19.5" selected>19:30/);
   assert.match(linked,/value="90" selected>90 分钟/);
   assert.match(linked,/data-meeting-time[^>]*>18:30–20:00/);
+  assert.match(linked,/data-share-ceiling hidden><input type="checkbox" autocomplete="off">同时分享月预算上限/);
   assert.match(linked,/data-workday-link href="[^"]*recommendedOnly=1&amp;budget=6000&amp;budgetCurrency=CNY/);
   assert.match(linked,/id="meeting-date" value="2027-01-04"/);
   url.searchParams.set('callDate','2027-01-11');
