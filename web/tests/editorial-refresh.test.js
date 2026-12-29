@@ -47,10 +47,10 @@ test('the rendered homepage keeps hero and scene sources mounted under /nomads',
   assert.doesNotMatch(html, /(?:href|src|srcset|action|poster)="\/(?!nomads(?:\/|"))/);
 });
 
-test('hero is a compact single statement once any condition is carried, and the CTA scrolls to the existing finder', () => {
+test('the issue leads with the first ranked city and keeps the finder available with filters', () => {
   const first = homepage();
-  assert.match(first.body, /<h1 id="rank-hero-title"><span>换个地方，<\/span><span>好好工作与生活。<\/span><\/h1>/);
-  assert.match(first.body, /class="rank-hero-cta" href="#ranking-search-form"/);
+  assert.match(first.body, /<h1 id="rank-hero-title">12 月首选 · 清迈<\/h1>/);
+  assert.match(first.body, /href="#ranking-search-form"/);
   assert.match(first.body, /data-compact="false"/);
   assert.match(first.body, /id="ranking-search-form"/);
   const filtered = rankingPageFromData([city()], new URL('https://nomads.test/?q=' + encodeURIComponent('清迈')));

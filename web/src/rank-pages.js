@@ -1,7 +1,8 @@
 import {workday} from './workday.js';
 import {rainFeature, withRainCounts} from './rain-feature.js';
 import {rainPath} from '../public/modules/rain-calendar.js';
-import {withEditionTips} from './seasonal-notes.js';
+import {monthlyPicks} from './monthly-picks.js';
+import {currentEdition,withEditionTips} from './seasonal-notes.js';
 import {RANKING_FX} from '../public/modules/budget-currency.js';
 import {rankingFilterMarkup} from './ranking-filter-markup.js';
 import {enrichCommunity} from './community.js';
@@ -120,22 +121,50 @@ const icon = (name) => {
 };
 // Deep links are regular GET requests. They also work without the client bundle.
 function rankingIntro(compact, catalog) {
-  const total = catalog.length;
-  const {id} = SEASONAL_VIEW;
+  const {month,id,guideSlug,methodology} = SEASONAL_VIEW;
+  const {top,picks,count,withinBudget,all,budget,domestic} = monthlyPicks(catalog,currentEdition);
+  const [first,...alternatives] = picks;
+  const cityLink = c => `<a href="${esc(c.path)}" data-fixed-month>${esc(c.name)}</a>`;
+  const lead = first ? `<h1 id="rank-hero-title">${month} 月首选 · ${esc(first.name)}</h1>
+    <p class="pick-data"><span>月参考 ${first.cost}</span><span>均温 ${first.temperature}</span><span>降水 ${first.rain}</span></p>
+    <p class="rank-hero-lede">${esc(first.advice||first.fit||'对照这个月的气温和花费，看看适不适合你。')}</p>`
+    : '<h1 id="rank-hero-title">按出发月份选城市</h1>';
+  const rows = alternatives.map(c => `<li><a href="${esc(c.path)}" data-fixed-month>
+    <strong>${esc(c.name)}</strong><span>${esc(c.fit||c.temperature)}</span><b>${c.cost}</b>
+    <small>${esc(c.advice||c.warning||c.temperature)}</small>
+  </a></li>`).join('');
+  const local = picks.find(c=>c.domestic);
+  const details = top.map((c,i) => `<li>
+    <div><span>${i+1}.</span> ${cityLink(c)} <b>${c.cost}</b></div>
+    <div>${c.temperature} · ${c.rain}</div>
+    <div>${c.fit?`<strong>${esc(c.fit)}</strong>　`:''}${c.advice ? esc(c.advice)+' ' : ''}${esc(c.warning||'')}</div>
+  </li>`).join('');
   return `<section class="rank-hero" data-hero data-compact="${compact}" aria-labelledby="rank-hero-title">
-    <div class="rank-cover"><div class="rank-hero-scene">${sceneFigure('work-by-the-lake', {className:'rank-hero-figure', sizes:'(max-width:1280px) 100vw, 1200px', priority:true})}</div>
+    <div class="rank-cover"><div class="rank-hero-scene">${sceneFigure('work-by-the-lake', {className:'rank-hero-figure', sizes:'(max-width:900px) 100vw, 650px', priority:true})}</div>
     <div class="rank-hero-copy">
-      <p class="rank-hero-kicker"><span>数字游民城市指南</span> <span>${id.replace('-',' . ')}</span></p>
-      <h1 id="rank-hero-title"><span>换个地方，</span><span>好好工作与生活。</span></h1>
-      <p class="rank-hero-lede">查 ${total} 座城市的花费、气候和办公条件。</p>
+      <p class="rank-hero-kicker"><span>数字游民选城指南</span> <span>${id.replace('-',' . ')}</span></p>
+      ${lead}
       <div class="rank-hero-actions">
-        <a class="rank-hero-cta" href="#ranking-search-form">按条件选城 <span aria-hidden="true">↓</span></a>
-        <a class="rank-issue-link" href="/?budget=6000&amp;budgetCurrency=CNY&amp;month=1">一月 · ¥6,000 以内 <span aria-hidden="true">→</span></a>
+        ${first?`<a class="rank-hero-cta" href="${esc(first.path)}" data-fixed-month>读${esc(first.name)}攻略</a>`:''}
+        <a href="#ranking-search-form">按条件选城 ↓</a>
       </div>
-    </div>
-    </div>
-    ${rainFeature(catalog)}
-  </section>`;
+    </div></div>
+    ${rows?`<div class="pick-alternatives"><h2>换个条件，去哪住？</h2><ul>${rows}</ul></div>`:''}
+  </section>
+  ${top.length?`<section class="month-guide" aria-label="${month} 月选城资源">
+    <details class="month-choices"><summary>${month} 月${top.length===10?'十城':'城市'}推荐与提醒</summary>
+      <p>这里按本期综合分排序。下方「自由选城」可以在全部城市里另选。金额为历史月花费，气温和月降水取 2023–2025 年同期平均。</p>
+      <ol>${details}</ol>
+      ${local?`<p>国内六千元以内　${cityLink(local)} ${local.cost}　${esc(local.advice)}</p>`:''}
+      <p>入境按中国大陆普通护照，另查工作许可。<a href="${methodology}">逐城核对记录</a> · <a href="/about/">评分和价格来源</a></p>
+    </details>
+    <nav aria-label="本期选城">
+      <a data-month-view href="${esc(all)}">当季 ${count} 城</a>
+      <a data-month-view href="${esc(budget)}">¥6,000 内 · ${withinBudget} 城</a>
+      <a data-month-view href="${esc(domestic)}">国内 ¥6,000 内</a>
+      <a href="/guides/${guideSlug}/">${month} 月攻略</a>
+    </nav>
+  </section>`:''}`;
 }
 
 export async function rankingPage(env, url) {
@@ -159,7 +188,7 @@ export function rankingPageFromData(catalog, url) {
   const topicScenes = `<nav class="rank-scene-topics" aria-label="旅居专题"><a class="scene-topic scene-topic-wide" href="/guides/${SEASONAL_VIEW.guideSlug}/">${sceneFigure('coastal-workday', {className: 'scene-topic-figure', sizes: '(max-width:700px) 92vw, 38vw'})}<span class="scene-topic-copy"><strong>${SEASONAL_VIEW.month} 月去哪旅居</strong><small>当季目的地、住房与远程办公</small></span></a><a class="scene-topic" href="/guides/beijing-time-remote-work/">${sceneFigure('neighborhood-cafe', {className: 'scene-topic-figure', sizes: '(max-width:700px) 92vw, 28vw'})}<span class="scene-topic-copy"><strong>按北京时间上班</strong><small>时差与会议时间怎么安排</small></span></a><div class="scene-topic-links"><strong>更多旅居专题</strong><a href="${rainPath}">16 城逐日降水</a><a href="/guides/kitchen-rent-break-even/">厨房房差计算器</a><a href="/guides/arrival-meeting-time/">落地与开会时间</a><a href="/guides/monthly-budget-5000/">月预算 5000 元</a><a href="/guides/chinese-passport-long-stay/">中国护照长住</a></div></nav>`;
   const budgetMonth=displayMonth(state);
   const body = `<link rel="stylesheet" href="/ranking-controls.css"><link rel="stylesheet" href="/ranking-presentation.css"><link rel="stylesheet" href="/ranking-seasons.css"><script src="/ranking-startup.js" data-compact="${heroCompact}"></script><div id="ranking-root" class="rank-app" data-budget="${state.budget||''}" data-budget-currency="${state.budgetCurrency}">${hero}${workday(data)}<p data-ranking-readiness role="status">正在恢复选城偏好…</p><div data-ranking-controls inert aria-busy="true">
-  <section class="ranking-toolbar" aria-label="城市排行与搜索"><div class="rank-heading"><h2><span data-rank-month>${budgetMonth} 月</span><span class="rank-city-word">城市</span>排行</h2><a data-issue-budget${state.budgetCurrency==='CNY'&&state.budget===6000 ? ' hidden' : ''} href="/?budget=6000&amp;budgetCurrency=CNY&amp;month=${budgetMonth}${budgetMonth===SEASONAL_VIEW.month?'&amp;season='+SEASONAL_VIEW.id:''}">${budgetMonth} 月 · ¥6,000 以内 <span aria-hidden="true">↗</span></a><a class="rain-compact" href="${rainPath}">降水日历 ↗</a></div><div class="rank-toolbar-actions"><form id="ranking-search-form" action="${url.pathname}" method="get" role="search"><label class="sr-only" for="rank-search">搜索城市或国家</label>${icon('search')}<input id="rank-search" name="q" type="search" autocomplete="off" placeholder="城市、国家" value="${esc(state.q)}"><kbd aria-hidden="true">/</kbd><button class="sr-only" type="submit">搜索</button></form><button type="button" class="rank-icon-button" id="open-command" aria-label="搜索城市或更改视角，快捷键 Command K" title="搜索与命令 · ⌘K">${icon('command')}</button><button type="button" class="rank-pill agent-launch" data-open-agent aria-controls="nomad-agent" aria-expanded="false" aria-label="打开选城助手">${icon('assistant')}<span>选城助手</span></button><button id="share-ranking" type="button" class="rank-icon-button" disabled aria-busy="true" aria-label="正在准备分享" title="正在准备分享">${icon('share')}</button><button id="toggle-map" type="button" class="rank-icon-button" aria-expanded="false" aria-controls="ranking-map-panel" aria-label="显示地图" title="显示地图">${icon('map')}</button></div></section>
+  <section class="ranking-toolbar" aria-label="城市排行与搜索"><div class="rank-heading"><h2><span data-rank-month>${budgetMonth} 月</span><span class="rank-city-word"> · </span>自由选城</h2><a data-issue-budget${state.budgetCurrency==='CNY'&&state.budget===6000 ? ' hidden' : ''} href="/?budget=6000&amp;budgetCurrency=CNY&amp;month=${budgetMonth}${budgetMonth===SEASONAL_VIEW.month?'&amp;season='+SEASONAL_VIEW.id:''}">${budgetMonth} 月 · ¥6,000 以内 <span aria-hidden="true">↗</span></a><a class="rain-compact" href="${rainPath}">降水日历 ↗</a></div><div class="rank-toolbar-actions"><form id="ranking-search-form" action="${url.pathname}" method="get" role="search"><label class="sr-only" for="rank-search">搜索城市或国家</label>${icon('search')}<input id="rank-search" name="q" type="search" autocomplete="off" placeholder="城市、国家" value="${esc(state.q)}"><kbd aria-hidden="true">/</kbd><button class="sr-only" type="submit">搜索</button></form><button type="button" class="rank-icon-button" id="open-command" aria-label="搜索城市或更改视角，快捷键 Command K" title="搜索与命令 · ⌘K">${icon('command')}</button><button type="button" class="rank-pill agent-launch" data-open-agent aria-controls="nomad-agent" aria-expanded="false" aria-label="打开选城助手">${icon('assistant')}<span>选城助手</span></button><button id="share-ranking" type="button" class="rank-icon-button" disabled aria-busy="true" aria-label="正在准备分享" title="正在准备分享">${icon('share')}</button><button id="toggle-map" type="button" class="rank-icon-button" aria-expanded="false" aria-controls="ranking-map-panel" aria-label="显示地图" title="显示地图">${icon('map')}</button></div></section>
   <div class="ranking-view-line"><span>按</span><button type="button" id="view-sort" data-open-weights class="rank-inline-button">${esc(viewLabel(state))}</button><span>排序</span><span class="view-separator" aria-hidden="true">·</span><p id="ranking-result-count" role="status" aria-live="polite">${ranked.length} 座城市</p><div class="rank-view-recovery"><button type="button" id="undo-ranking" class="rank-text-button" hidden>${icon('undo')}撤销</button><button type="button" id="reset-ranking" class="rank-text-button"${stateParams({...state,limit:40}).toString() ? '' : ' hidden'}>重置</button></div></div>
   <p class="rank-season-note" id="rank-season-note"${state.season === SEASONAL_VIEW.id ? '' : ' hidden'}>${esc(SEASONAL_VIEW.note)} <a href="${esc(SEASONAL_VIEW.methodology)}" target="_blank" rel="noopener noreferrer">本期依据 ↗</a></p><div class="rank-controls-line"><div class="rank-preset-viewport">${mobilePresets}<div class="preset-row" aria-label="预设视角">${presets.map(([key,p]) => `<button type="button" data-preset="${key}" class="preset-chip${selectedPreset(p) ? ' selected' : ''}" aria-pressed="${selectedPreset(p)}"${p.note ? ` title="${esc(p.note)}"` : ''}>${p.label}</button>`).join('')}</div></div><button type="button" id="entry-filters-toggle" class="rank-pill" aria-expanded="false" aria-controls="rank-filter-popover">入境条件</button><button type="button" id="toggle-filters" class="rank-pill" aria-expanded="false" aria-controls="rank-filter-popover">${icon('plus')}<span>筛选</span></button><button type="button" id="weights-toggle" data-open-weights class="rank-icon-button" aria-expanded="false" aria-controls="weights-dialog" aria-label="微调排名权重" title="微调权重">${icon('sliders')}</button></div>
   <div class="rank-results-toolbar"><div class="rank-quick-filters" aria-label="快捷筛选">${quickFilters(state).map(filter=>`<button type="button" class="rank-quick-chip${filter.selected?' selected':''}" data-quick-filter="${filter.key}" aria-pressed="${filter.selected}">${filter.label}${filter.detail?`<span>${filter.detail}</span>`:''}</button>`).join('')}</div><div class="rank-display-options">
@@ -172,6 +201,10 @@ export function rankingPageFromData(catalog, url) {
   <dialog id="rank-command" class="rank-command-dialog" aria-label="搜索城市与命令"><div class="rank-command-input">${icon('search')}<label class="sr-only" for="command-search">搜索城市或更改视角</label><input id="command-search" type="search" autocomplete="off" placeholder="城市、国家，或试试“签证”" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results"><button type="button" data-close-command class="rank-icon-button" aria-label="关闭命令面板">${icon('close')}</button></div><div id="command-results" role="listbox" aria-label="搜索结果与命令"></div><p id="command-result-status" class="sr-only" role="status" aria-live="polite"></p><div class="rank-command-footer"><span>↑ ↓ 选择 · Enter 确认</span><span>Esc 关闭</span></div></dialog>
   </div><div class="ranking-body"><div class="ranking-loading" aria-hidden="true"><span></span><span></span><span></span></div><section class="ranking-list-panel" aria-label="城市排行榜" data-empty="${!ranked.length}"><div class="ranking-columns" aria-hidden="true"><span>名次</span><span></span><span>城市 / 为什么好</span><span>月花费</span><span>安全 /10</span><span>${displayMonth(state)}月舒适度</span><span>网络 /10</span><span>推荐月份</span><span>大陆护照</span><span>${isDefault(state.weights) ? '综合分' : '自定义分'}</span><span></span></div><aside id="ranking-directory" aria-label="仅供查阅的城市">${directoryMatches(data,state)}</aside><div id="ranking-list">${renderRankingList(visible,state)}</div><div id="ranking-empty" class="ranking-empty"${ranked.length ? ' hidden' : ''}><h2>换一个条件，看看更多可能</h2><p>暂时没有符合全部条件的城市。先去掉一个筛选，或包含资料待补的城市。已核读暂勿前往提醒的城市不参与推荐。</p><button type="button" class="rank-pill rank-solid" data-reset-all data-ranking-wait-control disabled>清除条件并恢复默认</button></div><a id="show-more-cities" class="load-more" href="${url.pathname}?${esc(stateParams({...state,limit:Math.min(360,state.limit+40)}).toString())}"${ranked.length > state.limit ? '' : ' hidden'}>再显示 40 座城市</a><div class="rank-data-notes"><a href="/destinations/">浏览全部城市资料</a><a href="/about/">数据与口径</a><a href="${RECOMMENDATION_POLICY_URL}" target="_blank" rel="noopener noreferrer">推荐排除规则与来源 ↗</a><p class="ranking-footnote">有暂勿前往提醒或入境资料标为“目前不可达”的城市不参与排名。月花费为历史参考。推荐月份沿用原资料，均温取2023–2025年历史值。入境资料待复核，详见筛选与城市详情。</p></div></section>
   <dialog id="ranking-map-panel" class="map-panel" aria-label="按国家探索城市"><div class="map-heading"><strong>从国家，找到城市</strong><span id="map-count">正在加载地图</span><button type="button" data-close-map class="rank-icon-button" aria-label="关闭地图">${icon('close')}</button></div><div id="map-stage" class="map-stage" aria-busy="true"><div class="map-skeleton" role="status"><span>正在载入国家地图…</span></div></div><div class="map-controls"><span class="map-guidance"><span>悬停预览，点击国家进入</span><span>点选预览，从栏目按钮进入</span></span><button type="button" id="map-zoom-in" aria-label="放大地图">${icon('plus')}</button><button type="button" id="map-zoom-out" aria-label="缩小地图">${icon('minus')}</button><button type="button" id="map-reset" aria-label="复位地图">复位</button></div><div id="map-selection" class="map-selection"><strong>想去哪个国家？</strong><p>悬停地图预览城市，点击国家进入栏目。也可以从国家选择器开始。</p></div><span id="map-country-status" class="sr-only" role="status" aria-live="polite"></span><p class="map-attribution">Natural Earth · GeoNames <span>位置与温度均保留来源</span></p></dialog></div>
+  <section class="rank-example" aria-label="一月选城示例">
+    ${rainFeature(data)}
+    <a class="rank-issue-link" href="/?budget=6000&amp;budgetCurrency=CNY&amp;month=1">一月 · ¥6,000 以内 →</a>
+  </section>
   ${topicScenes}
   <noscript><p class="notice">当前显示服务端排行。开启 JavaScript 可调整排名与使用地图。城市详情与对比仍可直接访问。</p></noscript></div><script id="ranking-data" type="application/json">${JSON.stringify(packRankingData(data)).replace(/</g,'\\u003c')}</script>`;
   return { ranking:true, title:'数字游民城市指南与排行', description:'用人民币或美元筛选历史月花费，逐月看气候、对比两座城市，查入境条件与远程办公资料。',path:'/',active:'cities',indexable:!url.search,body };
