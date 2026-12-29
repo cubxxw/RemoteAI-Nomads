@@ -79,7 +79,7 @@ export function renderDomesticBlock(catalog) {
   const month = SEASONAL_VIEW.month;
   const lines = [DOMESTIC_START, '## 国内先看哪里', '', `以下是 ${SEASONAL_VIEW.month} 月的国内推荐。收录 ${group.total} 座城市，其中 ${group.scoredCount} 座有足够数据参与排名。`, '',
     `<table tabindex="0" aria-label="国内综合推荐">`,
-    `<thead><tr><th scope="col" width="260">城市月参考</th><th scope="col" width="490">${month}月舒适度 · 推荐月份</th></tr></thead>`, '<tbody>'];
+    `<thead><tr><th scope="col" width="220">城市月参考</th><th scope="col" width="530">${month}月舒适度 · 推荐月份</th></tr></thead>`, '<tbody>'];
   for (const [i, city] of group.cities.entries()) lines.push(`<tr><td>${i+1}. ${cityLink(city)}　 ${monthlyReference(city.budget,"CNY")}</td><td>${climateComfort(city.months[month-1])?.toFixed(1)??'—'} / 10<br>${recommendedMonths(city)}</td></tr>`);
   lines.push('</tbody>', '</table>', '', `[查看全部国内目的地 →](${group.url})`);
   if (group.other.length) {

@@ -143,7 +143,7 @@
 以下是 12 月的国内推荐。收录 14 座城市，其中 5 座有足够数据参与排名。
 
 <table tabindex="0" aria-label="国内综合推荐">
-<thead><tr><th scope="col" width="260">城市月参考</th><th scope="col" width="490">12月舒适度 · 推荐月份</th></tr></thead>
+<thead><tr><th scope="col" width="220">城市月参考</th><th scope="col" width="530">12月舒适度 · 推荐月份</th></tr></thead>
 <tbody>
 <tr><td>1. <a href="https://roamorrow.com/nomads/cities/shenzhen/?month=12">深圳</a>　 ≈¥7,215</td><td>10.0 / 10<br>1–3、10–12月</td></tr>
 <tr><td>2. <a href="https://roamorrow.com/nomads/cities/xiamen/?month=12">厦门</a>　 ≈¥5,211</td><td>9.5 / 10<br>1–3、11–12月</td></tr>
