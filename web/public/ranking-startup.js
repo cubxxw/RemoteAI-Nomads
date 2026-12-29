@@ -21,18 +21,18 @@
   }
   presentation.rankingIntro = compact ? 'compact' : 'expanded';
   if (presentation.rankingRestoring) {
-    // Recovery must not depend on app.js or any of its module imports loading.
+    // Recovery must not depend on the source or bundled entry loading.
     const revealFallback = () => {
       if (!presentation.rankingRestoring) return;
       delete presentation.rankingRestoring;
       const status = document.querySelector('[data-ranking-readiness]');
       if (status) {
         status.hidden = false;
-        status.textContent = '选城偏好暂未恢复，当前显示默认排行；刷新可重试。';
+        status.textContent = '选城偏好暂未恢复，当前显示默认排行。刷新可重试。';
       }
     };
     addEventListener('error', event => {
-      if (event.target?.tagName === 'SCRIPT' && /\/app\.js(?:[?#]|$)/.test(event.target.getAttribute('src') || '')) revealFallback();
+      if (event.target?.tagName === 'SCRIPT' && /\/(?:ranking-)?app\.js(?:[?#]|$)/.test(event.target.getAttribute('src') || '')) revealFallback();
     }, true);
     setTimeout(revealFallback, 8000);
   }
