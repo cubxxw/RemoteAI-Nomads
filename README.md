@@ -26,6 +26,12 @@ RemoteAI Nomads 收录 **350 城**<br>
 
 [12 月攻略](https://roamorrow.com/nomads/guides/december-chiang-mai-penang-xiamen/)　·　[逐城来源](guides/seasonal-2026-12.md)　·　[租房与工位](research/2026-12-29-workday.md)　·　[官网选城](https://roamorrow.com/nomads/)
 
+### [2027 年 1 月选城短片 · 三座城，三碗面](https://roamorrow.com/nomads/films/2027-01/)
+
+[![播放短片 · 六千元，一月去哪儿办公？（1:00）](web/public/films/2027-01/banner.webp)](https://roamorrow.com/nomads/films/2027-01/)
+
+[按城市看](https://roamorrow.com/nomads/films/2027-01/#chapters) · [直接播放 MP4](https://roamorrow.com/nomads/films/2027-01/tour.mp4) · [资料与照片署名](research/2026-12-29-january-film.md)
+
 ## 每月十城
 
 **12 月综合推荐**　先筛适合当月出发的城市，再按安全、花费、气候、游民氛围、网络和生活条件排序。[排序方法](web/docs/data-and-methods.md) · [看12月全部推荐](https://roamorrow.com/nomads/?month=12&season=2026-12)

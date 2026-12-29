@@ -928,3 +928,40 @@ html[data-ranking-layout="list"] .rank-photo .photo-placeholder small { display:
   .pick-alternatives strong { font-size:15px; }
   #ranking-root .pick-alternatives a { font-size:13px; }
 }
+
+/* The film follows the monthly recommendations. Keep it small above the filters. */
+.film-strip, .film-open, .film-dialog > div {display:flex;align-items:center;gap:16px}
+.film-strip {padding:12px 0;border-bottom:1px solid #d9d6cd}
+.film-open {min-width:0;flex:1;color:var(--green);text-decoration:none}
+.film-open strong, .film-open small {display:block;line-height:1.5}
+.film-open strong {font:700 20px/1.45 Georgia,"Songti SC",serif}
+.film-open small {font-size:13px;color:#645646}
+.film-still {position:relative;flex:0 0 104px;border-radius:7px;overflow:hidden}
+.film-still img {display:block;width:100%;height:auto;aspect-ratio:16/9}
+.film-still::after {content:"";position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:#113c32ed}
+.film-still::before {content:"";position:absolute;z-index:1;inset:0;margin:auto;border-left:12px solid #fff6dd;border-block:8px solid transparent;width:0;height:0;transform:translateX(2px)}
+.film-open:is(:hover,:focus-visible) strong {text-decoration:underline;text-underline-offset:4px}
+.film-question {margin-left:18px;font-size:16px}
+.film-notes {font-size:14px;padding-block:12px;white-space:nowrap}
+body:has(.film-dialog[open]) {overflow:hidden}
+#ranking-root .film-dialog {width:min(920px,94vw);max-width:none;max-height:94dvh;padding:0;border:0;border-radius:14px;background:#102b26;color:#fffaee;overscroll-behavior:contain}
+#ranking-root .film-dialog::backdrop {background:#061914ce}
+.film-dialog > div {justify-content:space-between;padding:6px 18px;min-height:54px;font-size:15px}
+#ranking-root .film-dialog a, #ranking-root .film-dialog button {color:#fff5d9;font:inherit;text-underline-offset:4px;padding:10px 0;background:none;border:0;cursor:pointer}
+.film-dialog video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;max-height:max(140px,calc(92dvh - 124px));object-fit:contain}
+@media (max-width:760px) {
+  .film-question {display:none}
+  .film-strip, .film-open {gap:10px}
+  .film-open strong {font-size:17px}
+  .film-open small {font-size:12px}
+  .film-still {flex-basis:clamp(68px,22vw,90px)}
+  .film-dialog > div {gap:8px;padding:4px 12px;font-size:13px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .film-dialog[open] {animation:film-in .18s ease-out}
+  @keyframes film-in {from {opacity:0;transform:translateY(6px)}}
+}
+
+#ranking-root .film-dialog button {min-width:44px;min-height:44px}
+#ranking-root .film-dialog :focus-visible {outline:2px solid #ffc962;outline-offset:1px}
+#ranking-root .film-dialog [role=status]:not(:empty) {display:block;padding:10px 18px;color:#fff5d9}
