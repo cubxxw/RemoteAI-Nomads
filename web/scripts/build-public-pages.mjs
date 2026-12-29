@@ -1,3 +1,4 @@
+import {films} from '../src/monthly-film.js';
 // Build an outage fallback exclusively from the reviewed public release database.
 // This script never opens development configuration, credentials, or live D1.
 import assert from 'node:assert/strict';
@@ -92,7 +93,7 @@ export async function buildPublicPages({
       ...cities.map(city => '/cities/' + encodeURIComponent(city.slug) + '/'),
       ...countries.map(country => '/countries/' + encodeURIComponent(country.id.toLowerCase()) + '/'),
       ...articles.map(article => '/' + (article.kind === 'comparison' ? 'compare' : 'guides') + '/' + encodeURIComponent(article.slug) + '/'),
-      ...articlePaths(),
+      ...articlePaths(), ...films.map(film => film.path),
       '/api/rankings', '/sitemap.xml',
     ])];
     assert.equal(new Set(paths).size, paths.length, 'Public path collision');

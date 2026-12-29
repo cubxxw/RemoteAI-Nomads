@@ -1,0 +1,26 @@
+.film-page {width:min(880px,calc(100vw - 36px));max-width:100%;margin:24px auto 60px;line-height:1.8;overflow-wrap:anywhere}
+.film-page header {display:block;position:static;background:none;border:0;padding:0}
+.film-page header span {font-size:14px;color:#70563b}
+.film-page h1 {margin:6px 0 12px;font:700 clamp(30px,5vw,54px)/1.2 Georgia,"Songti SC",serif}
+.film-page p {margin:8px 0 16px}
+#film-player, #chapters {scroll-margin-top:86px}
+#film-player video {display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:74dvh;border-radius:12px;background:#102b26}
+.film-page nav {display:flex;flex-wrap:wrap;gap:0 22px;margin:4px 0 14px}
+.film-page nav a, .film-page summary {padding-block:10px;font-size:14px;cursor:pointer}
+.film-page a {text-underline-offset:4px}
+#chapters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:24px}
+#chapters section {border-top:1px solid #b5bcb3;padding:16px 0;font-size:15px}
+#chapters h2 {font-size:19px;margin:0 0 8px}
+#chapters h2 a {display:inline-flex;gap:12px;align-items:center;min-height:44px}
+#chapters h2 span {font-size:14px;font-variant-numeric:tabular-nums}
+.film-page details {border-top:1px solid #c2c4bb}
+.film-page li {margin:8px 0}
+@media(max-width:800px){
+  .film-page {margin-top:16px}
+  #chapters {grid-template-columns:1fr;gap:8px}
+  #chapters section {padding:8px 0}
+}
+
+body:has(.film-page) #companion-launcher {display:none}
+.film-page {padding-bottom:env(safe-area-inset-bottom)}
+.film-page a:focus-visible {outline:2px solid currentColor;outline-offset:3px}

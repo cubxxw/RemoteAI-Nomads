@@ -1,0 +1,80 @@
+[
+  {
+    "id": "2027-01",
+    "published": "2026-12-29",
+    "title": "三座城，三碗面",
+    "question": "六千元，一月去哪儿办公？",
+    "duration": 60,
+    "summary": "一个人住一个月，每逢工作日，北京时间 20:00 开半小时视频会。清迈、岘港和厦门，哪座城更适合你？",
+    "budget": 6000,
+    "source": "research/2026-12-29-january-film.md",
+    "chapters": [
+      {
+        "at": 7,
+        "slug": "chiang-mai",
+        "place": "泰国 · 清迈",
+        "headline": "怕雨，选清迈",
+        "cost": 5679,
+        "description": "一月均温 22.3°C。三个一月合计 93 天，只有 2 天降水达到 1 毫米。逛完帕辛寺，点碗泰北咖喱面，先尝脆面再拌软面。",
+        "work": "北京晚八点是当地晚七点。RealSpace 日票 300 泰铢，已入场可用到午夜。先问通话间能否预约。"
+      },
+      {
+        "at": 23.7,
+        "slug": "da-nang",
+        "place": "越南 · 岘港",
+        "headline": "想靠海，先看散会时间",
+        "cost": 5278,
+        "description": "月费参考比清迈少约 400 元，同期 93 天却有 56 个雨天。住近工位能少淋雨。沿江看龙桥，试试少汤的广南面，掰点米饼拌着吃。",
+        "work": "当地 19:00 开会，Enosta 一号店 18:30 已关门。Space A 日票 250,000 越南盾，20:00 关门。半小时的会结束后，还剩半小时。"
+      },
+      {
+        "at": 41.5667,
+        "slug": "xiamen",
+        "place": "中国 · 厦门",
+        "headline": "留在国内，先问房间怎么取暖",
+        "cost": 5211,
+        "description": "一月均温约 14.5°C，比清迈低近 8°C。给鼓浪屿留半天步行时间。点一碗沙茶面，喜欢海鲜可以加虾或蛤蜊。",
+        "work": "不用换算时差。若要在住处开视频会，订长租前先确认取暖设备和电费，试住时在晚上八点测一次通话。"
+      }
+    ],
+    "notes": "月费是历史参考，房型与包含项不同，按 2026 年 12 月 11 日欧洲央行汇率折算。天气取 2023–2025 年一月的网格估算，日降水达到 1 毫米计为雨天。工位时段在 12 月 29 日查阅，按普通工作日且已办入场计算，余位和通话条件需另问。入境与远程工作许可请分别核实。",
+    "credits": [
+      [
+        "帕辛寺",
+        "Nawit science",
+        "by-sa/4.0",
+        "https://commons.wikimedia.org/wiki/File:0020-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg"
+      ],
+      [
+        "泰北咖喱面",
+        "Chainwit.",
+        "by-sa/4.0",
+        "https://commons.wikimedia.org/wiki/File:Khao_Soi_Northern_Thai_food_%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2_%E0%B8%9C%E0%B8%B1%E0%B8%81%E0%B8%94%E0%B8%AD%E0%B8%87.jpg"
+      ],
+      [
+        "岘港龙桥",
+        "Somerset999",
+        "by-sa/4.0",
+        "https://commons.wikimedia.org/wiki/File:Dragon_Bridge%2C_Da_Nang_during_day_-_20230819_%28cropped%29.jpg"
+      ],
+      [
+        "广南面",
+        "Christopher Crouzet",
+        "by-sa/4.0",
+        "https://commons.wikimedia.org/wiki/File:M%C3%AC_Qu%E1%BA%A3ng,_Da_Nang,_Vietnam.jpg"
+      ],
+      [
+        "鼓浪屿",
+        "-森屿-",
+        "by/2.5",
+        "https://commons.wikimedia.org/wiki/File:2018%E5%B9%B4%E7%9A%84%E9%BC%93%E6%B5%AA%E5%B1%BF.jpg"
+      ],
+      [
+        "沙茶面",
+        "Jpatokal",
+        "by-sa/4.0",
+        "https://commons.wikimedia.org/wiki/File:Mr_Lin_seafood_shachamian.jpg"
+      ]
+    ]
+  }
+]

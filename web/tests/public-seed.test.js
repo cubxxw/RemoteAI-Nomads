@@ -9,6 +9,7 @@ import { gzipSync, gunzipSync } from 'node:zlib';
 import { bootstrapPublic, EMPTY_TABLES, PUBLIC_TABLES, publicSeedSql, publicSha256, validatePublicDatabase, validatePublicSeed } from '../scripts/bootstrap-public.mjs';
 import { buildPublicPages } from '../scripts/build-public-pages.mjs';
 import {publishedArticles} from '../src/article-catalog.js';
+import {films} from '../src/monthly-film.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const seedPath = join(root, 'data/public-catalog.json.gz');
@@ -55,8 +56,8 @@ test('a fresh offline bootstrap rebuilds the public database and every fallback 
   const seedPaths=new Set(editorialTable.rows.map(row=>'/' +(row[kindColumn]==='comparison'?'compare':'guides')+'/'+row[slugColumn]+'/'));
   const additionalGuides=standaloneGuides.filter(article=>!seedPaths.has(article.path));
   assert.equal(pages.paths.filter(path=>path==='/guides/first-month/').length,1,'Expanded first-month replaces its seeded path without duplication');
-  assert.equal(pages.file_count, 11 + seed.publication.rows.cities + seed.publication.rows.countries + seed.publication.rows.editorial_pages + additionalGuides.length);
-  assert.equal(pages.paths.length, 10 + seed.publication.rows.cities + seed.publication.rows.countries + seed.publication.rows.editorial_pages + additionalGuides.length);
+  assert.equal(pages.file_count, 11 + seed.publication.rows.cities + seed.publication.rows.countries + seed.publication.rows.editorial_pages + additionalGuides.length + films.length);
+  assert.equal(pages.paths.length, 10 + seed.publication.rows.cities + seed.publication.rows.countries + seed.publication.rows.editorial_pages + additionalGuides.length + films.length);
   assert.equal(pages.all_responses_status, 200);
   assert.equal(pages.private_notes_exported, 0);
   assert.equal(pages.origin, 'https://demo.example.org');

@@ -36,7 +36,7 @@ export function searchForm(f={},compact=false){return `<form action="/cities/" m
 // browser start fetching its static dependencies during the first HTML pass.
 // Keep the assistant, share renderer and other on-demand code off this list.
 const rankingHints = [
-  'workday-ui', 'workday', 'site-path', 'rank-ui', 'rank-controls', 'rank-map',
+  'workday-ui', 'workday', 'site-path', 'rank-ui', 'film-ui', 'rank-controls', 'rank-map',
   'trip-state', 'ranking', 'places', 'ranking-seasons', 'budget-currency',
   'country-search', 'recommendation-policy', 'traveler-budget', 'country-map',
   'climate-provenance', 'share-ui', 'share-model', 'share-content', 'icons',

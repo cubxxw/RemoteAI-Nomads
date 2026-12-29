@@ -1,3 +1,4 @@
+import './film-ui.js';
 import {openShare} from './share-ui.js';
 import {initRankingPresentation} from './ranking-presentation.js';
 import {installRankingSeasons,renderSeasonSummary} from './ranking-seasons.js';

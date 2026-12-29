@@ -1,3 +1,4 @@
+import {featuredFilm as film} from '../src/monthly-film.js';
 import {monthlyPicks} from '../src/monthly-picks.js';
 import {climateStrip} from './readme-climate.mjs';
 import {RANKING_FX, monthlyReference} from '../public/modules/budget-currency.js';
@@ -169,6 +170,12 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     entries.join('\n\n'),
     '',
     `[${month} 月攻略](${guideUrl})　·　[逐城来源](guides/seasonal-${edition.month}.md)　·　[租房与工位](research/2026-12-29-workday.md)　·　[官网选城](${siteOrigin}/)`,
+    '',
+    `### [${film.label}选城短片 · ${film.title}](${siteOrigin}${film.path})`,
+    '',
+    `[![播放短片 · ${film.question}（${film.length}）](web/public${film.path}banner.webp)](${siteOrigin}${film.path})`,
+    '',
+    `[按城市看](${siteOrigin}${film.path}#chapters) · [直接播放 MP4](${siteOrigin}${film.path}tour.mp4) · [资料与照片署名](${film.source})`,
     '',
     '## 每月十城',
     '',
