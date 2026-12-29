@@ -41,7 +41,16 @@ test('main table keeps ten narrow rows with five fields, concise factual reasons
  assert.ok(block.includes(`${SEASONAL_VIEW.month}月舒适度`));assert.ok(!block.includes('10月均温'));
  assert.ok(block.includes(`https://roamorrow.com/nomads/?month=${SEASONAL_VIEW.month}&season=${SEASONAL_VIEW.id}`));
  assert.ok(block.includes(`https://roamorrow.com/nomads/guides/${SEASONAL_VIEW.guideSlug}/`));
- for(const row of rows){assert.match(row, /<a href="[^"]+">[^<]+<\/a>.*<strong>≈¥[0-9,]+<\/strong><br>≈\$[0-9,]+<\/td><td>[0-9.]+ \/ 10 · [^<]+<br>/);const reason=row.split('</td><td>')[1].split('<br>').slice(1).join(' ').replace('</td></tr>','');assert.ok([...reason].length<=25);assert.ok(reason.length);}
+ const cities=seasonalTopTen(catalog,editorial,edition);
+ for(const [index,row] of rows.entries()){
+  assert.ok(row.startsWith('<tr><td>'+String(index+1).padStart(2,'0')+'　'));
+  assert.match(row, /<br><a href="[^"]+">[^<]+<\/a><br><strong>≈¥[0-9,]+<\/strong><br>≈\$[0-9,]+<\/td><td>-?\d+°C · [0-9.]+ 分<br>[^<]+<br>/);
+  const [weather,entry,...lines]=row.split('</td><td>')[1].replace('</td></tr>','').split('<br>');
+  const reason=cities[index].reason;
+  assert.ok(entry && lines.length && lines.every(Boolean));
+  assert.ok([...reason].length<=25);
+  assert.equal([weather.split(' · ')[0],...lines].join('，'),reason);
+ }
  assertReaderCopy(block);
  const changed=clone(catalog),first=seasonalTopTen(catalog,editorial,edition)[0].slug;
  changed.find(c=>c.slug===first).name='<img onerror=alert(1)>';

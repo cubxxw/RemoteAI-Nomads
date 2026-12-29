@@ -115,18 +115,18 @@
 大陆普通护照的入境标签只供初筛，停留期限和工作许可请[分开查](guides/entry-and-work.md)。
 
 <table aria-label="2026年12月十城推荐">
-<thead><tr><th scope="col">月参考</th><th scope="col">12月舒适度 · 大陆护照 · 订房提醒</th></tr></thead>
+<thead><tr><th scope="col">月花费</th><th scope="col">12月舒适度与提醒</th></tr></thead>
 <tbody>
-<tr><td>1. <a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a> 🇹🇭<br><strong>≈¥5,679</strong><br>≈$850</td><td>9.9 / 10 · 免签<br>24°C，Baannoi<br>旺季押一付一</td></tr>
-<tr><td>2. <a href="https://roamorrow.com/nomads/cities/baguio/?month=12">碧瑶</a> 🇵🇭<br><strong>≈¥4,543</strong><br>≈$680</td><td>9.4 / 10 · 免签<br>19°C，14日免签限两座指定机场</td></tr>
-<tr><td>3. <a href="https://roamorrow.com/nomads/cities/bangalore/?month=12">班加罗尔</a> 🇮🇳<br><strong>≈¥3,541</strong><br>≈$530</td><td>10.0 / 10 · 需签证<br>21°C，这家 WeWork 周六16时关门</td></tr>
-<tr><td>4. <a href="https://roamorrow.com/nomads/cities/bangkok/?month=12">曼谷</a> 🇹🇭<br><strong>≈¥6,948</strong><br>≈$1,040</td><td>9.2 / 10 · 免签<br>27°C，每次入境都要重填TDAC</td></tr>
-<tr><td>5. <a href="https://roamorrow.com/nomads/cities/da-lat/?month=12">大叻</a> 🇻🇳<br><strong>≈¥4,877</strong><br>≈$730</td><td>9.6 / 10 · 电子签<br>17°C，电子签最长90天，核对入境次数</td></tr>
-<tr><td>6. <a href="https://roamorrow.com/nomads/cities/kathmandu/?month=12">加德满都</a> 🇳🇵<br><strong>≈¥3,006</strong><br>≈$450</td><td>7.8 / 10 · 落地签<br>12°C，旅游签免签证费，禁止就业</td></tr>
-<tr><td>7. <a href="https://roamorrow.com/nomads/cities/penang/?month=12">槟城</a> 🇲🇾<br><strong>≈¥6,280</strong><br>≈$940</td><td>8.0 / 10 · 免签<br>28°C，Settlements<br>日票9至17时</td></tr>
-<tr><td>8. <a href="https://roamorrow.com/nomads/cities/chiang-rai/?month=12">清莱</a> 🇹🇭<br><strong>≈¥5,211</strong><br>≈$780</td><td>10.0 / 10 · 免签<br>23°C，短访每180日累计最多90日</td></tr>
-<tr><td>9. <a href="https://roamorrow.com/nomads/cities/shenzhen/?month=12">深圳</a> 🇨🇳<br><strong>≈¥7,215</strong><br>≈$1,080</td><td>10.0 / 10 · 境内<br>18°C，机场站往红岭南末班00:02</td></tr>
-<tr><td>10. <a href="https://roamorrow.com/nomads/cities/muscat/?month=12">马斯喀特</a> 🇴🇲<br><strong>≈¥8,952</strong><br>≈$1,340</td><td>10.0 / 10 · 免签<br>24°C，旅游免签14日，不可延期</td></tr>
+<tr><td>01　🇹🇭<br><a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a><br><strong>≈¥5,679</strong><br>≈$850</td><td>24°C · 9.9 分<br>免签<br>Baannoi<br>旺季押一付一</td></tr>
+<tr><td>02　🇵🇭<br><a href="https://roamorrow.com/nomads/cities/baguio/?month=12">碧瑶</a><br><strong>≈¥4,543</strong><br>≈$680</td><td>19°C · 9.4 分<br>免签<br>14日免签<br>限两座指定机场</td></tr>
+<tr><td>03　🇮🇳<br><a href="https://roamorrow.com/nomads/cities/bangalore/?month=12">班加罗尔</a><br><strong>≈¥3,541</strong><br>≈$530</td><td>21°C · 10.0 分<br>需签证<br>这家 WeWork<br>周六16时关门</td></tr>
+<tr><td>04　🇹🇭<br><a href="https://roamorrow.com/nomads/cities/bangkok/?month=12">曼谷</a><br><strong>≈¥6,948</strong><br>≈$1,040</td><td>27°C · 9.2 分<br>免签<br>每次入境<br>都要重填TDAC</td></tr>
+<tr><td>05　🇻🇳<br><a href="https://roamorrow.com/nomads/cities/da-lat/?month=12">大叻</a><br><strong>≈¥4,877</strong><br>≈$730</td><td>17°C · 9.6 分<br>电子签<br>最长90天<br>核对入境次数</td></tr>
+<tr><td>06　🇳🇵<br><a href="https://roamorrow.com/nomads/cities/kathmandu/?month=12">加德满都</a><br><strong>≈¥3,006</strong><br>≈$450</td><td>12°C · 7.8 分<br>落地签<br>旅游签免签证费<br>禁止就业</td></tr>
+<tr><td>07　🇲🇾<br><a href="https://roamorrow.com/nomads/cities/penang/?month=12">槟城</a><br><strong>≈¥6,280</strong><br>≈$940</td><td>28°C · 8.0 分<br>免签<br>Settlements<br>日票9至17时</td></tr>
+<tr><td>08　🇹🇭<br><a href="https://roamorrow.com/nomads/cities/chiang-rai/?month=12">清莱</a><br><strong>≈¥5,211</strong><br>≈$780</td><td>23°C · 10.0 分<br>免签<br>短访每180日<br>累计最多90日</td></tr>
+<tr><td>09　🇨🇳<br><a href="https://roamorrow.com/nomads/cities/shenzhen/?month=12">深圳</a><br><strong>≈¥7,215</strong><br>≈$1,080</td><td>18°C · 10.0 分<br>境内<br>机场站往红岭南<br>末班00:02</td></tr>
+<tr><td>10　🇴🇲<br><a href="https://roamorrow.com/nomads/cities/muscat/?month=12">马斯喀特</a><br><strong>≈¥8,952</strong><br>≈$1,340</td><td>24°C · 10.0 分<br>免签<br>旅游免签14日<br>不可延期</td></tr>
 </tbody>
 </table>
 

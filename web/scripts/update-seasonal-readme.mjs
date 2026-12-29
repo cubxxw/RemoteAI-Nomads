@@ -150,7 +150,7 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     return `[对比${a.name}与${b.name}](${siteOrigin}/compare/${key}/?month=${month})`;
   }));
   const rankingUrl=`${siteOrigin}/?${stateParams(editionState())}`;
-  // Two stacked lines keep the five facts together on a phone.
+  // Give rank, name and each currency their own lines on narrow screens.
   const lines = [
     START,
     '## 每月十城',
@@ -178,15 +178,19 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     '大陆普通护照的入境标签只供初筛，停留期限和工作许可请[分开查](guides/entry-and-work.md)。',
     '',
     `<table aria-label="${year}年${month}月十城推荐">`,
-    `<thead><tr><th scope="col">月参考</th><th scope="col">${month}月舒适度 · 大陆护照 · 订房提醒</th></tr></thead>`,
+    `<thead><tr><th scope="col">月花费</th><th scope="col">${month}月舒适度与提醒</th></tr></thead>`,
     '<tbody>',
   ];
   for (const [i,city] of cities.entries()) {
     const link = `<a href="${siteOrigin}/cities/${city.slug}/?month=${month}">${esc(city.name.replace(/（[^）]*）/g,''))}</a>`;
     const amount = monthlyReference(city.budget,'CNY');
     const comfort = climateComfort(city.months[month-1]).toFixed(1);
-    const note=esc(city.reason).replace(/^(.*?°C，[A-Za-z]{6,}) /,'$1<br>');
-    lines.push(`<tr><td>${i+1}. ${link} ${flag(city.countryCode)}<br><strong>${amount}</strong><br>≈${cost(city)}</td><td>${comfort} / 10 · ${visaLabels[city.visa.code]}<br>${note}</td></tr>`);
+    const temp = temperature(city);
+    const clauses = city.reason.split('，');
+    if (clauses.length > 1 && clauses[0] === temp) clauses.shift();
+    const note = clauses.map(esc).join('<br>');
+    const position = String(i+1).padStart(2,'0');
+    lines.push(`<tr><td>${position}　${flag(city.countryCode)}<br>${link}<br><strong>${amount}</strong><br>≈${cost(city)}</td><td>${temp} · ${comfort} 分<br>${visaLabels[city.visa.code]}<br>${note}</td></tr>`);
   }
   lines.push('</tbody>','</table>','','</details>',END);
   const block=lines.join('\n');assertReaderCopy(block);return block;
