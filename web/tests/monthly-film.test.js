@@ -58,6 +58,9 @@ test('permanent film URLs serve standalone players, captions and fixed city mont
     for(const file of ['tour.mp4','zh.vtt','poster.webp']) assert.ok(html.includes('/nomads'+film.path+file));
     assert.ok(html.includes('rel="canonical" href="'+origin+film.path+'"'));
     assert.match(html,/"@type":"VideoObject"/);
+    assert.ok(html.includes('property="og:image" content="'+origin+film.path+'poster.webp"'));
+    assert.ok(html.includes('property="og:image:width" content="1440"'));
+    assert.ok(html.includes('property="og:image:height" content="810"'));
     for(const c of film.chapters){
       assert.ok(html.includes('data-chapter="'+c.at+'"'));
       assert.ok(html.includes('href="/nomads/cities/'+c.slug+'/?month='+film.month+'" data-fixed-month'));

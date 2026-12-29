@@ -25,7 +25,7 @@
 ## 做成能随时打开的一分钟
 
 1. 先录旁白再定镜头，尽量每句表达一件事。默认 16:9、30 帧、约 60 秒。导出 1080p 母版并保留可编辑工程。手机宽度检查字幕，静音也要看懂三座城的取舍。
-2. 发布到 `web/public/films/YYYY-MM/`。网页使用 H.264、AAC、前置 moov 的 `tour.mp4`，控制在 4.4 MB 内。附 `zh.vtt`、16:9 的 `poster.webp` 和 `thumb.webp`、横幅 `banner.webp`。首页缩略图小于 20 KB。仓库只放成品和来源记录。
+2. 发布到 `web/public/films/YYYY-MM/`。网页使用 H.264、AAC、前置 moov 的 `tour.mp4`，控制在 4.4 MB 内。附 `zh.vtt`、1440×810 的分享海报 `poster.webp` 和 16:9 的 `thumb.webp`、横幅 `banner.webp`。首页缩略图小于 20 KB。仓库只放成品和来源记录。
 3. 在 `web/data/monthly-films.json` 的第一项登记已完成的新片。按实际剪辑点填写章节秒数，逐项写明城市路径、选城理由、限制、摄影者与原页。旧片的月费保留当时口径。带月份直达城市，避免读者已有的筛选改写链接。
 4. 在 web 目录运行 `npm run data:pages`、`npm run seasonal:readme`、`npm run seasonal:readme -- --check`、`npm run seo:check` 和 `npm run check`。新片会出现在月度推荐之后、十城表之前，并进入网站地图。
 5. 逐一点击 GitHub 封面、官网播放、分段看、字幕和来源。检查手机和桌面，播放前不下载视频，关闭后停止声音并保留筛选，键盘可退出。弱网或禁用脚本时仍能从独立播放页打开 MP4、阅读图文。发布后复查域名、分段请求、片头片尾、三个跳转点和历史页。

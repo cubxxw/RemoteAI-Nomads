@@ -56,7 +56,7 @@ export function filmPage(id, env) {
   const credits=f.credits.map(([label,by,license,url])=>
     `<li>${external(url,label)} · ${esc(by)} · ${external('https://creativecommons.org/licenses/'+license+'/','CC '+license.replace('/',' ').toUpperCase())}</li>`).join('');
   const archive=films.filter(issue=>issue.id!==id).map(issue=>`<a href="${issue.path}">${issue.label} · ${esc(issue.title)}</a>`).join('　');
-  return {title,description,path,image,indexable:true,ogType:'video.other',
+  return {title,description,path,image,imageWidth:1440,imageHeight:810,indexable:true,ogType:'video.other',
     jsonld:{'@context':'https://schema.org','@type':'VideoObject',name:title,description,thumbnailUrl:image,
       contentUrl:publicURL(path+'tour.mp4',env),uploadDate:f.published,duration:'PT'+f.duration+'S',inLanguage:'zh-CN'},
     body:`<link rel="stylesheet" href="/film.css"><article class="film-page">
