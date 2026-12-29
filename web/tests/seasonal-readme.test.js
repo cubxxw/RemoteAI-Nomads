@@ -44,8 +44,8 @@ test('main table keeps ten narrow rows with five fields, concise factual reasons
  const cities=seasonalTopTen(catalog,editorial,edition);
  for(const [index,row] of rows.entries()){
   assert.ok(row.startsWith('<tr><td>'+(index+1)+'&nbsp;'));
-  assert.match(row, /<a href="[^"]+">[^<]+<\/a><br><strong>≈¥[0-9,]+<\/strong> ≈\$[0-9,]+<\/td>/);
-  const [,fit,temp,entry,note]=row.match(/<td><strong>([^<]+)<\/strong><br>(-?\d+°C) · [0-9.]+分\s+(\S+)<br>([^<]+)<\/td><\/tr>/);
+  const [,entry]=row.match(/<a href="[^"]+">[^<]+<\/a><br>([^<]+)<br><strong>≈¥[0-9,]+<\/strong> ≈\$[0-9,]+<\/td>/);
+  const [,fit,temp,note]=row.match(/<td><strong>([^<]+)<\/strong><br>(-?\d+°C) · [0-9.]+分<br>([^<]+)<\/td><\/tr>/);
   const reason=cities[index].reason;
   assert.equal(fit,editorial.cities.find(c=>c.slug===cities[index].slug).fit);
   assert.ok(entry && note);
@@ -214,6 +214,8 @@ test('the issue leads the README and homepage with the same dated, actionable re
   assert.ok(intro.includes('https://roamorrow.com/nomads'+c.path));
   assert.ok(hero.includes('href="'+c.path+'" data-fixed-month'));
  }
+ const compact=rankingPageFromData(catalog,new URL('https://roamorrow.com/?month=1')).body.split('class="month-choices"')[1].split('</details>')[0];
+ for(const c of issue.picks)assert.ok(compact.includes(c.advice) && compact.includes(c.path),c.slug);
  const table=hero.split('<ol>')[1].split('</ol>')[0];
  assert.deepEqual([...table.matchAll(/href="\/cities\/([a-z-]+)\//g)].map(m=>m[1]),issue.top.map(c=>c.slug));
  for(const c of issue.top){

@@ -153,19 +153,20 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
   const rankingUrl=`${siteOrigin}/?${stateParams(editionState())}`;
   const issue=monthlyPicks(catalog,editorial);
   const entries = issue.picks.map((c,index)=>{
-    const label=c.domestic?'国内备选':index===0?'综合首选':'第 '+(index+1)+' 名';
+    const label=c.domestic?'国内':index===0?'首选':'0'+(index+1);
     const reason=c.advice || '查看当地气候、历史开销和入境条件。';
-    return `- **${label} · [${esc(c.name)}](${siteOrigin}${c.path})**　${c.cost}　${c.temperature}　${c.rain}\n  <br>**${esc(c.fit||'出发建议')}**　${esc(reason)}`;
+    const rain=c.rain.replace(' mm','&nbsp;mm');
+    return `**${label} · [${esc(c.name)}](${siteOrigin}${c.path})**　${c.cost} · ${c.temperature} · ${rain}<br>\n**${esc(c.fit||'出发建议')}**　${esc(reason)}`;
   });
   const lines = [
     START,
-    `## ${year} 年 ${month} 月，数字游民去哪住？`,
+    `## ${year} 年 ${month} 月去哪住？`,
     '',
-    `收录 **${catalog.length} 座城市**，[本月推荐 ${issue.count} 座](${rankingUrl})，其中 [${issue.withinBudget} 座的历史月花费在 ¥6,000 内](${siteOrigin}${issue.budget})。[只看国内六千元以内](${siteOrigin}${issue.domestic})。`,
+    `RemoteAI Nomads 收录 **${catalog.length} 城**，[本月推荐 ${issue.count} 座](${rankingUrl})，其中 [${issue.withinBudget} 座在 ¥6,000 内](${siteOrigin}${issue.budget})。[同预算看国内](${siteOrigin}${issue.domestic})`,
     '',
-    '**综合前三与国内备选**　每城列出月花费、月均温和月降水量。天气取 2023–2025 年同期平均。',
+    '**综合前三与国内备选**　历史月花费、月均温、月降水量。天气取 2023–2025 年同期平均。',
     '',
-    ...entries,
+    entries.join('\n\n'),
     '',
     `[读${month}月旅居指南](${guideUrl})　·　[逐城资料与出处](guides/seasonal-${edition.month}.md)　·　[清迈租房和日票](research/2026-12-29-workday.md)　·　[按条件选城](${siteOrigin}/)`,
     '',
@@ -176,7 +177,7 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     '舒适度满分 10 分。入境标签按中国大陆普通护照，免签不等于可以工作。[查停留和工作许可](guides/entry-and-work.md)',
     '',
     `<table aria-label="${year}年${month}月十城推荐">`,
-    `<thead><tr><th scope="col" width="285">城市与历史月花费</th><th scope="col" width="505">${month}月舒适度 · 推荐理由与限制</th></tr></thead>`,
+    `<thead><tr><th scope="col" width="318">城市与月费</th><th scope="col" width="472">${month}月舒适度与建议</th></tr></thead>`,
     '<tbody>',
   ];
   for (const [i,city] of cities.entries()) {
@@ -190,7 +191,7 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     const position = i+1;
     const fit=issue.top[i].fit;
     const label=fit?`<strong>${esc(fit)}</strong><br>`:'';
-    lines.push(`<tr><td>${position}&nbsp;${link}<br><strong>${amount}</strong> ≈${cost(city)}</td><td>${label}${temp} · ${comfort}分　${flag(city.countryCode)}${visaLabels[city.visa.code]}<br>${note}</td></tr>`);
+    lines.push(`<tr><td>${position}&nbsp;${link}<br>${flag(city.countryCode)}${visaLabels[city.visa.code]}<br><strong>${amount}</strong> ≈${cost(city)}</td><td>${label}${temp} · ${comfort}分<br>${note}</td></tr>`);
   }
   lines.push('</tbody>','</table>','',
     `${edition.updated_at} 补查十城的出行或办公条件。历史月花费的房型和包含项不统一，按 [${RANKING_FX.date} 欧洲央行汇率](${RANKING_FX.source})换算。网络评分来自历史资料，订房前还要在房间里试网。`,'',
@@ -234,7 +235,7 @@ export async function generateSeasonalReadme({
   const updated=replaceSeasonalBlocks(original,table,changes,[
     {start:'<!-- reading:start -->',end:'<!-- reading:end -->',block:[
       '<!-- reading:start -->',
-      `**[${SEASONAL_VIEW.month} 月十城](#每月十城)　[国内推荐](#国内先看哪里)　[按需求选](#按你在意的选)　[攻略与工具](#出发前用得上的工具)**`,
+      `**[${SEASONAL_VIEW.month} 月十城](#每月十城)　[国内](#国内先看哪里)　[按需求选](#按你在意的选)　[工具](#出发前用得上的工具)**`,
       '<!-- reading:end -->',
     ].join('\n')},
     {start:JANUARY_START,end:JANUARY_END,block:januaryExample(catalog)},

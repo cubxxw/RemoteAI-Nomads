@@ -133,10 +133,11 @@ function rankingIntro(compact, catalog) {
     <strong>${esc(c.name)}</strong><span>${esc(c.fit||c.temperature)}</span><b>${c.cost}</b>
     <small>${esc(c.advice||c.warning||c.temperature)}</small>
   </a></li>`).join('');
+  const local = picks.find(c=>c.domestic);
   const details = top.map((c,i) => `<li>
     <div><span>${i+1}.</span> ${cityLink(c)} <b>${c.cost}</b></div>
     <div>${c.temperature} · ${c.rain}</div>
-    <div>${c.fit?`<strong>${esc(c.fit)}</strong>　`:''}${c.advice && i>=3 ? esc(c.advice)+' ' : ''}${esc(c.warning||'')}</div>
+    <div>${c.fit?`<strong>${esc(c.fit)}</strong>　`:''}${c.advice ? esc(c.advice)+' ' : ''}${esc(c.warning||'')}</div>
   </li>`).join('');
   return `<section class="rank-hero" data-hero data-compact="${compact}" aria-labelledby="rank-hero-title">
     <div class="rank-cover"><div class="rank-hero-scene">${sceneFigure('work-by-the-lake', {className:'rank-hero-figure', sizes:'(max-width:900px) 100vw, 650px', priority:true})}</div>
@@ -154,6 +155,7 @@ function rankingIntro(compact, catalog) {
     <details class="month-choices"><summary>${month} 月${top.length===10?'十城':'城市'}推荐与提醒</summary>
       <p>这里按本期综合分排序。下方「自由选城」可以在全部城市里另选。金额为历史月花费，气温和月降水取 2023–2025 年同期平均。</p>
       <ol>${details}</ol>
+      ${local?`<p>国内六千元以内　${cityLink(local)} ${local.cost}　${esc(local.advice)}</p>`:''}
       <p>入境按中国大陆普通护照，另查工作许可。<a href="${methodology}">逐城核对记录</a> · <a href="/about/">评分和价格来源</a></p>
     </details>
     <nav aria-label="本期选城">

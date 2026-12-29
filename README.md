@@ -1,24 +1,27 @@
-# RemoteAI Nomads · 数字游民选城指南
+# 数字游民选城指南
 
 <!-- reading:start -->
-**[12 月十城](#每月十城)　[国内推荐](#国内先看哪里)　[按需求选](#按你在意的选)　[攻略与工具](#出发前用得上的工具)**
+**[12 月十城](#每月十城)　[国内](#国内先看哪里)　[按需求选](#按你在意的选)　[工具](#出发前用得上的工具)**
 <!-- reading:end -->
 
 <!-- seasonal:table:start -->
-## 2026 年 12 月，数字游民去哪住？
+## 2026 年 12 月去哪住？
 
-收录 **350 座城市**，[本月推荐 77 座](https://roamorrow.com/nomads/?month=12&season=2026-12)，其中 [25 座的历史月花费在 ¥6,000 内](https://roamorrow.com/nomads/?month=12&season=2026-12&budget=6000&budgetCurrency=CNY)。[只看国内六千元以内](https://roamorrow.com/nomads/?month=12&season=2026-12&budget=6000&budgetCurrency=CNY&country=CN)。
+RemoteAI Nomads 收录 **350 城**，[本月推荐 77 座](https://roamorrow.com/nomads/?month=12&season=2026-12)，其中 [25 座在 ¥6,000 内](https://roamorrow.com/nomads/?month=12&season=2026-12&budget=6000&budgetCurrency=CNY)。[同预算看国内](https://roamorrow.com/nomads/?month=12&season=2026-12&budget=6000&budgetCurrency=CNY&country=CN)
 
-**综合前三与国内备选**　每城列出月花费、月均温和月降水量。天气取 2023–2025 年同期平均。
+**综合前三与国内备选**　历史月花费、月均温、月降水量。天气取 2023–2025 年同期平均。
 
-- **综合首选 · [清迈](https://roamorrow.com/nomads/cities/chiang-mai/?month=12)**　≈¥5,679　23.6°C　3.4 mm
-  <br>**想避寒，晚间常开会**　暖和少雨，白天适合逛古城。晚间有会，RealSpace 的日票能用到午夜。
-- **第 2 名 · [碧瑶](https://roamorrow.com/nomads/cities/baguio/?month=12)**　≈¥4,543　18.9°C　155.1 mm
-  <br>**怕热，打算短住**　比清迈凉，但雨多。走 14 日免签仅限两座指定机场。
-- **第 3 名 · [班加罗尔](https://roamorrow.com/nomads/cities/bangalore/?month=12)**　≈¥3,541　21.4°C　39.6 mm
-  <br>**预算紧，周中坐班**　需办签证。Infinix Palladium 周中开到晚八点。
-- **国内备选 · [厦门](https://roamorrow.com/nomads/cities/xiamen/?month=12)**　≈¥5,211　16.6°C　14.6 mm
-  <br>**国内 · 六千元内**　不出境也能住海边。比清迈凉，怕冷先问取暖条件。
+**首选 · [清迈](https://roamorrow.com/nomads/cities/chiang-mai/?month=12)**　≈¥5,679 · 23.6°C · 3.4&nbsp;mm<br>
+**想避寒，晚间常开会**　暖和少雨，白天适合逛古城。晚间有会，RealSpace 的日票能用到午夜。
+
+**02 · [碧瑶](https://roamorrow.com/nomads/cities/baguio/?month=12)**　≈¥4,543 · 18.9°C · 155.1&nbsp;mm<br>
+**怕热，打算短住**　比清迈凉，但雨多。走 14 日免签仅限两座指定机场。
+
+**03 · [班加罗尔](https://roamorrow.com/nomads/cities/bangalore/?month=12)**　≈¥3,541 · 21.4°C · 39.6&nbsp;mm<br>
+**预算紧，周中坐班**　需办签证。Infinix Palladium 周中开到晚八点。
+
+**国内 · [厦门](https://roamorrow.com/nomads/cities/xiamen/?month=12)**　≈¥5,211 · 16.6°C · 14.6&nbsp;mm<br>
+**六千元内，想看海**　留在国内，少办入境手续。比清迈凉，怕冷先问取暖条件。
 
 [读12月旅居指南](https://roamorrow.com/nomads/guides/december-chiang-mai-penang-xiamen/)　·　[逐城资料与出处](guides/seasonal-2026-12.md)　·　[清迈租房和日票](research/2026-12-29-workday.md)　·　[按条件选城](https://roamorrow.com/nomads/)
 
@@ -29,18 +32,18 @@
 舒适度满分 10 分。入境标签按中国大陆普通护照，免签不等于可以工作。[查停留和工作许可](guides/entry-and-work.md)
 
 <table aria-label="2026年12月十城推荐">
-<thead><tr><th scope="col" width="285">城市与历史月花费</th><th scope="col" width="505">12月舒适度 · 推荐理由与限制</th></tr></thead>
+<thead><tr><th scope="col" width="318">城市与月费</th><th scope="col" width="472">12月舒适度与建议</th></tr></thead>
 <tbody>
-<tr><td>1&nbsp;<a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a><br><strong>≈¥5,679</strong> ≈$850</td><td><strong>想避寒，晚间常开会</strong><br>24°C · 9.9分　🇹🇭免签<br>旺季押一付一（Baannoi）</td></tr>
-<tr><td>2&nbsp;<a href="https://roamorrow.com/nomads/cities/baguio/?month=12">碧瑶</a><br><strong>≈¥4,543</strong> ≈$680</td><td><strong>怕热，打算短住</strong><br>19°C · 9.4分　🇵🇭免签<br>14日免签，限两座指定机场</td></tr>
-<tr><td>3&nbsp;<a href="https://roamorrow.com/nomads/cities/bangalore/?month=12">班加罗尔</a><br><strong>≈¥3,541</strong> ≈$530</td><td><strong>预算紧，周中坐班</strong><br>21°C · 10.0分　🇮🇳需签证<br>这家 WeWork，周六16时关门</td></tr>
-<tr><td>4&nbsp;<a href="https://roamorrow.com/nomads/cities/bangkok/?month=12">曼谷</a><br><strong>≈¥6,948</strong> ≈$1,040</td><td><strong>爱热闹，想住温暖大城</strong><br>27°C · 9.2分　🇹🇭免签<br>每次入境，都要重填TDAC</td></tr>
-<tr><td>5&nbsp;<a href="https://roamorrow.com/nomads/cities/da-lat/?month=12">大叻</a><br><strong>≈¥4,877</strong> ≈$730</td><td><strong>怕热，喜欢高原小城</strong><br>17°C · 9.6分　🇻🇳电子签<br>最长90天，核对入境次数</td></tr>
-<tr><td>6&nbsp;<a href="https://roamorrow.com/nomads/cities/kathmandu/?month=12">加德满都</a><br><strong>≈¥3,006</strong> ≈$450</td><td><strong>少花钱，能接受冷天</strong><br>12°C · 7.8分　🇳🇵落地签<br>旅游签免签证费，禁止就业</td></tr>
-<tr><td>7&nbsp;<a href="https://roamorrow.com/nomads/cities/penang/?month=12">槟城</a><br><strong>≈¥6,280</strong> ≈$940</td><td><strong>住海边，按北京时间上班</strong><br>28°C · 8.0分　🇲🇾免签<br>Settlements 日票9至17时</td></tr>
-<tr><td>8&nbsp;<a href="https://roamorrow.com/nomads/cities/chiang-rai/?month=12">清莱</a><br><strong>≈¥5,211</strong> ≈$780</td><td><strong>想去泰北，少花点钱</strong><br>23°C · 10.0分　🇹🇭免签<br>短访每180日，累计最多90日</td></tr>
-<tr><td>9&nbsp;<a href="https://roamorrow.com/nomads/cities/shenzhen/?month=12">深圳</a><br><strong>≈¥7,215</strong> ≈$1,080</td><td><strong>留在国内，想住沿海大城</strong><br>18°C · 10.0分　🇨🇳境内<br>机场站往红岭南，末班00:02</td></tr>
-<tr><td>10&nbsp;<a href="https://roamorrow.com/nomads/cities/muscat/?month=12">马斯喀特</a><br><strong>≈¥8,952</strong> ≈$1,340</td><td><strong>爱干爽海岸，短住两周内</strong><br>24°C · 10.0分　🇴🇲免签<br>旅游免签14日，不可延期</td></tr>
+<tr><td>1&nbsp;<a href="https://roamorrow.com/nomads/cities/chiang-mai/?month=12">清迈</a><br>🇹🇭免签<br><strong>≈¥5,679</strong> ≈$850</td><td><strong>想避寒，晚间常开会</strong><br>24°C · 9.9分<br>Baannoi 旺季押一付一</td></tr>
+<tr><td>2&nbsp;<a href="https://roamorrow.com/nomads/cities/baguio/?month=12">碧瑶</a><br>🇵🇭免签<br><strong>≈¥4,543</strong> ≈$680</td><td><strong>怕热，打算短住</strong><br>19°C · 9.4分<br>14日免签，限两座指定机场</td></tr>
+<tr><td>3&nbsp;<a href="https://roamorrow.com/nomads/cities/bangalore/?month=12">班加罗尔</a><br>🇮🇳需签证<br><strong>≈¥3,541</strong> ≈$530</td><td><strong>预算紧，周中坐班</strong><br>21°C · 10.0分<br>这家 WeWork，周六16时关门</td></tr>
+<tr><td>4&nbsp;<a href="https://roamorrow.com/nomads/cities/bangkok/?month=12">曼谷</a><br>🇹🇭免签<br><strong>≈¥6,948</strong> ≈$1,040</td><td><strong>爱热闹，想住温暖大城</strong><br>27°C · 9.2分<br>每次入境，都要重填TDAC</td></tr>
+<tr><td>5&nbsp;<a href="https://roamorrow.com/nomads/cities/da-lat/?month=12">大叻</a><br>🇻🇳电子签<br><strong>≈¥4,877</strong> ≈$730</td><td><strong>怕热，喜欢高原小城</strong><br>17°C · 9.6分<br>最长90天，核对入境次数</td></tr>
+<tr><td>6&nbsp;<a href="https://roamorrow.com/nomads/cities/kathmandu/?month=12">加德满都</a><br>🇳🇵落地签<br><strong>≈¥3,006</strong> ≈$450</td><td><strong>少花钱，能接受冷天</strong><br>12°C · 7.8分<br>旅游签免签证费，禁止就业</td></tr>
+<tr><td>7&nbsp;<a href="https://roamorrow.com/nomads/cities/penang/?month=12">槟城</a><br>🇲🇾免签<br><strong>≈¥6,280</strong> ≈$940</td><td><strong>住海边，按北京时间上班</strong><br>28°C · 8.0分<br>Settlements 日票9至17时</td></tr>
+<tr><td>8&nbsp;<a href="https://roamorrow.com/nomads/cities/chiang-rai/?month=12">清莱</a><br>🇹🇭免签<br><strong>≈¥5,211</strong> ≈$780</td><td><strong>想去泰北，少花点钱</strong><br>23°C · 10.0分<br>短访每180日，累计最多90日</td></tr>
+<tr><td>9&nbsp;<a href="https://roamorrow.com/nomads/cities/shenzhen/?month=12">深圳</a><br>🇨🇳境内<br><strong>≈¥7,215</strong> ≈$1,080</td><td><strong>留在国内，想住沿海大城</strong><br>18°C · 10.0分<br>机场站往红岭南，末班00:02</td></tr>
+<tr><td>10&nbsp;<a href="https://roamorrow.com/nomads/cities/muscat/?month=12">马斯喀特</a><br>🇴🇲免签<br><strong>≈¥8,952</strong> ≈$1,340</td><td><strong>爱干爽海岸，短住两周内</strong><br>24°C · 10.0分<br>旅游免签14日，不可延期</td></tr>
 </tbody>
 </table>
 
