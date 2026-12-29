@@ -70,3 +70,49 @@ test('permanent film URLs serve standalone players, captions and fixed city mont
   }
   assert.equal((await get('/films/not-published/')).status,404);
 });
+
+test('film playback can probe and seek when the static binding only returns the whole MP4', async()=>{
+  const data = new Uint8Array([3,1,4,1,5,9,2,6]);
+  async function media(range, {method='GET', size=true, path=featuredFilm.path+'tour.mp4', validator, status=200}={}) {
+    const headers = {};
+    if (range) headers.Range = range;
+    if (validator) headers['If-Range'] = validator;
+    const env = {SITE_ORIGIN:origin, ASSETS:{fetch(req) {
+      assert.equal(new URL(req.url).pathname,path);
+      const meta = {'Content-Type':'video/mp4',ETag:'"latest"'};
+      if (size) meta['Content-Length']=String(data.length);
+      return new Response(method==='HEAD'?null:data,{status,headers:meta});
+    }}};
+    return worker.fetch(new Request(origin+path,{method,headers}),env,{waitUntil(){}});
+  }
+  for (const [range,first,last] of [['0-1',0,1],['4-',4,7],['0-',0,7],['-3',5,7],['3-5',3,5],['7-80',7,7],['-20',0,7]]) {
+    for (const size of [true,false]) {
+      const res=await media('bytes='+range,{size,validator:'"latest"'});
+      assert.equal(res.status,206);
+      assert.equal(res.headers.get('Content-Range'),'bytes '+first+'-'+last+'/8');
+      assert.equal(res.headers.get('Content-Length'),String(last-first+1));
+      assert.equal(res.headers.get('Accept-Ranges'),'bytes');
+      assert.deepEqual(new Uint8Array(await res.arrayBuffer()),data.slice(first,last+1));
+    }
+  }
+  for (const range of ['bytes=8-','bytes=5-2','bytes=-0']) {
+    const res=await media(range);
+    assert.equal(res.status,416);
+    assert.equal(res.headers.get('Content-Range'),'bytes */8');
+    assert.equal((await res.arrayBuffer()).byteLength,0);
+  }
+  for (const [range,opts] of [[null,{}],['bytes=0-1,3-5',{}],['unknown',{}],['bytes=2-',{validator:'"old"'}]]) {
+    const res=await media(range,opts);
+    assert.equal(res.status,200);
+    assert.deepEqual(new Uint8Array(await res.arrayBuffer()),data);
+  }
+  const head=await media('bytes=0-1',{method:'HEAD'});
+  assert.equal(head.status,200);
+  assert.equal(head.headers.get('Accept-Ranges'),'bytes');
+  assert.equal(head.body,null);
+  for (const opts of [{path:'/other/tour.mp4'},{status:404},{status:206}]) {
+    const res=await media('bytes=2-3',opts);
+    assert.equal(res.status,opts.status || 200);
+    assert.equal(res.headers.get('Content-Range'),null);
+  }
+});
