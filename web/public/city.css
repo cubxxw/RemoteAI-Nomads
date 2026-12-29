@@ -432,3 +432,6 @@
 #city-guide .room-request [data-copy-status] { display:block; }
 .city-meeting-result [data-pass-summary] { max-width:22em; font-size:15px; line-height:1.65; font-weight:500; margin-top:8px; }
 .city-meeting-result [data-pass-summary]:empty { display:none; }
+#city-guide [data-copy-meeting] { color:#195c4a; font:inherit; min-height:44px; cursor:pointer; text-decoration:underline; text-underline-offset:4px; border:0; background:none; padding:0; }
+#city-guide [data-meeting-feedback] { overflow-wrap:anywhere; max-width:100%; }
+#city-guide [data-meeting-feedback]:empty { display:none; }

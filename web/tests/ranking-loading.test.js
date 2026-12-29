@@ -39,3 +39,45 @@ test('missing pages do not preload the ranking client',async()=>{
   assert.equal(result.status,404);
   assert.doesNotMatch(await result.text(),/modulepreload/);
 });
+
+test('each release uses one browser path for preloads and the whole client import graph',async()=>{
+  const {mountedRequest,releaseScripts}=await import('../src/site-path.js');
+  const origin='https://example.org',root=new URL('../public/',import.meta.url);
+  for(const base of ['','/nomads']){
+    const env={SITE_ORIGIN:origin+base,RELEASE_ID:'nomads-a1b2c3d4e5f67890',ASSETS:{
+      async fetch(req){
+        const path=new URL(req.url).pathname;
+        return new Response(await readFile(new URL(path.slice(1),root)),{headers:{'x-asset':path}});
+      },
+    }};
+    const prefix=base+'/client/'+env.RELEASE_ID;
+    const body='<script type="module" src="'+base+'/modules/workday-ui.js"></script>';
+    const page=shell({env,body,title:'Cities',description:'',ranking:true});
+    assert.ok(page.includes('src="'+prefix+'/app.js"'));
+    assert.ok(page.includes('src="'+prefix+'/modules/workday-ui.js"'));
+    assert.ok(page.includes('href="'+prefix+'/modules/workday.js"'));
+    assert.equal(releaseScripts(page,env),page);
+    assert.ok(!releaseScripts(body,{...env,RELEASE_ID:'local'}).includes('/client/'));
+    assert.ok(!releaseScripts(body,{...env,RELEASE_ID:'nomads-0000000000000000'}).includes(prefix));
+    const visited=new Set();
+    async function visit(url){
+      if(visited.has(url.href))return;
+      visited.add(url.href);
+      assert.ok(url.pathname.startsWith(prefix+'/'),url.href);
+      const res=await mountedRequest(new Request(url),env,{},()=>assert.fail('unexpected page request'));
+      assert.equal(res.headers.get('x-asset'),url.pathname.slice(prefix.length));
+      for(const [,path] of (await res.text()).matchAll(/(?:from\s*|import\s*\(?\s*)['"](\.[^'"]+\.m?js)['"]/g)){
+        await visit(new URL(path,url));
+      }
+    }
+    for(const path of ['app.js','modules/workday-ui.js','modules/city-ui.js'])await visit(new URL(origin+prefix+'/'+path));
+    for(const path of ['modules/workday.js','modules/rank-ui.js','guide-assets/budget-model.mjs','vendor/qrcode/qrcode.mjs','vendor/fflate/fflate.mjs']){
+      assert.ok(visited.has(origin+prefix+'/'+path),path);
+    }
+    for(const file of ['published-pages/rankings.json','city-guides/hidden.js','modules/other/file.js']){
+      const path=prefix+'/'+file;
+      const res=await mountedRequest(new Request(origin+path),{...env,ASSETS:{fetch:r=>new Response(new URL(r.url).pathname)}},{});
+      assert.equal(await res.text(),path.slice(base.length));
+    }
+  }
+});

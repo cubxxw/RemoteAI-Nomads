@@ -10,6 +10,17 @@ export function initRankingPresentation(root, storage) {
       try { storage.setItem(LAYOUT_KEY, presentation.rankingLayout); } catch {}
     }
   }
+  // On a phone the expanded introduction already has a budget shortcut.
+  // Keep currency and layout next to the title instead of adding a full row.
+  const toolbar=root.querySelector('.rank-results-toolbar');
+  const options=root.querySelector('.rank-display-options');
+  const heading=root.querySelector('.rank-heading');
+  if (options && heading && toolbar && presentation.rankingIntro!=='compact' && root.querySelector('[data-hero]')?.dataset.compact==='false') {
+    const phone=matchMedia('(max-width: 600px)');
+    const place=()=> (phone.matches ? heading : toolbar).append(options);
+    place();
+    phone.addEventListener('change',place);
+  }
   select(presentation.rankingLayout);
   for (const button of buttons) button.addEventListener('click', () => select(button.dataset.rankingLayout, true));
 }

@@ -31,18 +31,22 @@ export function applyRankingFilter(state, key, value) {
     if (state.month !== SEASONAL_VIEW.month) state.season = '';
   }
 }
+export const recommendationsActive=state=>state.recommendedOnly || state.season===SEASONAL_VIEW.id;
+export function togglePlannedRecommendations(state) {
+  applyRankingFilter(state,'recommendedOnly',!recommendationsActive(state));
+}
 export function quickFilters(state, date = new Date()) {
-  const month = currentMonth(date);
+  const month = state.month || currentMonth(date);
   return [
     {key:'global',label:'全球',selected:!state.region&&!state.country&&!state.abroad},
     {key:'asia',label:'亚洲',selected:state.region==='亚洲'&&!state.country},
     {key:'domestic',label:'国内',selected:state.country==='CN'},
     {key:'abroad',label:'国外',selected:!!state.abroad},
-    {key:'month',label:'本月推荐',detail:month+'月',selected:!state.month&&state.recommendedOnly},
+    {key:'month',label:state.month?'只看推荐':'本月推荐',detail:month+'月',selected:recommendationsActive(state)},
   ];
 }
 export function toggleQuickFilter(state, key, date = new Date()) {
-  const selected=quickFilters(state,date).find(filter=>filter.key===key)?.selected;
+  const selected=key==='month' ? !state.month && state.recommendedOnly : quickFilters(state,date).find(filter=>filter.key===key)?.selected;
   if (key==='global'||key==='asia'||key==='domestic') {
     state.region=key==='asia'&&!selected?'亚洲':'';
     state.country=key==='domestic'&&!selected?'CN':'';

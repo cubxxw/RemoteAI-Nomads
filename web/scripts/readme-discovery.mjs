@@ -29,7 +29,7 @@ export function recommendationViews() {
     {key:'internet', label:'国外 · 网络优先', query:`preset=internet&abroad=1&${current}`, metric:'internet'},
     {key:'safe', label:'国外 · 安全优先', query:`preset=safe&abroad=1&${current}`, metric:'safety'},
     {key:'warm', label:`${SEASONAL_VIEW.month}月温暖 · 18–28°C`, query:`warm=1&abroad=1&${current}`, metric:'temperature'},
-    {key:'winter', label:'提前看1月避寒', query:'preset=winter&abroad=1', metric:'temperature'},
+    {key:'winter', label:'1月避寒', query:'preset=winter&abroad=1', metric:'temperature'},
   ].map(view => ({...view, url:`${origin}/?${view.query}`}));
 }
 

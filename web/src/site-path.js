@@ -26,7 +26,30 @@ export function relocatePublishedHTML(html, source, env) {
 const dynamicFiles = new Set(['/release.json', '/robots.txt', '/sitemap.xml']);
 export const staticPath = path => !path.startsWith('/api/') && !path.startsWith('/map-tiles/') && !dynamicFiles.has(path) && /\.[a-z0-9]+$/i.test(path);
 
+// A version on app.js alone is lost when the browser resolves ./modules/…
+// Include it in the directory so preloads, static imports and lazy imports
+// share a cache namespace. Only generated production IDs are used as paths.
+export function releaseScripts(html,env) {
+  if (!/^nomads-[a-f0-9]{16}$/.test(env.RELEASE_ID || '')) return html;
+  const {base}=siteLocation(env);
+  return html.replace(/\b(src|href)=(["'])(\/[^"'<>]+\.js)\2/g,(match,attr,q,path)=>{
+    const local=appPath(path,base);
+    if (!/^\/(?:app|modules\/[a-z0-9-]+)\.js$/.test(local)) return match;
+    return `${attr}=${q}${base}/client/${env.RELEASE_ID}${local}${q}`;
+  });
+}
+
+// Resolve only the public module graph, never arbitrary public files or
+// internal snapshot paths. Older open pages can still fetch lazy imports.
+const clientScript=/^\/client\/nomads-[a-f0-9]{16}\/(app\.js|modules\/[a-z0-9-]+\.js|guide-assets\/budget-model\.mjs|vendor\/(?:qrcode\/qrcode|fflate\/fflate)\.mjs)$/;
+
 async function staticAsset(request, env) {
+  const url=new URL(request.url);
+  const script=url.pathname.match(clientScript);
+  if (script) {
+    url.pathname='/'+script[1];
+    return env.ASSETS.fetch(new Request(url,request));
+  }
   const asset = await env.ASSETS.fetch(request);
   if (!new URL(request.url).pathname.startsWith('/city-guides/')) return asset;
   const headers = new Headers(asset.headers);

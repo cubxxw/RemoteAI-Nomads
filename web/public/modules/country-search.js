@@ -41,5 +41,7 @@ export const citySearchText = city => normalizeSearch(`${city.name} ${city.nameE
 export const countryQueryCode = query => ({uk:'GB',gb:'GB',us:'US',usa:'US','u.s.':'US',uae:'AE',kr:'KR',kp:'KP',cn:'CN',hk:'HK',mo:'MO',tw:'TW',vn:'VN',cz:'CZ',jp:'JP',ae:'AE'})[normalizeSearch(query)] || null;
 export const cityMatchesQuery = (city, query) => {
   const code=countryQueryCode(query);
-  return code ? city.countryCode === code : citySearchText(city).includes(normalizeSearch(query));
+  if (code) return city.countryCode === code;
+  const needle=normalizeSearch(query);
+  return city.slug===needle || citySearchText(city).includes(needle);
 };

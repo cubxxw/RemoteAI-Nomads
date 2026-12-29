@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {currentMonth, displayMonth, parseState, stateParams, rankCities} from '../public/modules/ranking.js';
-import {quickFilters, toggleQuickFilter, restorePreference, savePreference} from '../public/modules/rank-controls.js';
+import {SEASONAL_VIEW,currentMonth, displayMonth, parseState, stateParams, rankCities} from '../public/modules/ranking.js';
+import {quickFilters, toggleQuickFilter, togglePlannedRecommendations, restorePreference, savePreference} from '../public/modules/rank-controls.js';
 import {rankingPageFromData} from '../src/rank-pages.js';
 
 const url = query => new URL('https://nomads.test/' + (query ? '?' + query : ''));
@@ -58,4 +58,26 @@ test('the ranking explains whether its actual month follows the calendar or an e
   const fixed=rankingPageFromData([],url('abroad=1&month=10')).body;
   assert.match(fixed,/按10月历史气候排序/);
   assert.match(fixed,/data-follow-current-month[^>]*>跟随本月/);
+});
+
+test('a fixed travel month labels the recommended-only shortcut even across a calendar rollover',()=>{
+  const state=parseState(url('month=1&budget=6000&budgetCurrency=CNY'));
+  for(const date of dates){
+    const button=quickFilters(state,date).find(f=>f.key==='month');
+    assert.equal(button.detail,'1月');
+    assert.equal(button.label,'只看推荐');
+  }
+});
+
+test('the edition shortcut clears the implicit recommendation restriction on its first click',()=>{
+  const state=parseState(url('month='+SEASONAL_VIEW.month+'&season='+SEASONAL_VIEW.id+'&budget=6000&budgetCurrency=CNY'));
+  const selected=()=>quickFilters(state).find(f=>f.key==='month').selected;
+  assert.equal(selected(),true);
+  togglePlannedRecommendations(state);
+  assert.equal(selected(),false);
+  assert.equal(state.season,'');
+  assert.equal(state.month,SEASONAL_VIEW.month);
+  assert.equal(state.budget,6000);
+  togglePlannedRecommendations(state);
+  assert.equal(state.recommendedOnly,true);
 });

@@ -388,6 +388,7 @@ export async function executeNomadTool(env, name, args) {
       q: "",
       region: args.region || "",
       budget: args.max_budget || null,
+      ...(args.max_budget ? {budgetCurrency:"USD"} : {}),
       month: args.month ?? preset.month ?? null,
       visa: args.visa ?? preset.visa ?? "",
       warm: false,

@@ -43,3 +43,14 @@ test('headroom is explicitly a balance against known daily costs, with blank, ze
  assert.deepEqual(budgetBalance(8000,null),{remaining:null,error:false});
  assert.equal(budgetBalance(-1,7000).error,true);
 });
+
+test('new readers start in CNY, preserve an explicit USD preference, and keep legacy dollar ceilings',()=>{
+ const state=parseState(new URL('https://nomads.test/'));
+ assert.equal(state.budgetCurrency,'CNY');assert.equal(stateParams(state).toString(),'');
+ applyRankingFilter(state,'budgetCurrency','USD');
+ assert.equal(stateParams(state).get('budgetCurrency'),'USD');
+ assert.equal(parseState(new URL('https://nomads.test/?'+stateParams(state))).budgetCurrency,'USD');
+ const legacy=parseState(new URL('https://nomads.test/?budget=850'));
+ assert.equal(legacy.budgetCurrency,'USD');
+ assert.equal(stateParams(legacy).toString(),'budget=850');
+});

@@ -137,3 +137,19 @@ test('a weekend at month end never shifts the example into the next month',async
   assert.equal(exampleDate('2027-12-31',1),'2028-01-04');
   assert.equal(exampleDate('2027-01-02',1),'2027-01-04');
 });
+
+test('sharing an edited city day pass reproduces the same date, time and outcome without storage',async()=>{
+  const {meetingLink,linkedMeeting}=await import('../public/modules/workday.js');
+  const base='https://roamorrow.com/nomads/cities/da-nang/?month=1#work';
+  const original={hour:19.5,duration:90,lang:'zh',date:'2027-01-12'};
+  const href=meetingLink(base,'da-nang',original);
+  assert.equal(new URL(href).hash,'#work');
+  assert.equal(new URL(href).searchParams.get('month'),'1');
+  assert.deepEqual(linkedMeeting(href,'da-nang'),original);
+  assert.equal(linkedMeeting(href.replace('2027-01-12','2027-02-31'),'da-nang').date,undefined);
+  assert.equal(linkedMeeting(href.replace('1170','1171'),'da-nang'),null);
+  for (const hour of [0,8.5,19.5,23.5]){
+    const m=linkedMeeting(meetingLink(href,'da-nang',{...original,hour,date:null}),'da-nang');
+    assert.equal(m.hour,hour);assert.equal(m.date,undefined);
+  }
+});

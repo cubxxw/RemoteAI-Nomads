@@ -185,7 +185,8 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     const link = `<a href="${siteOrigin}/cities/${city.slug}/?month=${month}">${esc(city.name.replace(/（[^）]*）/g,''))}</a>`;
     const amount = monthlyReference(city.budget,'CNY');
     const comfort = climateComfort(city.months[month-1]).toFixed(1);
-    lines.push(`<tr><td>${i+1}. ${link} ${flag(city.countryCode)}<br><strong>${amount}</strong> · ≈${cost(city)}</td><td>${comfort} / 10 · ${visaLabels[city.visa.code]}<br>${esc(city.reason)}</td></tr>`);
+    const note=esc(city.reason).replace(/^(.*?°C，[A-Za-z]{6,}) /,'$1<br>');
+    lines.push(`<tr><td>${i+1}. ${link} ${flag(city.countryCode)}<br><strong>${amount}</strong><br>≈${cost(city)}</td><td>${comfort} / 10 · ${visaLabels[city.visa.code]}<br>${note}</td></tr>`);
   }
   lines.push('</tbody>','</table>','','</details>',END);
   const block=lines.join('\n');assertReaderCopy(block);return block;

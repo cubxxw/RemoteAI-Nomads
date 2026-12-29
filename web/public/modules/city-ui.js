@@ -1,4 +1,4 @@
-import {exampleDate,linkedMeeting,roomQuestion,localRange,checkMeeting,onCopyRoom} from './workday.js';
+import {exampleDate,linkedMeeting,meetingLink,roomQuestion,localRange,checkMeeting,onCopyRoom} from './workday.js';
 import {TRAVELER_FIELDS,estimateTravelerBudget,budgetBalance} from './traveler-budget.js';
 import {TRIP_MONTH_KEY,planMonth,readCityPlan,writeCityPlan,restoredValues,restoreQuote} from './trip-state.js';
 export const numberOrNull = (value) => value === null || value === undefined || value === '' || !Number.isFinite(Number(value)) ? null : Number(value);
@@ -48,7 +48,7 @@ export function monthValues(data, month) {
   };
 }
 
-export const seasonLabel = status => ({ recommended: '旧资料推荐', caution: '留意季节', unknown: '暂无月份建议' })[status] || '暂无月份建议';
+export const seasonLabel = (status,month) => ({ recommended: '旧资料推荐', caution: '留意季节' })[status] || (month ? month+' 月未标注' : '原资料未标注');
 const climateText = (value, unit) => value === null ? '待补充' : `${Math.round(value)}${unit}`;
 
 function initClimateChart(root, data, selectMonth) {
@@ -152,8 +152,15 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
   const linked=lengthInput && linkedMeeting(location.href,slug);
   const initialMeeting=linked||storedPlan?.meeting;
   // A linked schedule is a preview. Editing costs alone must not replace a saved call.
-  let previewMeeting=Boolean(lengthInput && !initialMeeting?.date);
+  let previewMeeting=Boolean(lengthInput && (linked || !initialMeeting?.date));
+  let exampleDay=Boolean(lengthInput && !initialMeeting?.date);
   let refreshExample=()=>{};
+  let copyGeneration=0;
+  const feedback=root.querySelector('[data-meeting-feedback]');
+  function invalidateCopy() {
+    copyGeneration++;
+    if(feedback)feedback.textContent='';
+  }
   if (initialMeeting) {
     if (initialMeeting.date) root.querySelector('#meeting-date').value=initialMeeting.date;
     root.querySelector('#meeting-hour').value=String(initialMeeting.hour);
@@ -169,6 +176,7 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
     updateMonth();
   });
   function updateMonth({writeURL=true}={}) {
+    invalidateCopy();
     const values = monthValues(data, monthSelect.value);
     root.querySelector('[data-month-temperature]').textContent = climateText(values.mean, '°C');
     root.querySelector('[data-month-rain]').textContent = climateText(values.rain, ' mm');
@@ -181,12 +189,12 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
       rain.textContent=`${values.month} 月雨天 ${sample[0]}/${sample[1]} 天 · 看逐日记录 ↗`;
     }
     const status = root.querySelector('[data-month-status]');
-    status.textContent = seasonLabel(values.status);
+    status.textContent = seasonLabel(values.status,values.month);
     status.dataset.status = values.status;
     root.querySelector('[data-month-note]').textContent = /继承|Notion/.test(values.note) ? '月份建议来自旧资料，选日期时也看看对应的气温和降雨。' : values.note || '这个月份暂无建议，可以参考气温和雨量。';
     root.querySelectorAll('[data-chart-month]').forEach(node => node.classList.toggle('is-current', Number(node.dataset.chartMonth) === values.month));
     updateChart(values.month);
-    if (previewMeeting) refreshExample(values.month);
+    if (exampleDay) refreshExample(values.month);
     root.querySelector('[data-selected-month]').textContent = `${values.month} 月`;
     if(writeURL){const url=new URL(location.href);url.searchParams.set('month',String(values.month));history.replaceState(null,'',url);}
     try{localStorage.setItem(TRIP_MONTH_KEY,String(values.month));}catch{}
@@ -334,7 +342,7 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
     if (room) {
       language.value=linked?.lang||'en';
       onCopyRoom(room.querySelector('[data-copy-room]'),room.querySelector('blockquote'),room.querySelector('[data-copy-status]'));
-      language.addEventListener('change',updateMeeting);
+      language.addEventListener('change',()=>{updateMeeting();syncMeetingUrl();});
     }
     refreshExample=month=>{
       date.value=exampleDate(new Date(Date.now()+8*3600000).toISOString().slice(0,10),month);
@@ -380,19 +388,46 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
         brief.push(label.dataset.deskName+' '+label.textContent);
         label.dataset.covered=String(Boolean(result && weekday>0 && weekday<6 && outcome.fits));
       }
+      invalidateCopy();
+      if (feedback) {
+        root.querySelector('[data-copy-meeting]').disabled=!result || !date.validity.valid;
+      }
       const summary=root.querySelector('[data-pass-summary]');
       if (summary) summary.textContent=!result ? '' : weekday===0 || weekday===6 ? '周末开放时段请另询门店。' : brief.join('。')+'。';
       const hint=root.querySelector('[data-meeting-hint]');
-      if (hint) hint.textContent=previewMeeting ? '日期为示例，可改成实际会议日。' : '';
+      if (hint) hint.textContent=exampleDay ? '日期为示例，可改成实际会议日。' : '分享网址会带上会议日期和时段。';
     }
-    function chooseMeeting() {
+    function syncMeetingUrl() {
+      if (!lengthInput || !date.value || !date.validity.valid) return;
+      const url=meetingLink(location.href,slug,{date:exampleDay?null:date.value,hour:Number(hour.value),
+        duration:Number(lengthInput.value),lang:language.value});
+      history.replaceState(history.state,'',url);
+    }
+    const shareCall=root.querySelector('[data-copy-meeting]');
+    if (shareCall) {
+      shareCall.hidden=false;
+      shareCall.addEventListener('click',async()=>{
+        const link=new URL(location.pathname,location.origin);
+        link.searchParams.set('month',monthSelect.value);
+        link.hash='work';
+        const href=meetingLink(link,slug,{date:exampleDay?null:date.value,hour:Number(hour.value),
+          duration:Number(lengthInput.value),lang:language.value});
+        invalidateCopy();
+        const operation=copyGeneration;
+        const confirmation=exampleDay?'已复制月份和时段。':'已复制日期和时段。';
+        try{
+          await navigator.clipboard.writeText(href);
+          if (operation===copyGeneration) feedback.textContent=confirmation;
+        }catch{
+          if (operation===copyGeneration) feedback.textContent='请手动复制链接 '+href;
+        }
+      });
+    }
+    function chooseMeeting(event) {
+      if (event.target===date) exampleDay=false;
       previewMeeting=false;
       planDirty=true;
-      if (linked) {
-        const url=new URL(location.href);
-        for (const k of ['desk','call','callMinutes','roomLang']) url.searchParams.delete(k);
-        history.replaceState(history.state,'',url);
-      }
+      syncMeetingUrl();
       updateMeeting();
       persistPlan();
     }
