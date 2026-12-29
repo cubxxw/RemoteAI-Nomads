@@ -150,7 +150,7 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     return `[对比${a.name}与${b.name}](${siteOrigin}/compare/${key}/?month=${month})`;
   }));
   const rankingUrl=`${siteOrigin}/?${stateParams(editionState())}`;
-  // Give rank, name and each currency their own lines on narrow screens.
+  // Allow GitHub to wrap between complete prices. Keep the reading order on phones.
   const lines = [
     START,
     '## 每月十城',
@@ -178,7 +178,7 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     '大陆普通护照的入境标签只供初筛，停留期限和工作许可请[分开查](guides/entry-and-work.md)。',
     '',
     `<table aria-label="${year}年${month}月十城推荐">`,
-    `<thead><tr><th scope="col">月花费</th><th scope="col">${month}月舒适度与提醒</th></tr></thead>`,
+    `<thead><tr><th scope="col" width="332">城市 · 月花费</th><th scope="col" width="458">${month}月舒适度与提醒</th></tr></thead>`,
     '<tbody>',
   ];
   for (const [i,city] of cities.entries()) {
@@ -188,9 +188,9 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     const temp = temperature(city);
     const clauses = city.reason.split('，');
     if (clauses.length > 1 && clauses[0] === temp) clauses.shift();
-    const note = clauses.map(esc).join('<br>');
-    const position = String(i+1).padStart(2,'0');
-    lines.push(`<tr><td>${position}　${flag(city.countryCode)}<br>${link}<br><strong>${amount}</strong><br>≈${cost(city)}</td><td>${temp} · ${comfort} 分<br>${visaLabels[city.visa.code]}<br>${note}</td></tr>`);
+    const note = clauses.map(esc).join(/^[A-Za-z]+$/.test(clauses[0]) ? ' ' : '，');
+    const position = i+1;
+    lines.push(`<tr><td>${position}&nbsp;${flag(city.countryCode)} ${link}　 <strong>${amount}</strong> ≈${cost(city)}</td><td>${temp} · ${comfort}分 ${visaLabels[city.visa.code]}　　 ${note}</td></tr>`);
   }
   lines.push('</tbody>','</table>','','</details>',END);
   const block=lines.join('\n');assertReaderCopy(block);return block;
@@ -227,6 +227,11 @@ export async function generateSeasonalReadme({
   const catalog=JSON.parse(rawCatalog),editorial=JSON.parse(rawEditorial),edition=JSON.parse(rawEdition);
   const table=renderSeasonalBlock(catalog,editorial,edition),changes=renderChangesBlock(catalog,editorial,edition);
   const updated=replaceSeasonalBlocks(original,table,changes,[
+    {start:'<!-- reading:start -->',end:'<!-- reading:end -->',block:[
+      '<!-- reading:start -->',
+      `**[官网选城 →](${siteOrigin}/)**　[一月试算](#一月6000-元怎么选)　[${SEASONAL_VIEW.month} 月十城](#每月十城)　[国内](#国内先看哪里)`,
+      '<!-- reading:end -->',
+    ].join('\n')},
     {start:JANUARY_START,end:JANUARY_END,block:januaryExample(catalog)},
     {start:DOMESTIC_START,end:DOMESTIC_END,block:renderDomesticBlock(catalog)},
     {start:NEEDS_START,end:NEEDS_END,block:renderNeedsBlock(catalog)},
