@@ -1,6 +1,6 @@
 import {createShare,cityShare,comparisonShare,personalShare,shareURL} from './share-model.js';
 import {currentMonth} from './ranking.js';
-import {openShare} from './share-ui.js';
+import {ensureShareStyle,openShare} from './share-ui.js';
 import {sitePath,appPath} from './site-path.js';
 const $=selector=>document.querySelector(selector);
 const read=selector=>$(selector)?.textContent?.trim()||'';
@@ -29,7 +29,7 @@ export async function readShareContent(){
 export function initSharing(){
  let toolbar=$('.share-page-toolbar');
  if(!toolbar){toolbar=document.createElement('div');toolbar.className='share-page-toolbar';const button=document.createElement('button');button.type='button';button.className='site-share';button.dataset.sharePage='';button.textContent='分享';button.setAttribute('aria-haspopup','dialog');toolbar.append(button);$('main')?.prepend(toolbar);}
- if(!$('link[href$="/share.css"]')){const link=document.createElement('link');link.rel='stylesheet';link.href=sitePath('/share.css');document.head.append(link);}
+ ensureShareStyle();
  if($('#ranking-root')){if(toolbar)toolbar.hidden=true;}
  const sharePage=async button=>{
   try{const {card,options}=await readShareContent();openShare(card,button,options);}catch(error){document.dispatchEvent(new CustomEvent('nomads:notice',{detail:error.message||'分享暂不可用，请重试。'}));button.textContent='重试分享';}

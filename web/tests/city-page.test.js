@@ -5,6 +5,18 @@ import { planBudget, meetingTime, monthValues, formatAmount, timeDifference } fr
 import { monthlyReference, RANKING_FX } from '../public/modules/budget-currency.js';
 import { shell } from '../src/render.js';
 
+test('detail preloads its controls before the photo with matching versioned module URLs',()=>{
+  const env={SITE_ORIGIN:'https://roamorrow.com/nomads',RELEASE_ID:'nomads-1234567812345678'};
+  const html=shell({...renderCityPage(city,env),env});
+  const head=html.split('</head>')[0];
+  const prefix='/nomads/client/'+env.RELEASE_ID+'/modules/';
+  for(const name of ['city-ui','stay-tools','city-places','workday','trip-state','traveler-budget','budget-currency','city-profile-invitation']){
+    assert.ok(head.includes('rel="modulepreload" href="'+prefix+name+'.js"'),name);
+  }
+  assert.ok(html.includes('src="'+prefix+'city-ui.js"'));
+  assert.doesNotMatch(head,/rank-ui\.js|agent-ui\.js|share-render\.js/);
+});
+
 const city = {
   id:'city:test', slug:'test-place', name_zh:'测试城市', name_en:'Test Place', country_id:'JP', country_name:'日本', region:'亚洲',
   summary:'城市的简短介绍。', caveat:'先验证真实工作日。', publication_status:'draft', checked_at:'2026-10-18',

@@ -14,9 +14,16 @@ export async function loadCityShareProfile(card,{signal,fetcher=globalThis.fetch
  }catch(error){signal?.throwIfAborted();return card;}
  finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
 }
-function ensureStyle(){if(document.querySelector('link[data-share-style]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href=sitePath('/share.css');link.dataset.shareStyle='';document.head.append(link);}
+export function ensureShareStyle(){
+ if(document.querySelector('link[data-share-style],link[rel="stylesheet"][href$="/share.css"],link[rel="stylesheet"][href*="/share.css?v="],link[rel="stylesheet"][href*="/nomads-frame.css?v="]'))return;
+ const link=document.createElement('link');
+ link.rel='stylesheet';
+ link.href=sitePath('/share.css');
+ link.dataset.shareStyle='';
+ document.head.append(link);
+}
 export function openShare(initial,opener,{personal,label='包含我填写的方案',personalNote='个人填写只进入图片与配文，公开链接不含这些金额。'}={}){
- if(active?.open)return;ensureStyle();let card=initial,epoch=0,controller,output,page=0,urls=[],loadedProfile,profileLoaded=false;
+ if(active?.open)return;ensureShareStyle();let card=initial,epoch=0,controller,output,page=0,urls=[],loadedProfile,profileLoaded=false;
  const dialog=document.createElement('dialog');active=dialog;dialog.className='share-studio';dialog.id='share-studio';dialog.setAttribute('aria-labelledby','share-title');
  dialog.dataset.shareKind=initial.kind;
  dialog.innerHTML=`
