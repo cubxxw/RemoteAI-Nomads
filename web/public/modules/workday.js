@@ -84,9 +84,10 @@ export function meetingRange(time,duration) {
   return time+'–次日 '+timeLabel(h*60+m+duration-1440);
 }
 
-// Only the public search ceiling belongs in the round trip. The dedicated
-// meeting-share URL starts from the city path and never calls this helper.
-export function applyRankingBudget(url,{budget,budgetCurrency}) {
+// Forward only explicit, public ranking choices. Meeting shares use a clean city path.
+export function applyRankingContext(url,{budget,budgetCurrency,recommendedOnly}) {
+  if (recommendedOnly==='1') url.searchParams.set('recommendedOnly','1');
+  else url.searchParams.delete('recommendedOnly');
   url.searchParams.delete('budget');
   url.searchParams.delete('budgetCurrency');
   const amount=Number(budget);

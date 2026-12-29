@@ -19,18 +19,18 @@
 <!-- january:example:start -->
 以下按工作日、已办入场计算。票价沿用门店当地货币。
 
-**[清迈](https://roamorrow.com/nomads/cities/chiang-mai/?month=1&desk=chiang-mai&call=1200#work)　≈¥5,679　雨天 2/93**
+**[清迈](https://roamorrow.com/nomads/cities/chiang-mai/?month=1&budget=6000&budgetCurrency=CNY&desk=chiang-mai&call=1200#work)　≈¥5,679　雨天 2/93**
 
 [RealSpace](https://realspacecm.com/day-pass)　300 泰铢，开到午夜。散会后还能坐 4 小时 30 分钟。换成北京早上九点开会，当地才八点，还没开门。
 
-**[岘港](https://roamorrow.com/nomads/cities/da-nang/?month=1&desk=da-nang&call=1200#work)　≈¥5,278　雨天 56/93**
+**[岘港](https://roamorrow.com/nomads/cities/da-nang/?month=1&budget=6000&budgetCurrency=CNY&desk=da-nang&call=1200#work)　≈¥5,278　雨天 56/93**
 
 - [Enosta 一号店](https://enostaspace.com/co-working)　110,000 越南盾。18:30 关门，赶不上。
 - [Space A](https://spacea-danang.com/pricing/)　250,000 越南盾。20:00 关门，散会后还剩 30 分钟。
 
 [换成北京 19:30 开 90 分钟](https://roamorrow.com/nomads/cities/da-nang/?month=1&budget=6000&budgetCurrency=CNY&desk=da-nang&call=1170&callMinutes=90&roomLang=zh#work)，当地 18:30–20:00。Space A 刚好关门，留不出一分钟给临时加会。
 
-**[槟城](https://roamorrow.com/nomads/cities/penang/?month=1&desk=penang&call=1200#work)　≈¥6,280　雨天 52/93**
+**[槟城](https://roamorrow.com/nomads/cities/penang/?month=1&budget=6000&budgetCurrency=CNY&desk=penang&call=1200#work)　≈¥6,280　雨天 52/93**
 
 [Settlements](https://settlements.work/coworking/)　30 林吉特。当地与北京同一时间，日票只到 17:00。历史月花费也超过了预算。
 
@@ -184,14 +184,14 @@
 
 ## 出发前用得上的工具
 
-| 想解决 | 从这里开始 |
+| 需求 | 从这里开始 |
 | --- | --- |
-| 初次试住 | [国内还是出境](https://roamorrow.com/nomads/guides/first-nomad-domestic-or-abroad/) · [每月 5,000 元怎么分](https://roamorrow.com/nomads/guides/monthly-budget-5000/) |
-| 想住海边 | [岘港看房](https://roamorrow.com/nomads/guides/da-nang-rainy-season-seaside-room/) · [厦门与万宁的雨](https://roamorrow.com/nomads/guides/rain-calendar/?a=xiamen&b=wanning&month=1#calendar) |
-| 跨区协作 | [北京时间排班](https://roamorrow.com/nomads/guides/beijing-time-remote-work/) · [里斯本与马德里](https://roamorrow.com/nomads/guides/lisbon-madrid-beijing-workday/) |
-| 落地开会 | [倒推到达时间](https://roamorrow.com/nomads/guides/arrival-meeting-time/) · [房间测速](https://roamorrow.com/nomads/guides/room-wifi-video-meetings/) · [断网预案](https://roamorrow.com/nomads/guides/backup-internet-plan/) |
-| 办公地点 | [咖啡馆每月花销](https://roamorrow.com/nomads/guides/working-from-cafes-cost/) · [日票和月卡](https://roamorrow.com/nomads/guides/coworking-day-pass-month-pass/) |
-| 厨房房差 | [算厨房房差](https://roamorrow.com/nomads/guides/kitchen-rent-break-even/) · [核对月租总价](https://roamorrow.com/nomads/guides/cheap-monthly-rental-confirmation/) |
+| 试住 | [国内还是出境](https://roamorrow.com/nomads/guides/first-nomad-domestic-or-abroad/) · [分配 5,000 元](https://roamorrow.com/nomads/guides/monthly-budget-5000/) |
+| 海边 | [岘港看房](https://roamorrow.com/nomads/guides/da-nang-rainy-season-seaside-room/) · [厦门与万宁的雨](https://roamorrow.com/nomads/guides/rain-calendar/?a=xiamen&b=wanning&month=1#calendar) |
+| 时差 | [按北京排班](https://roamorrow.com/nomads/guides/beijing-time-remote-work/) · [里斯本与马德里](https://roamorrow.com/nomads/guides/lisbon-madrid-beijing-workday/) |
+| 开会 | [何时到达](https://roamorrow.com/nomads/guides/arrival-meeting-time/) · [测速](https://roamorrow.com/nomads/guides/room-wifi-video-meetings/) · [断网预案](https://roamorrow.com/nomads/guides/backup-internet-plan/) |
+| 工位 | [咖啡馆每月花销](https://roamorrow.com/nomads/guides/working-from-cafes-cost/) · [日票和月卡](https://roamorrow.com/nomads/guides/coworking-day-pass-month-pass/) |
+| 做饭 | [算厨房房差](https://roamorrow.com/nomads/guides/kitchen-rent-break-even/) · [核对月租总价](https://roamorrow.com/nomads/guides/cheap-monthly-rental-confirmation/) |
 
 <details>
 <summary>为什么做了 18 顿刚好回本，第 19 顿又多花 40 元？</summary>

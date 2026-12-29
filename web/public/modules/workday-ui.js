@@ -1,4 +1,4 @@
-import {applyRankingBudget,checkMeeting, desks, roomQuestion, timeLabel, workdayLink, onCopyRoom} from './workday.js';
+import {applyRankingContext,checkMeeting, desks, roomQuestion, timeLabel, workdayLink, onCopyRoom} from './workday.js';
 
 const panel = document.querySelector('.workday');
 const start = panel.querySelector('#call-start');
@@ -18,7 +18,7 @@ function syncMeetingLinks() {
     const url=new URL(link.href);
     const slug=url.pathname.match(/\/cities\/([^/]+)\/$/)?.[1];
     if (url.origin!==location.origin || !desks.some(d=>d.slug===slug)) continue;
-    applyRankingBudget(url,dataset);
+    applyRankingContext(url,dataset);
     if (!comparing && !link.hasAttribute('data-desk-city')) {
       if (link.href!==url.href) link.href=url.href;
       continue;

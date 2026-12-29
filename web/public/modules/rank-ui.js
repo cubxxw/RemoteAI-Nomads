@@ -203,6 +203,7 @@ function render(initial = false,editingBudget=false) {
   root.dataset.planMonth=state.month||'';
   root.dataset.budget=state.budget||'';
   root.dataset.budgetCurrency=state.budgetCurrency;
+  root.dataset.recommendedOnly=recommendationsActive(state)?'1':'';
   const headingMonth=root.querySelector('[data-rank-month]');
   if (headingMonth) headingMonth.textContent=displayMonth(state)+' 月';
   document.dispatchEvent(new CustomEvent('nomads:journey-month',{detail:state.month}));

@@ -154,15 +154,15 @@ test('sharing an edited city day pass reproduces the same date, time and outcome
   }
 });
 
-test('carry only a public ranking ceiling, including historical USD links, and clear stale choices',async()=>{
-  const {applyRankingBudget,meetingRange}=await import('../public/modules/workday.js');
+test('retain the recommendation filter and budget, including historical USD links, and clear stale choices',async()=>{
+  const {applyRankingContext,meetingRange}=await import('../public/modules/workday.js');
   const target=new URL('https://nomads.test/?desk=da-nang#workday');
-  applyRankingBudget(target,{budget:6000,budgetCurrency:'CNY',rent:1200});
-  assert.equal(target.search,'?desk=da-nang&budget=6000&budgetCurrency=CNY');
-  applyRankingBudget(target,{budget:'900'});
+  applyRankingContext(target,{budget:6000,budgetCurrency:'CNY',recommendedOnly:'1',rent:1200});
+  assert.equal(target.search,'?desk=da-nang&recommendedOnly=1&budget=6000&budgetCurrency=CNY');
+  applyRankingContext(target,{budget:'900'});
   assert.equal(target.search,'?desk=da-nang&budget=900&budgetCurrency=USD');
   for(const budget of [null,0,-50,NaN,1e12,'junk']){
-    applyRankingBudget(target,{budget});
+    applyRankingContext(target,{budget});
     assert.equal(target.search,'?desk=da-nang');
   }
   assert.equal(meetingRange('23:30',90),'23:30–次日 01:00');

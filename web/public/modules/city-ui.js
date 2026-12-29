@@ -1,4 +1,4 @@
-import {applyRankingBudget,exampleDate,linkedMeeting,meetingLink,meetingRange,roomQuestion,localRange,checkMeeting,onCopyRoom,timeLabel} from './workday.js';
+import {applyRankingContext,exampleDate,linkedMeeting,meetingLink,meetingRange,roomQuestion,localRange,checkMeeting,onCopyRoom,timeLabel} from './workday.js';
 import {TRAVELER_FIELDS,estimateTravelerBudget,budgetBalance} from './traveler-budget.js';
 import {TRIP_MONTH_KEY,planMonth,readCityPlan,writeCityPlan,restoredValues,restoreQuote} from './trip-state.js';
 export const numberOrNull = (value) => value === null || value === undefined || value === '' || !Number.isFinite(Number(value)) ? null : Number(value);
@@ -378,7 +378,7 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
       if (workday) {
         const url = new URL(workday.href);
         const params=new URL(location.href).searchParams;
-        applyRankingBudget(url,{budget:params.get('budget'),budgetCurrency:params.get('budgetCurrency')});
+        applyRankingContext(url,{budget:params.get('budget'),budgetCurrency:params.get('budgetCurrency'),recommendedOnly:params.get('recommendedOnly')});
         url.searchParams.set('month',monthSelect.value);
         const minutes = Number(hour.value)*60;
         if (minutes>=480 && minutes<=1320) url.searchParams.set('call',String(minutes));

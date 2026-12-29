@@ -106,6 +106,12 @@ test('removed maintenance notes cannot be regenerated into the README',()=>{
 });
 test('checked-in README has three tables, no removed notes and no generator drift',async()=>{
  const result=await generateSeasonalReadme();assert.equal(result.original,result.updated);
+ const desks=[...result.updated.matchAll(/\((https:\/\/roamorrow\.com\/nomads\/cities\/[^)]*#work)\)/g)];
+ assert.equal(desks.length,4);
+ for(const [,href] of desks){
+  const state=parseState(new URL(href));
+  assert.deepEqual([state.month,state.budget,state.budgetCurrency],[1,6000,'CNY']);
+ }
  assert.equal((result.updated.match(/<table\b/g)||[]).length,3);
  assert.ok(!result.updated.includes('## 本期变化'));assert.ok(!result.updated.includes('主权重从'));
  for(const view of recommendationViews())assert.ok(result.updated.includes(view.url.replaceAll('&','&amp;')));

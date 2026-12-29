@@ -290,12 +290,12 @@ test('January day-pass meeting and rainfall are available in city markup before 
   const initial=renderCityPage(info,{},opts).body;
   assert.match(initial,/1 月雨天 56\/93 天/);
   assert.match(initial,/data-meeting-time[^>]*>19:00–19:30/);
-  const url=new URL('https://roamorrow.com/nomads/cities/da-nang/?month=1&desk=da-nang&call=1170&callMinutes=90&budget=6000&budgetCurrency=CNY');
+  const url=new URL('https://roamorrow.com/nomads/cities/da-nang/?month=1&desk=da-nang&call=1170&callMinutes=90&budget=6000&budgetCurrency=CNY&recommendedOnly=1');
   const linked=renderCityPage(info,{},{...opts,url}).body;
   assert.match(linked,/value="19.5" selected>19:30/);
   assert.match(linked,/value="90" selected>90 分钟/);
   assert.match(linked,/data-meeting-time[^>]*>18:30–20:00/);
-  assert.match(linked,/data-workday-link href="[^"]*budget=6000&amp;budgetCurrency=CNY/);
+  assert.match(linked,/data-workday-link href="[^"]*recommendedOnly=1&amp;budget=6000&amp;budgetCurrency=CNY/);
   assert.match(linked,/id="meeting-date" value="2027-01-04"/);
   url.searchParams.set('callDate','2027-01-11');
   const shared=renderCityPage(info,{},{...opts,url}).body;

@@ -1,5 +1,5 @@
 import {monthlyReference, RANKING_FX} from '../public/modules/budget-currency.js';
-import {applyRankingBudget,checkMeeting, desks, roomQuestion, timeLabel} from '../public/modules/workday.js';
+import {applyRankingContext,checkMeeting, desks, roomQuestion, timeLabel} from '../public/modules/workday.js';
 
 export function workday(catalog) {
   const slots = Array.from({length:29}, (_, i) => 480 + i * 30);
@@ -65,7 +65,7 @@ export function cityDayPasses(slug,source) {
     const params=new URL(source).searchParams;
     const month=Number(params.get('month'));
     if (Number.isInteger(month) && month>=1 && month<=12) back.searchParams.set('month',String(month));
-    applyRankingBudget(back,{budget:params.get('budget'),budgetCurrency:params.get('budgetCurrency')});
+    applyRankingContext(back,{budget:params.get('budget'),budgetCurrency:params.get('budgetCurrency'),recommendedOnly:params.get('recommendedOnly')});
   }
   const rows = selected.map(d=>`<li><a href="${d.url}">${d.name} ↗</a> · ${d.price}
     <br>${timeLabel(d.open)}–${timeLabel(d.close)} <span data-desk-name="${d.name}" data-desk-hours="${d.open},${d.close}"></span></li>`).join('');
