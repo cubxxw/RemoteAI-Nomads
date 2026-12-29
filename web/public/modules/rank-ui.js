@@ -5,7 +5,7 @@ import {rankingShare,cityShare} from './share-model.js';
 import {withPlanMonth,TRIP_MONTH_KEY} from './trip-state.js';
 import {sitePath} from './site-path.js';
 import {monthlyReference} from './budget-currency.js';
-import {scoreLabel,directoryMatches,rowReason} from './ranking.js';
+import {scoreLabel,directoryMatches,rowReason,costCaption} from './ranking.js';
 import {climateComfort} from './places.js';
 import {
   unpackRankingData,
@@ -130,7 +130,7 @@ function render(initial = false,editingBudget=false) {
       const price = el.querySelector('.cost-cell strong');
       const formatted = monthlyReference(c.budget, state.budgetCurrency);
       if (price.textContent !== formatted) price.textContent = formatted;
-      el.querySelector('.cost-cell small').textContent = state.budgetCurrency + ' / 月';
+      el.querySelector('.cost-cell small').textContent = costCaption(c.budget,state.budgetCurrency);
       el.dataset.score = c.score ?? "";
       el.setAttribute(
         "aria-label",

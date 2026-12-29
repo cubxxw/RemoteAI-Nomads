@@ -33,8 +33,9 @@ function normalized(plan){
   let meeting;
   if(plan.meeting!==undefined){
     const {date,hour}=plan.meeting||{},parsed=new Date(date+'T00:00:00Z');
-    if(!/^20\d\d-\d{2}-\d{2}$/.test(date)||!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==date||!Number.isInteger(hour)||hour<0||hour>23)return null;
-    meeting={date,hour};
+    if(!/^20\d\d-\d{2}-\d{2}$/.test(date)||!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==date||!Number.isFinite(hour)||!Number.isInteger(hour*2)||hour<0||hour>23.5)return null;
+    const duration=plan.meeting.duration;
+    meeting={date,hour,...([30,60,90,120].includes(duration)?{duration}:{})};
   }
   let ceiling;
   if(plan.ceiling!==undefined){

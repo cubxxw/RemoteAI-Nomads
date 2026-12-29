@@ -164,7 +164,7 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     '',
     `[月预算 ¥6,000 以内](${siteOrigin}/?budget=6000&budgetCurrency=CNY&month=${month}&season=${edition.month}) · [${month} 月国内旅居](${siteOrigin}/?country=CN&month=${month}) · [提前看 1 月避寒](${siteOrigin}/?preset=winter&abroad=1)`,
     '',
-    '曲线从一月读到十二月，纵轴统一为 10–35°C，圆点标出当期。',
+    `曲线从一月读到十二月，纵轴统一为 10–35°C。圆点标出${month}月均温，${compareLabels.map(({slug,name})=>name+' '+catalog.find(c=>c.slug===slug).months[month-1].meanC.toFixed(1)+'°C').join('，')}。`,
     '',
     pairs.join(' · '),
     '',
@@ -178,7 +178,7 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     '大陆普通护照的入境标签只供初筛，停留期限和工作许可请[分开查](guides/entry-and-work.md)。',
     '',
     `<table aria-label="${year}年${month}月十城推荐">`,
-    `<thead><tr><th scope="col">城市与月花费</th><th scope="col">${month}月舒适度 · 大陆护照 · 订房提醒</th></tr></thead>`,
+    `<thead><tr><th scope="col">月参考</th><th scope="col">${month}月舒适度 · 大陆护照 · 订房提醒</th></tr></thead>`,
     '<tbody>',
   ];
   for (const [i,city] of cities.entries()) {

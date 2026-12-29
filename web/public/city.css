@@ -418,3 +418,17 @@
 #city-guide .city-day-passes a { text-decoration: underline; text-underline-offset: 3px; color: var(--brand-brown); }
 #city-guide .city-day-passes [data-desk-hours] { font-weight: 600; margin-left: 6px; }
 #city-guide .city-day-passes small { display: block; margin-bottom: 10px; }
+.city-rain-days { background:#f9f1df; padding:14px 16px; border-radius:8px; line-height:1.65; }
+.city-rain-days a { color:#784008; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+.city-meeting .city-controls { flex-wrap:wrap; }
+#city-guide .city-day-passes [data-desk-hours] { display:block; margin:0; color:#894014; }
+#city-guide .city-day-passes [data-covered="true"] { color:#12634f; }
+#city-guide .room-request { background:#fffdf8; padding:10px 14px; border-radius:8px; margin-top:12px; }
+#city-guide .room-request[hidden] { display:none; }
+#city-guide .room-request summary { cursor:pointer; min-height:40px; line-height:1.7; font-weight:600; padding-top:6px; }
+#city-guide .room-request :is(select,button) { font:inherit; min-height:44px; }
+#city-guide .room-request blockquote { margin:14px 0; line-height:1.7; overflow-wrap:anywhere; }
+#city-guide .room-request button { color:white; background:#195c4a; padding:8px 16px; border-radius:8px; cursor:pointer; }
+#city-guide .room-request [data-copy-status] { display:block; }
+.city-meeting-result [data-pass-summary] { max-width:22em; font-size:15px; line-height:1.65; font-weight:500; margin-top:8px; }
+.city-meeting-result [data-pass-summary]:empty { display:none; }

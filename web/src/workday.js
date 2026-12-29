@@ -9,7 +9,7 @@ export function workday(catalog) {
     const {local, fits, note} = meetings[i];
     const ref = monthlyReference(catalog.find(city=>city.slug===desk.slug)?.budget,'CNY');
     return `<li data-desk="${desk.slug}">
-      <div><strong>${desk.city}</strong><small>月参考 ${ref}</small></div>
+      <div><a data-desk-city href="/cities/${desk.slug}/#work"><strong>${desk.city} ↗</strong></a><small>月参考 ${ref}</small></div>
       <div><a href="${desk.url}" target="_blank" rel="noopener noreferrer">${desk.name} ↗</a><small>日票 ${desk.price}</small></div>
       <div><span data-local>${local}</span><small>开放 ${timeLabel(desk.open)}–${timeLabel(desk.close)}</small></div>
       <b data-fits="${fits}">${note}</b>
@@ -60,13 +60,21 @@ export function cityDayPasses(slug) {
   const selected = desks.filter(d=>d.slug===slug);
   if (!selected.length) return '';
   const rows = selected.map(d=>`<li><a href="${d.url}">${d.name} ↗</a> · ${d.price}
-    <br>${timeLabel(d.open)}–${timeLabel(d.close)} <span data-desk-hours="${d.open},${d.close}"></span></li>`).join('');
+    <br>${timeLabel(d.open)}–${timeLabel(d.close)} <span data-desk-name="${d.name}" data-desk-hours="${d.open},${d.close}"></span></li>`).join('');
   const other = (otherPasses[slug] || []).map(([name, note, link, second])=>
     `<li><a href="${link}">${name} ↗</a> · ${note}${second ? ` · <a href="${second}">另一处说明 ↗</a>` : ''}</li>`).join('');
   return `<div class="city-day-passes"><h4>工作日日票 · 当地时间</h4>
-    <p>按上面的会议时间开半小时，假设已办入场。电话亭、节假日和临时休店另问。</p>
+    <p>按上面的时段判断，假设已办入场。电话亭、节假日和临时休店另问。</p>
     <ul>${rows}</ul><small>2026-12-29 查阅门店网页，未到店实测。</small>
+    <a data-workday-link href="/?desk=${slug}#workday">比较三城日票 ↗</a>
+    <details class="room-request" hidden>
+      <summary>复制看房询问 · 中 / EN</summary>
+      <label>语言 <select data-room-language><option value="en">English</option><option value="zh">中文</option></select></label>
+      <p data-room-reminder></p>
+      <blockquote></blockquote>
+      <button type="button" data-copy-room hidden>复制询问</button>
+      <span role="status" data-copy-status></span>
+    </details>
     ${other ? `<h4>另两家 · 2026-12-27 查阅</h4><ul>${other}</ul>` : ''}
-    <a data-workday-link href="/?desk=${slug}#workday">换会议时长，复制中英文看房询问 ↗</a>
   </div>`;
 }

@@ -1,4 +1,4 @@
-import {checkMeeting, desks, roomQuestion, timeLabel, workdayLink} from './workday.js';
+import {checkMeeting, desks, roomQuestion, timeLabel, workdayLink, onCopyRoom} from './workday.js';
 
 const panel = document.querySelector('.workday');
 const start = panel.querySelector('#call-start');
@@ -10,6 +10,31 @@ const question = panel.querySelector('blockquote');
 const copy = panel.querySelector('[data-copy-room]');
 const status = panel.querySelector('[data-copy-status]');
 
+let comparing = false;
+// Carry the active example only to the three cities with day-pass evidence.
+function syncMeetingLinks() {
+  for (const link of document.querySelectorAll('#ranking-root a[href*="/cities/"]')) {
+    const url=new URL(link.href);
+    const slug=url.pathname.match(/\/cities\/([^/]+)\/$/)?.[1];
+    if (url.origin!==location.origin || !desks.some(d=>d.slug===slug)) continue;
+    if (!comparing && !link.hasAttribute('data-desk-city')) continue;
+    const month=document.querySelector('#ranking-root').dataset.planMonth;
+    if (link.hasAttribute('data-desk-city') && !month) url.searchParams.delete('month');
+    if (month) url.searchParams.set('month',month);
+    url.searchParams.set('desk',slug);
+    url.searchParams.set('call',start.value);
+    url.searchParams.set('callMinutes',duration.value);
+    url.searchParams.set('roomLang',language.value);
+    if (link.href!==url.href) link.href=url.href;
+  }
+  for (const note of document.querySelectorAll('.rank-day-note')) {
+    const slug=note.closest('[data-city]')?.dataset.city;
+    const desk=desks.find(d=>d.slug===slug && (slug!=='da-nang' || d.name==='Space A'));
+    if (!desk) continue;
+    const {note:result}=checkMeeting(desk,Number(start.value),Number(duration.value));
+    note.textContent=`北京 ${timeLabel(Number(start.value))} 开 ${duration.value} 分钟，${desk.name} ${result} ›`;
+  }
+}
 function update() {
   const results = desks.map(desk=>checkMeeting(desk, Number(start.value), Number(duration.value)));
   panel.querySelectorAll('[data-desk]').forEach((row, i)=>{
@@ -33,6 +58,7 @@ function update() {
   question.textContent = roomQuestion(local,language.value);
   copy.textContent = language.value==='zh' ? '复制中文询问' : '复制英文询问';
   status.textContent = '';
+  syncMeetingLinks();
 }
 
 panel.querySelector('.workday-fields').hidden = city.parentElement.hidden = language.parentElement.hidden = copy.hidden = false;
@@ -40,6 +66,7 @@ panel.querySelector('.workday-fields').hidden = city.parentElement.hidden = lang
 function restoreWorkday() {
   if (location.hash !== '#workday') return;
   const {params} = workdayLink(location.href);
+  comparing = true;
   panel.open = true;
   city.value = params.get('desk') || desks[0].slug;
   start.value = params.get('call') || '1200';
@@ -52,6 +79,7 @@ window.addEventListener('hashchange',restoreWorkday);
 window.addEventListener('popstate',restoreWorkday);
 restoreWorkday();
 panel.addEventListener('change', ()=>{
+  comparing = true;
   update();
   const url = new URL(location.href);
   url.hash = 'workday';
@@ -63,15 +91,6 @@ panel.addEventListener('change', ()=>{
   }
   history.replaceState(history.state,'',url);
 });
-copy.addEventListener('click', async ()=>{
-  const text = question.textContent;
-  try {
-    await navigator.clipboard.writeText(text);
-    if (text === question.textContent) status.textContent = '已复制，记得替换日期。';
-  } catch {
-    const selection = getSelection();
-    selection?.selectAllChildren(question);
-    status.textContent = '请手动复制上方文字。';
-  }
-});
+onCopyRoom(copy,question,status);
+document.addEventListener('nomads:rows-updated',syncMeetingLinks);
 update();

@@ -34,6 +34,7 @@ const counts = new Map(Object.entries(cities).map(([slug, city])=>[
     return [total,size];
   }),
 ]));
+export const cityRainCounts = slug=>counts.get(slug);
 export function withRainCounts(catalog) {
   return catalog.map(c=>counts.has(c.slug) ? {...c, rainCounts:counts.get(c.slug)} : c);
 }

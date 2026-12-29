@@ -173,7 +173,7 @@ export function rankingPageFromData(catalog, url) {
   <dialog id="ranking-map-panel" class="map-panel" aria-label="按国家探索城市"><div class="map-heading"><strong>从国家，找到城市</strong><span id="map-count">正在加载地图</span><button type="button" data-close-map class="rank-icon-button" aria-label="关闭地图">${icon('close')}</button></div><div id="map-stage" class="map-stage" aria-busy="true"><div class="map-skeleton" role="status"><span>正在载入国家地图…</span></div></div><div class="map-controls"><span class="map-guidance"><span>悬停预览，点击国家进入</span><span>点选预览，从栏目按钮进入</span></span><button type="button" id="map-zoom-in" aria-label="放大地图">${icon('plus')}</button><button type="button" id="map-zoom-out" aria-label="缩小地图">${icon('minus')}</button><button type="button" id="map-reset" aria-label="复位地图">复位</button></div><div id="map-selection" class="map-selection"><strong>想去哪个国家？</strong><p>悬停地图预览城市，点击国家进入栏目。也可以从国家选择器开始。</p></div><span id="map-country-status" class="sr-only" role="status" aria-live="polite"></span><p class="map-attribution">Natural Earth · GeoNames <span>位置与温度均保留来源</span></p></dialog></div>
   ${topicScenes}
   <noscript><p class="notice">当前显示服务端排行。开启 JavaScript 可调整排名与使用地图。城市详情与对比仍可直接访问。</p></noscript></div><script id="ranking-data" type="application/json">${JSON.stringify(packRankingData(data)).replace(/</g,'\\u003c')}</script>`;
-  return { title:'数字游民城市指南与排行', description:'用人民币或美元筛选历史月花费，逐月看气候、对比两座城市，查入境条件与远程办公资料。',path:'/',active:'cities',indexable:!url.search,body };
+  return { ranking:true, title:'数字游民城市指南与排行', description:'用人民币或美元筛选历史月花费，逐月看气候、对比两座城市，查入境条件与远程办公资料。',path:'/',active:'cities',indexable:!url.search,body };
 }
 
 export async function rankedComparison(env, key, url) {

@@ -89,7 +89,7 @@ const visaHTML = (v) =>
 
 async function cityPage(env, slug, url) {
   const [c, profile] = await Promise.all([cityData(env, slug), readCityProfile(env, slug)]);
-  return c ? renderCityPage({...c, profile}, env, {month:url?.searchParams.get('month')}) : null;
+  return c ? renderCityPage({...c, profile}, env, {month:url?.searchParams.get('month'),url}) : null;
 }
 
 async function compareIndex(env) {
