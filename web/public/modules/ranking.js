@@ -266,6 +266,17 @@ export function directoryMatches(cities,state) {
 }
 export function rowReason(city,month) {
   const tip=city.editionTip;
+  if (month===1 && SEASONAL_VIEW.month!==1) {
+    const work = {
+      'da-nang':'北京晚八点开会，Space A 日票还能用一小时',
+      'chiang-mai':'北京早九点开会，RealSpace 还没开门',
+      penang:'Settlements 日票到下午五点，晚上开会得换地方',
+    }[city.slug];
+    if (work) {
+      const href=withPlanMonth('/cities/'+encodeURIComponent(city.slug)+'/',month)+'#work';
+      return mountMarkup(`<a class="rank-day-note" href="${esc(href)}">${esc(work)} ›</a>`);
+    }
+  }
   if (!tip || tip.id!==SEASONAL_VIEW.id || month!==SEASONAL_VIEW.month) return esc(city.why);
   const url=withPlanMonth('/cities/'+encodeURIComponent(city.slug)+'/',month)+'#seasonal-note-title-'+tip.id;
   return mountMarkup(`<a class="rank-field-note" href="${esc(url)}"><span>${esc(tip.id)}</span> ${esc(tip.text)} ›</a>`);
@@ -279,7 +290,7 @@ export function renderRow(c, state) {
     `<svg class="micro-bar" viewBox="0 0 40 3" aria-hidden="true"><rect width="40" height="3" class="bar-track"/><rect width="${v === null || v === undefined ? 0 : Math.min(40, v * 4)}" height="3" class="bar-value"/></svg>`;
   return mountMarkup(`<article class="ranking-row" data-city="${esc(c.slug)}" data-score="${c.score ?? ""}" aria-label="${c.rank ? "第" + c.rank + "名，" : ""}${esc(c.name)}" tabindex="-1">
  <span class="rank-number" role="img" aria-label="${c.rank ? "第" + c.rank + "名" : "资料待补"}"><span class="rank-digit" aria-hidden="true">${c.rank ?? "—"}</span></span>
- <a class="rank-photo" href="${esc(withPlanMonth('/cities/'+encodeURIComponent(c.slug)+'/',state.month))}" tabindex="-1" aria-hidden="true">${c.photo ? `<img src="${esc(c.photo)}" alt="" width="960" height="641" loading="lazy" decoding="async" data-photo-label="${esc(c.name)}">` : `<span>${esc(c.name.slice(0, 1))}</span>`}</a>
+ <a class="rank-photo" data-placeholder="${esc(c.name)}" href="${esc(withPlanMonth('/cities/'+encodeURIComponent(c.slug)+'/',state.month))}" tabindex="-1" aria-hidden="true">${c.photo ? `<img src="${esc(c.photo)}" alt="" width="960" height="641" loading="lazy" decoding="async" data-photo-label="${esc(c.name)}">` : `<span>${esc(c.name.slice(0, 1))}</span>`}</a>
  <div class="rank-identity"><a class="rank-city-link" href="${esc(withPlanMonth('/cities/'+encodeURIComponent(c.slug)+'/',state.month))}"><strong>${esc(c.name)}</strong></a><span class="rank-english"><span class="rank-city-name-en">${esc(c.nameEn)}</span><span class="rank-country-separator" aria-hidden="true">·</span><a class="rank-country-link" href="${esc(withPlanMonth('/countries/'+c.countryCode.toLowerCase()+'/',state.month))}" aria-label="查看${esc(c.country)}的城市"><span class="country-flag" role="img" aria-label="${esc(c.country)}旗帜">${["TW", "XK"].includes(c.countryCode) ? `<img src="/flags/${c.countryCode.toLowerCase()}.svg" alt="" width="16" height="12">` : flag(c.countryCode)}</span><span>${esc(c.country)}</span></a></span><p class="rank-reason">${rowReason(c,month)}</p><span class="mobile-visa" title="${esc(c.visa.detail)}">${esc(c.visa.label)} · 旧资料</span></div>
  <div class="rank-metric cost-cell"><span class="metric-mobile-label">月花费</span><strong title="历史估算；${esc(c.budgetBasis)}">${monthlyReference(c.budget,state.budgetCurrency)}</strong><small>${state.budgetCurrency==="CNY"?"CNY":"USD"} / 月</small></div>
  <div class="rank-metric safety-cell"><span class="metric-mobile-label">安全</span><strong>${n(c.scores.safety)}</strong>${bar(c.scores.safety)}</div>

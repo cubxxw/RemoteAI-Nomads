@@ -1,0 +1,95 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {checkMeeting, desks, roomQuestion, timeLabel} from '../public/modules/workday.js';
+import {rankCities, parseState} from '../public/modules/ranking.js';
+import {januaryExample} from '../scripts/readme-discovery.mjs';
+import {workday} from '../src/workday.js';
+import {rainFeature} from '../src/rain-feature.js';
+import {mountMarkup} from '../public/modules/site-path.js';
+import {monthlyReference} from '../public/modules/budget-currency.js';
+
+const catalog = JSON.parse(await readFile(new URL('../public/published-pages/rankings.json', import.meta.url)));
+const [real, enosta, space, settlements] = desks;
+
+test('a weekday day pass must cover both ends of the local meeting',()=>{
+  assert.deepEqual(desks.map(d=>checkMeeting(d,1200,30).fits),[true,false,true,false]);
+  assert.equal(checkMeeting(real,540,30).fits,false);
+  assert.equal(checkMeeting(real,600,30).fits,true);
+  assert.equal(checkMeeting(settlements,1200,30).local,'20:00–20:30');
+  assert.equal(checkMeeting(enosta,1140,30).note,'散会即关门，不能超时');
+  assert.equal(checkMeeting(enosta,1170,30).fits,false);
+  assert.equal(checkMeeting(space,1200,60).fits,true);
+  assert.equal(checkMeeting(space,1200,90).note,'散会前 30 分钟关门');
+  assert.equal(timeLabel(1440),'24:00');
+  assert.equal(checkMeeting(settlements,1320,120).local,'22:00–24:00');
+});
+
+test('every offered meeting stays on the same local date, with midnight as the last end',()=>{
+  for(const desk of desks) for(let start=480;start<=1320;start+=30) for(const duration of [30,60,90,120]){
+    const result = checkMeeting(desk,start,duration);
+    assert.match(result.local,/^\d\d:(00|30)–\d\d:(00|30)$/);
+    assert.equal(result.fits,start>=desk.open+desk.behind && start+duration<=desk.close+desk.behind);
+    assert.ok(roomQuestion(result.local).includes(result.local+' local time'));
+  }
+});
+
+test('the public snapshot, first screen, README and no-script fallback agree',()=>{
+  const readme = januaryExample(catalog);
+  const page = mountMarkup(rainFeature(catalog)+workday(catalog),'/nomads');
+  for (const desk of desks) {
+    const price = monthlyReference(catalog.find(c=>c.slug===desk.slug).budget,'CNY');
+    for (const term of [price,desk.name,desk.url,desk.price]) {
+      assert.ok(page.includes(term),term);
+      assert.ok(readme.includes(term),term);
+    }
+  }
+  assert.equal(page.match(/data-fits="true"/g).length,2);
+  assert.match(page,/19:00–19:30 local time/);
+  assert.match(page,/src="\/nomads\/modules\/workday-ui.js"/);
+  assert.match(page,/href="\/nomads\/compare\/chiang-mai-vs-da-nang\/\?month=1" data-fixed-month/);
+  assert.match(readme,/成都、厦门/);
+  const url = new URL('https://roamorrow.com/nomads/?budget=6000&budgetCurrency=CNY&month=1');
+  assert.ok(readme.includes(`${rankCities(catalog,parseState(url)).length} 城](${url})`));
+  url.searchParams.set('recommendedOnly','1');
+  assert.ok(readme.includes(`${rankCities(catalog,parseState(url)).length} 城（按原资料）](${url})`));
+  assert.doesNotMatch(workday([]),/¥0/);
+  for (const slug of ['penang','chiang-mai','da-nang']) {
+    assert.throws(()=>januaryExample(catalog.filter(c=>c.slug!==slug)),/示例/);
+  }
+});
+
+test('day counts follow the chosen month on cards without changing the catalog',async()=>{
+  const {withRainCounts} = await import('../src/rain-feature.js');
+  const {renderSeasonSummary} = await import('../public/modules/ranking-seasons.js');
+  const data = withRainCounts(catalog);
+  assert.equal(data.filter(c=>c.rainCounts).length,16);
+  const city = data.find(c=>c.slug==='da-nang');
+  assert.match(renderSeasonSummary(city,1),/data-frequent="true">日降水 ≥ 1 mm · 56\/93 天/);
+  assert.match(renderSeasonSummary(city,8),/48\/93 天/);
+  assert.match(renderSeasonSummary(city,2),/\/85 天/);
+  assert.ok(!catalog.some(c=>c.rainCounts));
+  assert.match(roomQuestion('19:00–19:30','zh'),/19:00–19:30.*丢包率/);
+});
+
+test('a failed catalog photo retries its own thumbnail only once',async()=>{
+  const {installPhotoFallback} = await import('../public/modules/photo-fallback.js');
+  let error, replacement;
+  const doc = {
+    addEventListener(event,fn){ if (event==='error') error=fn; },
+    createElement(){ return {setAttribute(){},append(){}}; },
+  };
+  const img = {
+    tagName:'IMG',dataset:{},src:'/nomads/images/city-goa.webp',
+    getAttribute(key){return this[key];},setAttribute(key,value){this[key]=value;},
+    removeAttribute(key){delete this[key];},closest(){return true;},
+    replaceWith(node){replacement=node;},
+  };
+  installPhotoFallback(doc);
+  error({target:img});
+  assert.equal(img.src,'/nomads/images/city-goa.thumb.webp');
+  assert.equal(replacement,undefined);
+  error({target:img});
+  assert.ok(replacement);
+  assert.equal(img.src,undefined);
+});

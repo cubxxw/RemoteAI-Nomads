@@ -19,7 +19,9 @@ export function recommendedMonthRanges(months = []) {
 
 export function renderSeasonSummary(city, month) {
   const url=sitePath(withPlanMonth('/cities/'+encodeURIComponent(city.slug)+'/',month)+'#season');
-  return `<div class="rank-season"><div class="rank-season-heading"><span>原资料推荐月份</span><a href="${escapeHTML(url)}" data-open-season="${escapeHTML(city.slug)}" aria-haspopup="dialog" aria-label="查看${escapeHTML(city.name)}全年气候">全年气候 <span aria-hidden="true">›</span></a></div><strong class="rank-season-range">${recommendedMonthRanges(city.months)}</strong><div class="rank-season-current"><span>${month}月历史均温</span><strong data-season-temperature>${meanText(monthRecord(city,month)?.meanC)}</strong></div></div>`;
+  const sample = city.rainCounts?.[month-1];
+  const rain = sample ? `<a class="season-rain" href="${sitePath('/guides/rain-calendar/')}?a=${encodeURIComponent(city.slug)}&amp;month=${month}#calendar" data-frequent="${sample[0]*2>=sample[1]}">日降水 ≥ 1 mm · ${sample[0]}/${sample[1]} 天 ↗<small>2023–25 年的 ${month} 月合计</small></a>` : '';
+  return `<div class="rank-season"><div class="rank-season-heading"><span>原资料推荐月份</span><a href="${escapeHTML(url)}" data-open-season="${escapeHTML(city.slug)}" aria-haspopup="dialog" aria-label="查看${escapeHTML(city.name)}全年气候">全年气候 <span aria-hidden="true">›</span></a></div><strong class="rank-season-range">${recommendedMonthRanges(city.months)}</strong><div class="rank-season-current"><span>${month}月历史均温</span><strong data-season-temperature>${meanText(monthRecord(city,month)?.meanC)}</strong></div>${rain}</div>`;
 }
 
 export function renderAnnualSeasons(city, selectedMonth) {

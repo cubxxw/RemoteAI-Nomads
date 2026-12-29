@@ -312,6 +312,23 @@ export function initCityPage(root = document.querySelector('#city-guide')) {
       root.querySelector('[data-meeting-date]').textContent = result ? `${result.date}${result.date !== date.value ? ' · 跨日' : ''}` : '请选择有效日期';
       root.querySelector('[data-time-difference]').textContent = timeDifference(date.value, data.timeZone, Number(hour.value));
       root.querySelector('[data-time-difference-date]').textContent = result ? `${date.value} · 换算会议时间` : '选择会议日期后换算';
+      const workday = root.querySelector('[data-workday-link]');
+      if (workday) {
+        const url = new URL(workday.href);
+        const minutes = Number(hour.value)*60;
+        if (minutes>=480 && minutes<=1320) url.searchParams.set('call',String(minutes));
+        else url.searchParams.delete('call');
+        workday.href = url.href;
+      }
+      for (const label of root.querySelectorAll('[data-desk-hours]')) {
+        const [open, close] = label.dataset.deskHours.split(',').map(Number);
+        const [h,m] = (result?.time || '').split(':').map(Number);
+        const start = h*60+m;
+        const weekday = result && new Date(result.date+'T00:00:00Z').getUTCDay();
+        label.textContent = !result ? '' : weekday===0 || weekday===6 ? '周末另询'
+          : start<open ? '开会时还没开门' : start>=close ? '开会时已关门'
+          : start+30>close ? '中途关门' : start+30===close ? '散会即关门' : '时段覆盖';
+      }
       persistPlan();
     }
     date.addEventListener('change',()=>{planDirty=true;updateMeeting();}); hour.addEventListener('change',()=>{planDirty=true;updateMeeting();});

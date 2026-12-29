@@ -1,4 +1,4 @@
-import {monthlyReference} from '../public/modules/budget-currency.js';
+import {monthlyReference, RANKING_FX} from '../public/modules/budget-currency.js';
 import {climateComfort} from '../public/modules/places.js';
 import { KEYS, SEASONAL_VIEW, parseState, rankCities, esc } from '../public/modules/ranking.js';
 
@@ -10,7 +10,7 @@ export const NEEDS_END = '<!-- seasonal:needs:end -->';
 export const DOMESTIC_COUNT = 5;
 export const NEED_COUNT = 3;
 
-const money = amount => '≈$' + Math.round(amount).toLocaleString('en-US');
+const money = amount => monthlyReference(amount,'CNY');
 const cityName = city => city.name.replace(/（[^）]*）/g, '');
 const cityLink = (city,month=SEASONAL_VIEW.month) => `<a href="${origin}/cities/${city.slug}/?month=${month}">${esc(cityName(city))}</a>`;
 const monthMean = (city, month) => city.months?.[month - 1]?.meanC;
@@ -76,9 +76,9 @@ export function renderDomesticBlock(catalog) {
   const group = domesticRecommendations(catalog);
   const month = SEASONAL_VIEW.month;
   const lines = [DOMESTIC_START, '## 国内先看哪里', '', `国内收录 ${group.total} 座城市，其中 ${group.scoredCount} 座有足够数据参与排名。`, '',
-    `<table tabindex="0" aria-label="国内综合推荐，可横向滚动">`,
-    `<thead><tr><th scope="col" nowrap>城市</th><th scope="col" nowrap>历史月参考 / CNY</th><th scope="col" nowrap>${month}月舒适度</th><th scope="col" nowrap>推荐月份</th></tr></thead>`, '<tbody>'];
-  for (const [i, city] of group.cities.entries()) lines.push(`<tr><td nowrap>${i+1}. ${cityLink(city)}</td><td nowrap align="right">${monthlyReference(city.budget,"CNY")}</td><td nowrap align="right">${climateComfort(city.months[month-1])?.toFixed(1)??'—'} / 10</td><td nowrap>${recommendedMonths(city)}</td></tr>`);
+    `<table tabindex="0" aria-label="国内综合推荐">`,
+    `<thead><tr><th scope="col">城市与月参考</th><th scope="col">${month}月舒适度 · 推荐月份</th></tr></thead>`, '<tbody>'];
+  for (const [i, city] of group.cities.entries()) lines.push(`<tr><td>${i+1}. ${cityLink(city)}<br>${monthlyReference(city.budget,"CNY")}</td><td>${climateComfort(city.months[month-1])?.toFixed(1)??'—'} / 10<br>${recommendedMonths(city)}</td></tr>`);
   lines.push('</tbody>', '</table>', '', `[查看全部国内目的地 →](${group.url})`);
   if (group.other.length) {
     lines.push('', `也可以看${group.other.map(city => `${cityLink(city)}${Number.isFinite(monthMean(city,month)) ? '（'+temperature(city,month)+'）' : ''}`).join(' · ')}。气温取${month}月均温，这${group.other.length}座的月预算与评分还在补充。`);
@@ -95,13 +95,46 @@ function needDetail(city, view) {
 
 export function renderNeedsBlock(catalog) {
   const views = needRecommendations(catalog);
-  const lines = [NEEDS_START, '## 按你在意的选', '', `除 1 月避寒外，各组均按 ${SEASONAL_VIEW.month} 月排序。网络与安全列的是历史评分。`, '',
+  const lines = [NEEDS_START, '## 按你在意的选', '', `除 1 月避寒外，各组均按 ${SEASONAL_VIEW.month} 月排序。花费是人民币月参考，网络与安全列的是历史评分。`, '',
     '<table tabindex="0" aria-label="按预算、签证、网络、安全与季节选城市，可横向滚动">',
     '<thead><tr><th scope="col" nowrap>你在意什么</th><th scope="col" nowrap>先看这3座</th></tr></thead>', '<tbody>'];
   for (const view of views) {
     const label=view.label.split(/＋| · /).map(esc).join('<br>');
-    lines.push(`<tr><th scope="row" nowrap>${label}<br><a href="${esc(view.url)}">查看${view.total}城 →</a></th><td nowrap>${view.cities.map(city => `${cityLink(city,view.state.month)} · ${esc(needDetail(city, view))}`).join('<br>')}</td></tr>`);
+    lines.push(`<tr><th scope="row">${label}<br><a href="${esc(view.url)}">查看${view.total}城 →</a></th><td>${view.cities.map(city => `${cityLink(city,view.state.month)} · ${esc(needDetail(city, view))}`).join('<br>')}</td></tr>`);
   }
   lines.push('</tbody>', '</table>', NEEDS_END);
   return lines.join('\n');
+}
+
+// This worked example keeps January even when the monthly ranking rolls forward.
+export const JANUARY_START = '<!-- january:example:start -->';
+export const JANUARY_END = '<!-- january:example:end -->';
+
+export function januaryExample(catalog) {
+  const url = origin+'/?budget=6000&budgetCurrency=CNY&month=1';
+  const domestic = url+'&country=CN';
+  const candidates = ranked(catalog, url);
+  const recommended = url+'&recommendedOnly=1';
+  const penang = catalog.find(c=>c.slug==='penang');
+  if (!Number.isFinite(penang?.budget) || penang.budget*RANKING_FX.cnyPerUSD <= 6000) {
+    throw Error('槟城超预算的示例需要复核。');
+  }
+  const amount = slug => {
+    const city = candidates.find(c=>c.slug===slug);
+    if (!city) throw Error('一月 6,000 元示例需要重新选城或核对预算：'+slug);
+    return monthlyReference(city.budget,'CNY');
+  };
+  return [
+    JANUARY_START,
+    '| 历史月参考 | 工作日买日票，提前办好入场 |',
+    '| --- | --- |',
+    `| **[清迈](${origin}/cities/chiang-mai/?month=1)**<br>${amount('chiang-mai')} | [RealSpace](https://realspacecm.com/day-pass) 300 泰铢，可坐到午夜。换成北京早上九点开会，当地才八点，还没开门。 |`,
+    `| **[岘港](${origin}/cities/da-nang/?month=1)**<br>${amount('da-nang')} | [Enosta 一号店](https://enostaspace.com/co-working) 110,000 越南盾，18:30 关门。[Space A](https://spacea-danang.com/pricing/) 250,000 越南盾，到 20:00，散会后还有半小时。 |`,
+    `| **[槟城](${origin}/cities/penang/?month=1)**<br>${monthlyReference(penang.budget,'CNY')} | 和北京同一时间。[Settlements](https://settlements.work/coworking/) 日票 30 林吉特，只到 17:00。月花费参考也超过了预算。 |`,
+    '',
+    `[一月 ¥6,000 以内的 ${candidates.length} 城](${url}) · [其中一月适合出发的 ${ranked(catalog,recommended).length} 城（按原资料）](${recommended}) · [国内看${ranked(catalog,domestic).map(c=>esc(cityName(c))).join('、')}](${domestic}) · [住一个月要查哪些手续](guides/entry-and-work.md)`,
+    '',
+    `月花费取自历史资料，房型和包含项不统一，按 [${RANKING_FX.date} 欧洲央行汇率](${RANKING_FX.source})换算。[2026-12-29 核对日票](research/2026-12-29-workday.md)，未到店实测，电话亭空位需另问。`,
+    JANUARY_END,
+  ].join('\n');
 }

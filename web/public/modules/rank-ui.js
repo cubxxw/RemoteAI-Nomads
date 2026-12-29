@@ -145,7 +145,7 @@ function render(initial = false,editingBudget=false) {
       el.querySelector(".climate-cell small").textContent = month + "月舒适度";
       el.querySelector(".climate-cell .metric-mobile-label").textContent =
         month + "月舒适度";
-      if (c.editionTip && el.dataset.tipMonth !== String(month)) {
+      if (el.dataset.tipMonth !== String(month)) {
         el.querySelector('.rank-reason').innerHTML = rowReason(c,month);
         el.dataset.tipMonth=String(month);
       }
@@ -245,7 +245,7 @@ function checkpoint() {
 }
 function commit(replace = false) {
   const query = stateParams(state).toString(), url = location.pathname + (query ? '?' + query : '');
-  if (location.pathname + location.search !== url) history[replace ? 'replaceState' : 'pushState']({nomads:true},'',url);
+  if (location.pathname + location.search !== url) history[replace ? 'replaceState' : 'pushState']({nomads:true},'',url + (replace && location.hash === '#workday' ? location.hash : ''));
   savePreference(state, preferenceStorage);
 }
 function finishSearch() {
@@ -290,6 +290,8 @@ function syncControls(editingBudget=false) {
     const html = directoryMatches(data,state);
     if (directory.innerHTML !== html) directory.innerHTML = html;
   }
+  const issueBudget = root.querySelector('[data-issue-budget]');
+  if (issueBudget) issueBudget.hidden = !!state.month && state.month !== SEASONAL_VIEW.month;
   const source = root.querySelector('#rank-cny-source');
   if (source) source.hidden = state.budgetCurrency !== 'CNY';
   const seasonNote = document.querySelector('#rank-season-note');if (seasonNote) seasonNote.hidden = state.season !== SEASONAL_VIEW.id;
