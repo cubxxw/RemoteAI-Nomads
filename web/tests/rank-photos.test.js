@@ -55,6 +55,7 @@ test('a pending photo cannot start during navigation and can resume on cancellat
   enter();
   const ctl=new AbortController();
   win.navigation.dispatchEvent(Object.assign(new Event('navigate'),{destination:{sameDocument:false},signal:ctl.signal}));
+  win.dispatchEvent(Object.assign(new Event('pageshow'),{persisted:false}));
   enter();
   t.mock.timers.tick(500);
   assert.equal(loaded,undefined);
@@ -62,4 +63,28 @@ test('a pending photo cannot start during navigation and can resume on cancellat
   enter();
   t.mock.timers.tick(500);
   assert.equal(loaded,'/nomads/rank-photos/city-da-nang.webp');
+});
+
+test('a new link outside the list gets a fresh pause after history restoration',t=>{
+  const win=new EventTarget();
+  globalThis.window=win;
+  globalThis.location=new URL('https://example.org/nomads/');
+  t.after(()=>{delete globalThis.window;delete globalThis.location;});
+  t.mock.timers.enable({apis:['setTimeout']});
+  let refreshes=0;
+  observeRankPhotos({querySelectorAll(){refreshes++;return [];}});
+  const leave=()=>{
+    const click=new Event('click');
+    Object.defineProperty(click,'target',{value:{closest:()=>({getAttribute:key=>key==='href'?'/nomads/cities/da-nang/':null})}});
+    win.dispatchEvent(click);
+  };
+  leave();
+  t.mock.timers.tick(10000);
+  win.dispatchEvent(Object.assign(new Event('pageshow'),{persisted:true}));
+  assert.equal(refreshes,1);
+  leave();
+  t.mock.timers.tick(3000);
+  assert.equal(refreshes,1);
+  t.mock.timers.tick(9000);
+  assert.equal(refreshes,2);
 });

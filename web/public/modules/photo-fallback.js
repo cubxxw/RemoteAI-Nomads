@@ -58,6 +58,7 @@ export function installPhotoFallback(doc) {
 export function observeRankPhotos(list) {
   const pending = new Map();
   let leaving = false;
+  let retry;
   const activate = link => {
     pending.delete(link);
     const source = link.querySelector('template[data-rank-image]');
@@ -100,10 +101,12 @@ export function observeRankPhotos(list) {
   // still start photo downloads while the next document waits for headers.
   function resume() {
     if (!leaving) return;
+    clearTimeout(retry);
     leaving = false;
     refresh();
   }
   function pause() {
+    clearTimeout(retry);
     leaving = true;
     disconnect();
   }
@@ -115,15 +118,17 @@ export function observeRankPhotos(list) {
     });
     window.navigation.addEventListener('navigateerror',resume);
   } else {
-    list.addEventListener('click', event => {
-      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      const anchor = event.target.closest('a[href]');
-      if (anchor && !anchor.target && !event.defaultPrevented && anchor.pathname !== location.pathname) {
+    window.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target.closest?.('a[href]:not([download])');
+      if (!anchor || !['','_self'].includes(anchor.getAttribute('target') || '')) return;
+      const url = new URL(anchor.getAttribute('href'), location.href);
+      if (url.origin === location.origin && url.pathname !== location.pathname) {
         pause();
-        setTimeout(resume, 12000);
+        retry = setTimeout(resume, 12000);
       }
     });
   }
-  window.addEventListener('pageshow',resume);
+  window.addEventListener('pageshow',event=>{if(event.persisted)resume();});
   return refresh;
 }
