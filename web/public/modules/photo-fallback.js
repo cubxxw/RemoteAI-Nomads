@@ -27,8 +27,12 @@ export function photoFallbackNode(img, doc) {
 export function installPhotoFallback(doc) {
   const replaceFailed = img => {
     if (img?.tagName !== 'IMG' || img.dataset?.fallbackApplied === 'true') return;
-    // Only retry full-size city files. The thumbnail cannot match this pattern.
+    // Card rendition → same city's original → thumbnail → labelled placeholder.
     const src = img.getAttribute('src') || '';
+    if (img.closest?.('.rank-photo') && /^\/(?:nomads\/)?rank-photos\/city-[a-z0-9-]+\.webp$/.test(src)) {
+      img.setAttribute('src',src.replace('/rank-photos/','/images/'));
+      return;
+    }
     if (img.closest?.('.rank-photo') && /^\/(?:nomads\/)?images\/city-[a-z0-9-]+\.webp$/.test(src)) {
       img.setAttribute('src',src.replace(/\.webp$/,'.thumb.webp'));
       return;
@@ -53,11 +57,17 @@ export function installPhotoFallback(doc) {
 // the card settles near the viewport. No-script readers get a normal lazy img.
 export function observeRankPhotos(list) {
   const pending = new Map();
+  let leaving = false;
+  let retry;
   const activate = link => {
     pending.delete(link);
     const source = link.querySelector('template[data-rank-image]');
-    if (!source || !list.contains(link)) return;
+    if (leaving || !source || !list.contains(link)) return;
     const image = source.content.firstElementChild;
+    const full = image.getAttribute('src');
+    if (list.hasAttribute('data-card-photos') && /^\/(?:nomads\/)?images\/city-[a-z0-9-]+\.webp$/.test(full)) {
+      image.setAttribute('src',full.replace('/images/', '/rank-photos/'));
+    }
     image.fetchPriority = 'low';
     link.replaceChildren(image);
   };
@@ -65,7 +75,7 @@ export function observeRankPhotos(list) {
     for (const {target, isIntersecting} of entries) {
       clearTimeout(pending.get(target));
       pending.delete(target);
-      if (!isIntersecting) continue;
+      if (leaving || !isIntersecting) continue;
       pending.set(target, setTimeout(() => {
         observer.unobserve(target);
         activate(target);
@@ -73,14 +83,52 @@ export function observeRankPhotos(list) {
     }
   }, {rootMargin: '64px 0px'});
 
-  return () => {
+  function disconnect() {
     if (observer) observer.disconnect();
     for (const timer of pending.values()) clearTimeout(timer);
     pending.clear();
+  }
+  function refresh() {
+    disconnect();
+    if (leaving) return;
     for (const source of list.querySelectorAll('template[data-rank-image]')) {
       const link = source.parentElement;
       if (observer) observer.observe(link);
       else activate(link);
     }
-  };
+  }
+  // pagehide fires too late. On a slow connection the previous page can
+  // still start photo downloads while the next document waits for headers.
+  function resume() {
+    if (!leaving) return;
+    clearTimeout(retry);
+    leaving = false;
+    refresh();
+  }
+  function pause() {
+    clearTimeout(retry);
+    leaving = true;
+    disconnect();
+  }
+  if (window.navigation) {
+    window.navigation.addEventListener('navigate', event => {
+      if (event.destination.sameDocument || event.downloadRequest != null || event.defaultPrevented) return;
+      pause();
+      event.signal.addEventListener('abort',resume,{once:true});
+    });
+    window.navigation.addEventListener('navigateerror',resume);
+  } else {
+    window.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target.closest?.('a[href]:not([download])');
+      if (!anchor || !['','_self'].includes(anchor.getAttribute('target') || '')) return;
+      const url = new URL(anchor.getAttribute('href'), location.href);
+      if (url.origin === location.origin && url.pathname !== location.pathname) {
+        pause();
+        retry = setTimeout(resume, 12000);
+      }
+    });
+  }
+  window.addEventListener('pageshow',event=>{if(event.persisted)resume();});
+  return refresh;
 }
