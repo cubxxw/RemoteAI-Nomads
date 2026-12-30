@@ -26,8 +26,8 @@ test('saved filters choose the compact heading before any ranking markup can pai
 test('explicit URL keeps its server results visible and takes precedence over saved filters',async()=>{
   assert.deepEqual(await startup({search:'?country=CN',compact:true,records:{'nomads-ranking-view-v1':preference('country=JP')}}),{rankingIntro:'compact',rankingLayout:'cards'});
 });
-test('returning without filters keeps the compact heading without hiding usable server results',async()=>{
-  assert.deepEqual(await startup({records:{'nomads-ranking-visited-v1':'true'}}),{rankingIntro:'compact',rankingLayout:'cards'});
+test('returning without filters still shows the current issue, even with the former visit flag',async()=>{
+  assert.deepEqual(await startup({records:{'nomads-ranking-visited-v1':'true'}}),{rankingIntro:'expanded',rankingLayout:'cards'});
 });
 test('journey month restoration also prevents default-city flashes',async()=>{
   const result=await startup({records:{'nomads-trip-month-v1':'11'}});

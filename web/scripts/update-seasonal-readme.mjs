@@ -1,3 +1,5 @@
+import {featuredFilm as film} from '../src/monthly-film.js';
+import {monthlyPicks} from '../src/monthly-picks.js';
 import {climateStrip} from './readme-climate.mjs';
 import {RANKING_FX, monthlyReference} from '../public/modules/budget-currency.js';
 import {climateComfort} from '../public/modules/places.js';
@@ -150,35 +152,39 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     return `[对比${a.name}与${b.name}](${siteOrigin}/compare/${key}/?month=${month})`;
   }));
   const rankingUrl=`${siteOrigin}/?${stateParams(editionState())}`;
-  // Allow GitHub to wrap between complete prices. Keep the reading order on phones.
+  const issue=monthlyPicks(catalog,editorial);
+  const entries = issue.picks.map((c,index)=>{
+    const label=c.domestic?'国内':index===0?'首选':'0'+(index+1);
+    const reason=c.advice || '查看当地气候、历史开销和入境条件。';
+    const rain=c.rain.replace(' mm','&nbsp;mm');
+    return `**${label} · [${esc(c.name)}](${siteOrigin}${c.path})**　${c.cost} · ${c.temperature} · ${rain}<br>\n**${esc(c.fit||'出发建议')}**　${esc(reason)}`;
+  });
   const lines = [
     START,
+    `## ${year} 年 ${month} 月去哪住？`,
+    '',
+    `RemoteAI Nomads 收录 **${catalog.length} 城**<br>\n[当季 ${issue.count} 城](${rankingUrl}) · [¥6,000 内 ${issue.withinBudget} 城](${siteOrigin}${issue.budget}) · [国内同预算](${siteOrigin}${issue.domestic})`,
+    '',
+    '**综合前三与国内备选**　历史月花费、月均温、月降水量。天气取 2023–2025 年同期平均。',
+    '',
+    entries.join('\n\n'),
+    '',
+    `[${month} 月攻略](${guideUrl})　·　[逐城来源](guides/seasonal-${edition.month}.md)　·　[租房与工位](research/2026-12-29-workday.md)　·　[官网选城](${siteOrigin}/)`,
+    '',
+    `### [${film.id.replace('-', '.')} 短片 · ${film.title}](${siteOrigin}${film.path})`,
+    '',
+    `[![播放短片 · ${film.question}（${film.length}）](web/public${film.path}banner.webp)](${siteOrigin}${film.path})`,
+    '',
+    `[按城市看](${siteOrigin}${film.path}#chapters) · [直接播放 MP4](${siteOrigin}${film.path}tour.mp4) · [资料与照片署名](${film.source})`,
+    '',
     '## 每月十城',
     '',
-    `**${year} 年 ${month} 月刊**　按 ${month} 月的出行条件排序。计划一月出发，可以[切到一月排行](${siteOrigin}/?month=1&recommendedOnly=1)。`,
+    `**${month} 月综合推荐**　先筛适合当月出发的城市，再按安全、花费、气候、游民氛围、网络和生活条件排序。[排序方法](web/docs/data-and-methods.md) · [看${month}月全部推荐](${rankingUrl})`,
     '',
-    '<details>',
-    `<summary>展开 ${month} 月十城、三城气温图与订房提醒</summary>`,
-    '',
-    `[![三城全年气温曲线与${month}月历史花费](docs/images/nomads-climate.svg)](${guideUrl})`,
-    '',
-    `[月预算 ¥6,000 以内](${siteOrigin}/?budget=6000&budgetCurrency=CNY&month=${month}&season=${edition.month}) · [${month} 月国内旅居](${siteOrigin}/?country=CN&month=${month}) · [提前看 1 月避寒](${siteOrigin}/?preset=winter&abroad=1)`,
-    '',
-    `曲线从一月读到十二月，纵轴统一为 10–35°C。圆点标出${month}月均温，${compareLabels.map(({slug,name})=>name+' '+catalog.find(c=>c.slug===slug).months[month-1].meanC.toFixed(1)+'°C').join('，')}。`,
-    '',
-    pairs.join(' · '),
-    '',
-    `### ${month} 月十城`,
-
-    '',
-    `[看${month}月全部推荐](${rankingUrl}) · [读${month}月旅居指南](${guideUrl}) · [本期城市观察](guides/seasonal-${edition.month}.md)`,
-    '',
-    `${edition.updated_at} 补查十城的出行或办公条件。月花费为历史参考，人民币按 [${RANKING_FX.date} 欧洲央行汇率](${RANKING_FX.source})换算。舒适度来自历史气候，满分 10 分。`,
-    '',
-    '大陆普通护照的入境标签只供初筛，停留期限和工作许可请[分开查](guides/entry-and-work.md)。',
+    '舒适度满分 10 分。入境标签按中国大陆普通护照，免签不等于可以工作。[查停留和工作许可](guides/entry-and-work.md)',
     '',
     `<table aria-label="${year}年${month}月十城推荐">`,
-    `<thead><tr><th scope="col" width="379">城市月花费</th><th scope="col" width="411">${month}月舒适度与提醒</th></tr></thead>`,
+    `<thead><tr><th scope="col" width="396">城市与月费</th><th scope="col" width="394">${month}月舒适度</th></tr></thead>`,
     '<tbody>',
   ];
   for (const [i,city] of cities.entries()) {
@@ -190,9 +196,16 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     if (clauses.length > 1 && clauses[0] === temp) clauses.shift();
     const note = clauses.map(esc).join(/^[A-Za-z]+$/.test(clauses[0]) ? ' ' : '，');
     const position = i+1;
-    lines.push(`<tr><td>${position}&nbsp;${link}　 <strong>${amount}</strong> ≈${cost(city)}</td><td>${temp} · ${comfort}分 ${flag(city.countryCode)}${visaLabels[city.visa.code]}　　 ${note}</td></tr>`);
+    const fit=issue.top[i].fit;
+    const label=fit?`<strong>${esc(fit)}</strong><br>`:'';
+    lines.push(`<tr><td>${position}&nbsp;${link}<br>${flag(city.countryCode)}${visaLabels[city.visa.code]}<br><strong>${amount}</strong> ≈${cost(city)}</td><td>${label}${temp} · ${comfort}分<br>${note}</td></tr>`);
   }
-  lines.push('</tbody>','</table>','','</details>',END);
+  lines.push('</tbody>','</table>','',
+    `${edition.updated_at} 补查十城的出行或办公条件。历史月花费的房型和包含项不统一，按 [${RANKING_FX.date} 欧洲央行汇率](${RANKING_FX.source})换算。网络评分来自历史资料，订房前还要在房间里试网。`,'',
+    `### ${month} 月资源 · 三城怎么选`,'',
+    `[![三城全年气温曲线与${month}月历史花费](docs/images/nomads-climate.svg)](${guideUrl})`,'',
+    `圆点标出${month}月均温，${compareLabels.map(({slug,name})=>name+' '+catalog.find(c=>c.slug===slug).months[month-1].meanC.toFixed(1)+'°C').join('，')}。横轴从一月到十二月，纵轴统一为 10–35°C。`,'',
+    pairs.join(' · '),'',END);
   const block=lines.join('\n');assertReaderCopy(block);return block;
 }
 
@@ -229,7 +242,7 @@ export async function generateSeasonalReadme({
   const updated=replaceSeasonalBlocks(original,table,changes,[
     {start:'<!-- reading:start -->',end:'<!-- reading:end -->',block:[
       '<!-- reading:start -->',
-      `### [一月试算](#一月6000-元怎么选)　[${SEASONAL_VIEW.month} 月十城](#每月十城)　[国内](#国内先看哪里)`,
+      `**[${SEASONAL_VIEW.month} 月十城](#每月十城)　[国内](#国内先看哪里)　[按需求选](#按你在意的选)　[工具](#出发前用得上的工具)**`,
       '<!-- reading:end -->',
     ].join('\n')},
     {start:JANUARY_START,end:JANUARY_END,block:januaryExample(catalog)},

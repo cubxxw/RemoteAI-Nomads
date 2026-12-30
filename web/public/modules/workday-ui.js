@@ -15,6 +15,7 @@ let comparing = false;
 function syncMeetingLinks() {
   const {dataset}=document.querySelector('#ranking-root');
   for (const link of document.querySelectorAll('#ranking-root a[href*="/cities/"]')) {
+    if (link.hasAttribute('data-fixed-month')) continue;
     const url=new URL(link.href);
     const slug=url.pathname.match(/\/cities\/([^/]+)\/$/)?.[1];
     if (url.origin!==location.origin || !desks.some(d=>d.slug===slug)) continue;

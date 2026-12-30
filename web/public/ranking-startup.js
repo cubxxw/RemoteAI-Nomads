@@ -6,7 +6,6 @@
   let savedFilters = false, journeyMonth = false;
   presentation.rankingLayout = 'cards';
   try {
-    compact ||= localStorage.getItem('nomads-ranking-visited-v1') === 'true';
     if (localStorage.getItem('nomads-ranking-layout-v1') === 'list') presentation.rankingLayout = 'list';
     try {
       const saved = JSON.parse(localStorage.getItem('nomads-ranking-view-v1'));

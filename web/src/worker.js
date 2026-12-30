@@ -1,3 +1,4 @@
+import {films,filmPage} from './monthly-film.js';
 import {agentConnectPage} from './agent-connect.js';
 import { renderCountryIndex, renderCountryPage, renderGuides, renderCompareIndex, renderAbout } from './content-pages.js';
 import { renderCityPage } from './city-page.js';
@@ -205,7 +206,7 @@ const application = {
         const links = [];
         if (env.PREVIEW === "false") {
           links.push("/", "/destinations/", "/guides/", "/compare/", "/about/", "/developers/");
-          links.push(...articlePaths());
+          links.push(...articlePaths(), ...films.map(film => film.path));
           for (const c of await list(
             env.DB,
             "SELECT slug FROM cities WHERE publication_status='published'",
@@ -256,6 +257,7 @@ const application = {
         .filter(Boolean)
         .map(decodeURIComponent);
       if (!bits.length) page = await rankingPage(env, url);
+      else if (bits.length === 2 && bits[0] === "films") page = filmPage(bits[1],env);
       else if (bits.length === 1 && bits[0] === "developers")
         page = agentConnectPage();
       else if (bits.length === 1 && bits[0] === "destinations")

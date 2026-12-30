@@ -1,3 +1,4 @@
+import './film-ui.js';
 import {openShare} from './share-ui.js';
 import {initRankingPresentation} from './ranking-presentation.js';
 import {installRankingSeasons,renderSeasonSummary} from './ranking-seasons.js';
@@ -441,7 +442,7 @@ function applyPreset(key) {
   change(() => { state.weights = {...preset.weights};state.warm = !!preset.warm;state.visa = preset.visa || '';applyRankingFilter(state,'month',preset.month || state.month); });
 }
 root.addEventListener('click', event => {
-  const shortcut = event.target.closest('a.rank-issue-link,a[data-issue-budget]');
+  const shortcut = event.target.closest('a[data-month-view],a.rank-issue-link,a[data-issue-budget]');
   if (shortcut && !event.defaultPrevented && event.button===0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && shortcut.origin===location.origin) {
     event.preventDefault();
     const example = parseState(new URL(shortcut.href));
@@ -662,4 +663,3 @@ document.querySelectorAll('[data-ranking-controls]').forEach(controls=>{controls
 document.querySelectorAll('[data-ranking-wait-control]').forEach(control=>{control.disabled=false;});
 const readiness=document.querySelector('[data-ranking-readiness]');if(readiness)readiness.hidden=true;
 document.documentElement.removeAttribute('data-ranking-restoring');
-try { preferenceStorage.setItem('nomads-ranking-visited-v1', 'true'); } catch {}
