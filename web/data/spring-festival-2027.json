@@ -1,0 +1,168 @@
+{
+  "checkedOn": "2026-12-31",
+  "holiday": "内地 2 月 5 日（除夕）至 13 日放假，1 月 31 日、2 月 14 日上班。",
+  "holidayUrl": "https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html",
+  "lead": "初一中午才到，选上海看灯。广州天河花市和香港维园年宵都已收市。",
+  "cities": [
+    {
+      "slug": "guangzhou",
+      "event": "天河迎春花市",
+      "when": "2 月 2 日 8:30 至 6 日凌晨 2:00",
+      "confirmed": true,
+      "scene": "去天河体育中心挑年花、逛工艺摊。花街上还有两档金鱼。",
+      "tip": "只有除夕有空，就把花街放在年夜饭前。初一睡醒再去就晚了。",
+      "crowd": "51 万人次",
+      "scope": "2026 天河花市 4 天，截至除夕午夜",
+      "links": [
+        [
+          "花市安排",
+          "https://www.thnet.gov.cn/gzjg/qzf/qscjgj/gsgg/content/post_11139157.html"
+        ],
+        [
+          "南方+ 统计",
+          "https://static.nfnews.com/content/202602/20/c12181333.html"
+        ]
+      ]
+    },
+    {
+      "slug": "hong-kong",
+      "event": "维园年宵",
+      "when": "1 月 31 日至 2 月 6 日清晨",
+      "confirmed": true,
+      "scene": "去铜锣湾维多利亚公园，沿着年花摊逛到卖年宵小物的干货区。",
+      "tip": "想慢慢挑花，选除夕前的白天。除夕夜有会，留足回住处的时间。",
+      "crowd": "超 21 万人次",
+      "scope": "2026 除夕当天，仅维园年宵",
+      "links": [
+        [
+          "食环署日程",
+          "https://www.fehd.gov.hk/sc_chi/events/cnyf2027/"
+        ],
+        [
+          "维园摊位",
+          "https://www.info.gov.hk/gia/general/202610/07/P2026100700652.htm"
+        ],
+        [
+          "除夕客流",
+          "https://www.info.gov.hk/gia/general/202602/17/P2026021700550p.htm"
+        ]
+      ]
+    },
+    {
+      "slug": "shanghai",
+      "event": "豫园灯会",
+      "when": "1 月 15 日至 2 月 21 日",
+      "confirmed": true,
+      "scene": "先看豫园商城的羊年灯彩，再沿方浜中路往外滩走。",
+      "tip": "初一后仍有灯可看。能调行程就选假期后的工作日，先查当天票务和入场时段。",
+      "crowd": "600 万人次",
+      "scope": "2026 灯会全程 37 天，含商城客流",
+      "links": [
+        [
+          "灯区与票务",
+          "https://www.shanghai.gov.cn/nw4411/20261224/19772c987602403584e3bb4b26bfbbfd.html"
+        ],
+        [
+          "市文旅局回顾",
+          "https://whlyj.sh.gov.cn/gqfc/20260306/865c057fe14745bf9e3d08e62a41f5f6.html"
+        ]
+      ]
+    },
+    {
+      "slug": "penang",
+      "event": "乔治市庙会",
+      "when": "2 月 14 日 16:00–23:00",
+      "confirmed": true,
+      "scene": "想逛宗祠会馆，留一晚给乔治市古迹区。上届沿 12 条街串起 23 家宗祠会馆，还有手艺摊和小吃。",
+      "tip": "当天内地补班。按北京时间上班，傍晚散会还能赶上。13 日返程就来不及了。",
+      "crowd": "约 20 万人次",
+      "scope": "2026 正月初五庙会，主办方估算",
+      "links": [
+        [
+          "槟州旅游日历",
+          "https://mypenang.gov.my/view_events.php?id=OTYwYUhTQUJRK0F1WCtRRldPY05sdz09"
+        ],
+        [
+          "主办方估数",
+          "https://www.orientaldaily.com.my/news/north/2026/02/22/799208"
+        ]
+      ]
+    },
+    {
+      "slug": "xiamen",
+      "event": "园博苑灯会",
+      "when": "1 月 1 日开幕，春节场次待核",
+      "confirmed": false,
+      "scene": "水岸边看发光水母，带孩子可以挑海洋灯组和互动装置。公布的开放时段为 16:00–22:00。",
+      "tip": "先查出行当日能否购票。住在岛内又要开晚间会议，另留一晚去集美。",
+      "crowd": "43.97 万人次",
+      "scope": "2026 春节假期园博苑全园，含白天游客",
+      "links": [
+        [
+          "厦门广电预告",
+          "https://www.xmtv.cn/xmtv/2026-12-30/302f0a48d3d4a6df.html"
+        ],
+        [
+          "全园客流",
+          "https://www.xmnn.cn/xxpd/jrbk/202602/t20260226_412221.html"
+        ]
+      ]
+    },
+    {
+      "slug": "quanzhou",
+      "event": "古城看非遗",
+      "when": "2027 展演时间待核",
+      "confirmed": false,
+      "scene": "沿中山路骑楼走到西街钟楼。上届街巷里有舞龙舞狮、少林花拳和非遗手作。",
+      "tip": "想看某一场，等节目单再定路线。初二有会，住处和工位尽量选在古城同一侧。",
+      "crowd": "28.50 万人次",
+      "scope": "2026 正月初二古城全天人流",
+      "links": [
+        [
+          "泉州古城回顾",
+          "https://www.quanzhou.gov.cn/zfb/xxgk/zfxxgkzl/qzdt/qzyw/202602/t20260220_3268655.htm"
+        ]
+      ]
+    },
+    {
+      "slug": "beijing",
+      "event": "地坛庙会",
+      "when": "2027 日期待核",
+      "confirmed": false,
+      "scene": "想看老北京年俗，往届地坛有仿清祭地表演、民间花会和老字号小吃。",
+      "tip": "等地坛公园公布演出和撤展时间。怕冷就少排户外项目，在附近安排室内午休。",
+      "crowd": "超 60 万人次",
+      "scope": "2025 地坛庙会 7 天，未计龙潭庙会",
+      "links": [
+        [
+          "北京日报回顾",
+          "https://www.visitbeijing.com.cn/article/4LPrqA2rN6m"
+        ],
+        [
+          "2026 闭园通告",
+          "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202602/t20260223_4534728.html"
+        ]
+      ]
+    },
+    {
+      "slug": "singapore",
+      "event": "春到河畔",
+      "when": "2027 场次待核",
+      "confirmed": false,
+      "scene": "滨海湾花园适合一家人边走边看灯。上届还能猜灯谜、写挥春、逛美食街。",
+      "tip": "想带孩子参加互动，等主办方公布时段。先留一晚机动，遇雨可以换天。",
+      "crowd": "超 106 万人次",
+      "scope": "2026 年 2 月 15–24 日，共 10 天",
+      "links": [
+        [
+          "宗乡总会回顾",
+          "https://sfcca.sg/2026/03/16/春到河畔2026-四十周年盛典华丽收官/"
+        ],
+        [
+          "活动官网",
+          "https://riverhongbao.sg/event-info.html"
+        ]
+      ]
+    }
+  ]
+}

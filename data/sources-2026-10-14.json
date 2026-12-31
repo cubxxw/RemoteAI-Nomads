@@ -2156,6 +2156,41 @@
       "read_scope": "opened_official_body",
       "editorial_summary": "重新读到2026-03-26近期避免赴日提醒，本期继续排除日本；不宣称完成全部国家风险复核。",
       "use": "used_with_limits"
+    },
+    {
+      "id": "CNY27-CN-HOLIDAY",
+      "platform": "Official",
+      "url": "https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html",
+      "published_at": "2026-11-05",
+      "retrieved_on": "2026-12-31",
+      "author": "国务院办公厅",
+      "read_scope": "核对公开正文，未读社交评论或视频",
+      "editorial_summary": "2027 年内地春节 2 月 5–13 日放假调休，1 月 31 日、2 月 14 日上班。",
+      "use": "used_with_limits"
+    },
+    {
+      "id": "CNY27-MY-PGT",
+      "platform": "Official",
+      "url": "https://mypenang.gov.my/view_events.php?id=OTYwYUhTQUJRK0F1WCtRRldPY05sdz09",
+      "published_at": null,
+      "retrieved_on": "2026-12-31",
+      "author": "Penang Global Tourism",
+      "read_scope": "核对公开正文，未读社交评论或视频",
+      "editorial_summary": "2027 年槟城庙会列在 2 月 14 日 16:00–23:00，地点为乔治市古迹区。网页年度概数不作本届预报。",
+      "use": "used_with_limits",
+      "review_after": "2027-01-15",
+      "review_reason": "复查庙会时段和活动街区。"
+    },
+    {
+      "id": "CNY27-MY-OD",
+      "platform": "News",
+      "url": "https://www.orientaldaily.com.my/news/north/2026/02/22/799208",
+      "published_at": "2026-02-22",
+      "retrieved_on": "2026-12-31",
+      "author": "东方日报（马来西亚）",
+      "read_scope": "核对公开正文，未读社交评论或视频",
+      "editorial_summary": "2026 年槟城庙会覆盖 12 条街道、23 家宗祠会馆，主办方估计约 20 万人次。",
+      "use": "used_with_limits"
     }
   ]
 }

@@ -1,3 +1,4 @@
+import {springFestival} from './spring-festival.js';
 import {filmTeaser} from './monthly-film.js';
 import {workday} from './workday.js';
 import {rainFeature, withRainCounts} from './rain-feature.js';
@@ -185,7 +186,7 @@ export function rankingPageFromData(catalog, url) {
   // Server fallback for explicit filter links. The early startup script also
   // chooses the presentation for returning visitors before markup can paint.
   const heroCompact = !!stateParams({...state, limit: 40}).toString();
-  const hero = rankingIntro(heroCompact, data);
+  const hero = springFestival(data) + rankingIntro(heroCompact, data);
   const topicScenes = `<nav class="rank-scene-topics" aria-label="旅居专题"><a class="scene-topic scene-topic-wide" href="/guides/${SEASONAL_VIEW.guideSlug}/">${sceneFigure('coastal-workday', {className: 'scene-topic-figure', sizes: '(max-width:700px) 92vw, 38vw'})}<span class="scene-topic-copy"><strong>${SEASONAL_VIEW.month} 月去哪旅居</strong><small>当季目的地、住房与远程办公</small></span></a><a class="scene-topic" href="/guides/beijing-time-remote-work/">${sceneFigure('neighborhood-cafe', {className: 'scene-topic-figure', sizes: '(max-width:700px) 92vw, 28vw'})}<span class="scene-topic-copy"><strong>按北京时间上班</strong><small>时差与会议时间怎么安排</small></span></a><div class="scene-topic-links"><strong>更多旅居专题</strong><a href="${rainPath}">16 城逐日降水</a><a href="/guides/kitchen-rent-break-even/">厨房房差计算器</a><a href="/guides/arrival-meeting-time/">落地与开会时间</a><a href="/guides/monthly-budget-5000/">月预算 5000 元</a><a href="/guides/chinese-passport-long-stay/">中国护照长住</a></div></nav>`;
   const budgetMonth=displayMonth(state);
   const body = `<link rel="stylesheet" href="/ranking-controls.css"><link rel="stylesheet" href="/ranking-presentation.css"><link rel="stylesheet" href="/ranking-seasons.css"><script src="/ranking-startup.js" data-compact="${heroCompact}"></script><div id="ranking-root" class="rank-app" data-budget="${state.budget||''}" data-budget-currency="${state.budgetCurrency}">${hero}${filmTeaser()}${workday(data)}<p data-ranking-readiness role="status">正在恢复选城偏好…</p><div data-ranking-controls inert aria-busy="true">
