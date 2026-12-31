@@ -14,6 +14,7 @@ import { esc, external, shell } from "./render.js";
 import {mountedRequest, publicURL} from './site-path.js';
 import {cityGuideResponse} from './city-guide-pages.js';
 import {destinationDirectoryPage} from './destination-directory.js';
+import {cityImageURL} from './seo-metadata.js';
 import {publishedArticles, articlePaths} from './article-catalog.js';
 
 const joined = `SELECT c.*, k.name_zh AS country_name FROM cities c JOIN countries k ON k.id=c.country_id`;
@@ -204,14 +205,18 @@ const application = {
         );
       if (url.pathname === "/sitemap.xml") {
         const links = [];
+        const images = new Map();
         if (env.PREVIEW === "false") {
           links.push("/", "/destinations/", "/guides/", "/compare/", "/about/", "/developers/");
           links.push(...articlePaths(), ...films.map(film => film.path));
           for (const c of await list(
             env.DB,
-            "SELECT slug FROM cities WHERE publication_status='published'",
-          ))
-            links.push("/cities/" + c.slug + "/");
+            "SELECT slug,photo_url,photo_credit,photo_source FROM cities WHERE publication_status='published'",
+          )) {
+            const path = "/cities/" + c.slug + "/";
+            links.push(path);
+            images.set(path, cityImageURL(c, env));
+          }
           for (const p of await list(
             env.DB,
             "SELECT slug,kind FROM editorial_pages WHERE status='published'",
@@ -224,8 +229,17 @@ const application = {
                 "/",
             );
         }
+        const dates = new Map(publishedArticles().map(article => [article.path, article.updatedAt]));
+        const entries = [...new Set(links)].map(path => {
+          const modified = dates.get(path);
+          const image = images.get(path);
+          return `<url><loc>${esc(publicURL(path, env))}</loc>`
+            + (modified ? `<lastmod>${esc(modified)}</lastmod>` : "")
+            + (image ? `<image:image><image:loc>${esc(image)}</image:loc></image:image>` : "")
+            + "</url>";
+        });
         return new Response(
-          `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...new Set(links)].map((l) => {const modified=publishedArticles().find(a=>a.path===l)?.updatedAt;return `<url><loc>${esc(publicURL(l, env))}</loc>${modified ? `<lastmod>${esc(modified)}</lastmod>` : ''}</url>`;}).join("")}</urlset>`,
+          `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${entries.join("")}</urlset>`,
           { headers: { "Content-Type": "application/xml" } },
         );
       }
@@ -285,7 +299,7 @@ const application = {
         page = {
           title: "这个地方还没有页面",
           description: "返回城市目录继续查找。",
-          body: '<div class="empty"><h1>这一页，还没写到。</h1><p>可以从城市目录重新找起。</p><a class="button" href="/cities/">回到城市目录</a></div>',
+          body: '<div class="empty"><h1>这一页，还没写到。</h1><p>可以从城市目录重新找起。</p><a class="button" href="/destinations/">回到城市目录</a></div>',
         };
       }
       // Query state is shareable, but only the clean public page is indexable.

@@ -47,3 +47,21 @@ test('invalid JSON-LD node shapes are reported without crashing the audit', () =
     assert.ok(report.errors.some(item => item.code === 'invalid_schema'), schema);
   }
 });
+
+test('city image audit matches sitemap URLs to the rendered cover, social cards and structured data', () => {
+  const url = origin + '/cities/example/';
+  const src = '/nomads/images/city-example.webp';
+  const image = new URL(src, origin).href;
+  const schema = JSON.stringify({'@graph': [
+    {'@type':'WebPage', primaryImageOfPage:image},
+    {'@type':'Place', image:{'@type':'ImageObject', contentUrl:image}},
+  ]});
+  const body = html(url, {schema, links:`<figure class="city-cover"><img src="${src}"></figure>`})
+    .replace('</head>', `<meta name="twitter:image" content="${image}"><meta property="og:image" content="${image}"></head>`);
+  const audit = (images, page = body) => auditPages({origin, pages:[{url, html:page}], sitemap:[url], sitemapImages:new Map([[url, images]])});
+  assert.equal(audit([image]).errors.length, 0);
+  for (const report of [audit([]), audit([image, image]), audit([origin + '/images/city-other.webp']),
+    audit([image], body.replace('twitter:image', 'missing')), audit([image], body.replace('primaryImageOfPage', 'missing'))]) {
+    assert.ok(report.errors.some(error => error.code === 'city_image_mismatch'));
+  }
+});

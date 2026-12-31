@@ -1,5 +1,13 @@
 import {publicURL} from './site-path.js';
 
+// Only the city's own credited, full-size public asset is a search preview.
+// The same rule applies to the rendered page and its image sitemap entry.
+export function cityImageURL(city, env) {
+  if (!/^[a-z0-9-]+$/.test(city.slug) || city.photo_url !== `/images/city-${city.slug}.webp`
+      || !city.photo_credit?.trim() || !city.photo_source?.startsWith('https://')) return null;
+  return publicURL(city.photo_url, env);
+}
+
 const sections = {
   cities: {name: '城市目录', path: '/destinations/'},
   guides: {name: '出发指南', path: '/guides/'},
@@ -25,6 +33,8 @@ export function pageStructuredData({jsonld, path, title, description, env, index
   const pageType = path === '/about/' ? 'AboutPage'
     : ['/', '/cities/', '/guides/', '/compare/'].includes(path) ? 'CollectionPage' : 'WebPage';
   const page = {'@type': pageType, '@id': url + '#webpage', url, name: title, description, inLanguage: 'zh-CN',
+    ...(place?.['@id'] ? {mainEntity: {'@id': place['@id']}} : {}),
+    ...(place?.image?.contentUrl ? {primaryImageOfPage: place.image.contentUrl} : {}),
     ...(breadcrumb ? {breadcrumb: {'@id': breadcrumb['@id']}} : {}),
   };
   return {'@context': jsonld?.['@context'] || 'https://schema.org', '@graph': [
