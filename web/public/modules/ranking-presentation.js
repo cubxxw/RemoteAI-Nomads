@@ -1,6 +1,14 @@
 const LAYOUT_KEY = 'nomads-ranking-layout-v1';
 
 export function initRankingPresentation(root, storage) {
+  const festival = root.querySelector('#spring-festival');
+  if (festival) {
+    const openFestival = () => {
+      if (location.hash === '#spring-festival') festival.open = true;
+    };
+    openFestival();
+    window.addEventListener('hashchange', openFestival);
+  }
   const presentation = document.documentElement.dataset;
   const buttons = [...root.querySelectorAll('[data-ranking-layout]')];
   function select(layout, remember = false) {
