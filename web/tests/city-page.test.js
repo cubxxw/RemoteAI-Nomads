@@ -317,3 +317,20 @@ test('January day-pass meeting and rainfall are available in city markup before 
   assert.match(shared,/id="meeting-date" value="2027-01-11"/);
   assert.match(shared,/分享网址会带上会议日期和时段/);
 });
+
+test('city snippets reuse the dated monthly estimate and the compact months shown in the page', () => {
+  const record = {...city, budget_checked_at:'2026-10-17', months:[1, 2, 11].map(month => ({month, suitability:'recommended'}))};
+  const page = renderCityPage(record);
+  const amount = monthlyReference(record.budget_amount, 'CNY');
+  assert.ok(page.description.includes('历史月费估算' + amount + '（2026-10 核对美元预算，按 ' + RANKING_FX.date + ' 汇率折算）'));
+  assert.ok(page.body.includes(amount));
+  assert.match(page.description, /参考月份为 1–2、11 月/);
+  assert.ok(page.body.includes('href="/destinations/"'));
+  for (const change of [{budget_amount:null}, {budget_amount:0}, {budget_currency:'JPY'}, {budget_checked_at:null}]) {
+    const sparse = renderCityPage({...record, ...change, months:[]});
+    assert.doesNotMatch(sparse.description, /¥|参考月份|历史月费/);
+  }
+  const warning = renderCityPage({...record, country_id:'SY', slug:'damascus'});
+  assert.match(warning.description, /暂勿前往/);
+  assert.doesNotMatch(warning.description, /¥|参考月份/);
+});

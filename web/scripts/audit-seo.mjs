@@ -2,6 +2,8 @@
 import {readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {cityImageURL} from '../src/seo-metadata.js';
+import {publicURL} from '../src/site-path.js';
 import {publicAssetPath} from './build-public-pages.mjs';
 
 const decode = value => value.replace(/&(?:amp|quot|apos|lt|gt|#39);/g, entity => ({'&amp;': '&', '&quot;': '"', '&apos;': "'", '&#39;': "'", '&lt;': '<', '&gt;': '>'}[entity]));
@@ -30,6 +32,8 @@ export function inspect(page) {
   return {...page,
     title: decode(page.html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '').trim(),
     description: metadata.find(meta => meta.name?.toLowerCase() === 'description')?.content?.trim(),
+    ogImage: metadata.find(meta => meta.property === 'og:image')?.content,
+    twitterImage: metadata.find(meta => meta.name === 'twitter:image')?.content,
     robots: metadata.find(meta => meta.name?.toLowerCase() === 'robots')?.content,
     canonical: tags(page.html, 'link').filter(link => link.rel?.toLowerCase() === 'canonical').map(link => link.href),
     links: tags(page.html, 'a').map(link => link.href).filter(Boolean),
@@ -38,9 +42,26 @@ export function inspect(page) {
   };
 }
 
-export function auditPages({origin, pages, sitemap}) {
+function matchesCityImages(page, images, photo, fallback) {
+  const primary = page.schema.find(node => node['@type'] === 'WebPage')?.primaryImageOfPage;
+  const placeImage = page.schema.find(node => node['@type'] === 'Place')?.image;
+  if (!photo) {
+    return images.length === 0 && !primary && !placeImage
+      && page.ogImage === fallback && page.twitterImage === fallback;
+  }
+  const cover = page.html.match(/<figure class="city-cover">([\s\S]*?)<\/figure>/)?.[1];
+  return tags(cover || '', 'img')[0]?.src === new URL(photo).pathname && images.length === 1
+    && [images[0], page.ogImage, page.twitterImage, primary, placeImage?.contentUrl].every(value => value === photo);
+}
+
+export function auditPages({origin, pages, sitemap, sitemapImages, rankings = []}) {
   const errors = [], warnings = [], inspected = pages.map(inspect);
   const byURL = new Map(inspected.map(page => [page.url, page]));
+  const env = {SITE_ORIGIN: origin};
+  const fallback = publicURL('/images/share-default.png', env);
+  const photos = new Map(rankings.map(({slug, photo, photoCredit, photoSource}) => [slug, cityImageURL({
+    slug, photo_url:photo, photo_credit:photoCredit, photo_source:photoSource,
+  }, env)]));
   const sitemapSet = new Set(sitemap), seen = new Set();
   const issue = (list, code, url, detail) => list.push({code, url, ...(detail ? {detail} : {})});
   for (const url of sitemap) {
@@ -51,6 +72,13 @@ export function auditPages({origin, pages, sitemap}) {
     const page = byURL.get(url);
     if (!page) {issue(errors, 'sitemap_missing', url); continue;}
     if (/\bnoindex\b/i.test(page.robots || '')) issue(errors, 'sitemap_noindex', url);
+    const city = target.pathname.match(/\/cities\/([a-z0-9-]+)\/$/)?.[1];
+    if (city && sitemapImages) {
+      const photo = photos.get(city);
+      if (!photos.has(city) || !matchesCityImages(page, sitemapImages.get(url) || [], photo, fallback)) {
+        issue(errors, 'city_image_mismatch', url, photo || fallback);
+      }
+    }
     if (page.canonical.length !== 1 || page.canonical[0] !== url) issue(errors, 'sitemap_noncanonical', url, page.canonical.join(', '));
   }
   const canonicalPages = inspected.filter(page => !/\bnoindex\b/i.test(page.robots || '') && page.canonical[0] === page.url);
@@ -87,17 +115,24 @@ export function auditPages({origin, pages, sitemap}) {
     }
     for (const [value, urls] of values) if (urls.length > 1) issue(warnings, 'duplicate_' + field, urls[0], JSON.stringify({value, urls}));
   }
-  return {origin, summary: {pages: pages.length, sitemapURLs: sitemap.length, canonicalPages: canonicalPages.length, errors: errors.length, warnings: warnings.length}, errors, warnings};
+  return {origin, summary: {pages: pages.length, sitemapURLs: sitemap.length, sitemapImages: sitemapImages ? [...sitemapImages.values()].flat().length : 0, canonicalPages: canonicalPages.length, errors: errors.length, warnings: warnings.length}, errors, warnings};
 }
 
 export async function auditDirectory(directory) {
   const manifest = JSON.parse(await readFile(resolve(directory, 'manifest.json'), 'utf8'));
-  const sitemap = [...(await readFile(resolve(directory, 'sitemap.xml'), 'utf8')).matchAll(/<loc>(.*?)<\/loc>/g)].map(match => decode(match[1]));
+  const rankings = JSON.parse(await readFile(resolve(directory, 'rankings.json'), 'utf8'));
+  const xml = await readFile(resolve(directory, 'sitemap.xml'), 'utf8');
+  const sitemap = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => decode(match[1]));
+  const sitemapImages = new Map();
+  for (const [, entry] of xml.matchAll(/<url>(.*?)<\/url>/gs)) {
+    const url = entry.match(/<loc>(.*?)<\/loc>/)?.[1];
+    if (url) sitemapImages.set(decode(url), [...entry.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(match => decode(match[1])));
+  }
   const pages = await Promise.all(manifest.paths.filter(path => path.endsWith('/')).map(async path => ({
     url: manifest.origin + (path === '/' && new URL(manifest.origin).pathname !== '/' ? '' : path),
     html: await readFile(resolve(directory, publicAssetPath(path)), 'utf8'),
   })));
-  return auditPages({origin: new URL(manifest.origin).href, pages, sitemap});
+  return auditPages({origin: new URL(manifest.origin).href, pages, sitemap, sitemapImages, rankings});
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

@@ -14,6 +14,8 @@ import {travelAdvisory} from '../public/modules/recommendation-policy.js';
 import {cityAdvisoryMarkup} from './travel-advisory.js';
 import { esc, external, photo } from './render.js';
 import {seasonalCityNote} from './seasonal-notes.js';
+import {cityImageURL} from './seo-metadata.js';
+import {publicURL} from './site-path.js';
 import { monthRanges } from '../public/modules/months.js';
 import { KEYS, LABELS } from '../public/modules/ranking.js';
 import { numberOrNull, monthValues, seasonLabel, formatAmount, meetingTime, timeDifference } from '../public/modules/city-ui.js';
@@ -147,13 +149,20 @@ function searchTitle(c, coverage) {
   return features.length ? `${c.name_zh}旅居资料：${features.length === 1 ? features[0] + '与' + entry : features.join('与')}` : `${c.name_zh}旅居资料与${entry}`;
 }
 
-function searchDescription(c, coverage) {
+function searchDescription(c, coverage, monthGroups) {
   const place = c.country_name && c.country_name !== c.name_zh ? `${c.name_zh}（${c.country_name}）` : c.name_zh;
   const advisory = travelAdvisory(c);
   if (advisory) return `${place}城市资料。${advisory.reason}。出行前请核对官方提醒。原有数据保留各自的资料日期。`;
+  const amount = numberOrNull(c.budget_amount);
+  const datedUSD = amount > 0 && c.budget_currency === 'USD' && /^\d{4}-\d{2}-\d{2}$/.test(c.budget_checked_at);
+  const facts = [
+    datedUSD && `历史月费估算${monthlyReference(amount, 'CNY')}（${c.budget_checked_at.slice(0, 7)} 核对美元预算，按 ${RANKING_FX.date} 汇率折算）`,
+    monthGroups.length > 0 && `参考月份为 ${monthGroups.join('、')} 月`,
+  ].filter(Boolean);
+  const intro = facts.length ? `${place}旅居，${facts.join('，')}。` : `${place}旅居与远程工作参考。`;
   const costs = coverage.costs ? '城市消费样本可查' : '城市消费样本待补充';
   const climate = coverage.climate ? '可按月份查看历史气候' : '逐月历史气候待补充';
-  return `${place}旅居与远程工作参考。${coverage.monthlyGuide ? '附单人30晚的月住费用指南。' : ''}${costs}，${climate}。${coverage.meeting ? '支持与北京的会议时间换算。' : ''}${c.country_id === 'CN' ? '入住证件与登记要求向住处确认。' : '停留条件与工作许可需分别核对。'}`;
+  return `${intro}${coverage.monthlyGuide ? '附单人30晚的月住费用指南。' : ''}${costs}，${climate}。${coverage.meeting ? '支持与北京的会议时间换算。' : ''}${c.country_id === 'CN' ? '入住证件与登记要求向住处确认。' : '停留条件与工作许可需分别核对。'}`;
 }
 
 function invitationHero(c) {
@@ -234,21 +243,29 @@ export function renderCityPage(c, env = {}, options = {}) {
   const additionalIntro = c.profile?.tagline && c.summary && c.summary !== c.profile.tagline && c.summary !== '从预算、月份与工作条件，了解这座城市。' ? `<p class="city-intro">${esc(cityText(c.summary))}</p>` : '';
   const sectionNav = `<nav class="city-section-nav" aria-label="城市资料">${hasCityLife ? '<a data-city-anchor href="#city-life" aria-current="location">城市印象</a>' : ''}<a data-city-anchor href="#budget"${hasCityLife ? '' : ' aria-current="location"'}>生活预算</a><a data-city-anchor href="#season">出发季节</a><a data-city-anchor href="#work">远程工作</a><a data-city-anchor href="#places">工作地图</a><a data-city-anchor href="#entry">${domestic ? '入住证件' : '停留入境'}</a></nav>`;
   const body = `<link rel="stylesheet" href="/city.css"><link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/places.css"><article class="city-guide" id="city-guide">
-    <nav class="city-breadcrumbs" aria-label="面包屑"><a href="/cities/">城市</a><span aria-hidden="true">/</span><a href="/countries/${esc(c.country_id.toLowerCase())}/">${esc(c.country_name)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(c.name_zh)}</span></nav>
+    <nav class="city-breadcrumbs" aria-label="面包屑"><a href="/destinations/">城市目录</a><span aria-hidden="true">/</span><a href="/countries/${esc(c.country_id.toLowerCase())}/">${esc(c.country_name)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(c.name_zh)}</span></nav>
     ${cityAdvisoryMarkup(c)}${invitationHero(c)}${invitationFacts(c, today, month, monthLabel)}${additionalIntro}
     ${sectionNav}
     <div class="city-guide-layout"><div class="city-guide-main">
       ${profileContent}${seasonalCityNote(c.slug)}${relatedArticlesHTML(c.slug)}
       ${costSection(c, budget)}${seasonSection(c, month, monthLabel)}${workSection(c, today, month, options.url)}${cityPlacesSection(c)}${entrySection(c)}
       ${details('这些分数怎么看', `<dl class="city-score-list">${KEYS.map(key => `<div><dt>${esc(key==='climate'?'环境（历史）':key==='community'?'社区（历史）':LABELS[key])}</dt><dd>${numberOrNull(c.ranking?.[key]) === null ? '待补充' : Number(c.ranking[key]).toFixed(1) + ' / 10'}</dd></div>`).join('')}</dl><p>这些是旧资料里的分数。网络要在具体房间里试，安全情况也要按街区了解。</p>${c.ranking ? source(c.ranking.source_url, '城市指标记录', c.ranking.checked_at) : ''}<p>资料日期 ${esc(c.checked_at || '日期待补充')}。<a href="/about/">查看资料来源与说明</a></p>`)}
-      <div class="city-end-links"><a href="/cities/">继续找城市</a><a href="/guides/first-month/">第一周落地清单</a></div>
+      <div class="city-end-links"><a href="/destinations/">继续找城市</a><a href="/guides/first-month/">第一周落地清单</a></div>
     </div><aside class="city-plan"><div class="city-plan-inner"><p class="city-kicker">${advisory ? '城市资料' : '准备住一阵'}</p><h2>${advisory ? '先核对出行提醒' : '把日常安排好'}</h2><div class="city-plan-jumps"><a href="#budget">${advisory ? '查阅生活费资料' : '算一笔生活费'}<span aria-hidden="true">↗</span></a><a href="#season">${advisory ? '查阅历史气候' : '看看出发月份'}<span aria-hidden="true">↗</span></a><a href="#places">${advisory ? '查阅地点资料' : '找一个工作角落'}<span aria-hidden="true">↗</span></a></div><h3>${advisory ? '查阅时留意' : '订房前问清楚'}</h3><p>${esc(caveat)}</p><ul><li>在房间里试一次平时的会议</li><li>留出押金和临时换房的钱</li><li>${domestic ? '确认入住证件与登记要求' : '确认停留期与工作许可'}</li></ul><button class="city-secretary" type="button" data-agent-open data-agent-question="${esc(`我想去${c.name_zh}住一阵，请根据城市资料帮我核对季节、预算和远程工作条件。`)}">检查这份预算有没有漏项<span aria-hidden="true">↗</span></button></div></aside></div>
     <script type="application/json" id="city-guide-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   </article><script type="module" src="/modules/city-ui.js"></script><script type="module" src="/modules/city-places.js"></script><script type="module" src="/modules/city-profile-invitation.js"></script>`.replace(/^[\t ]+$/gm, '');
+  const path = `/cities/${c.slug}/`;
+  const url = publicURL(path, env);
+  const image = cityImageURL(c, env);
   return {
     title: searchTitle(c, coverage),
-    description: searchDescription(c, coverage),
-    body, share:{kind:'city',city:{slug:c.slug,name:c.name_zh,nameEn:c.name_en,country:c.country_name,countryCode:c.country_id,climateModels:[...new Set(c.climate.map(row=>row.model).filter(Boolean))],scores:{internet:numberOrNull(c.ranking?.internet)},budget:c.budget_amount,budgetCurrency:c.budget_currency||'USD',budgetCheckedAt:c.budget_checked_at,checkedAt:c.checked_at,photo:c.photo_url,photoCredit:c.photo_credit,photoSource:c.photo_source,why:travelAdvisory(c)?.reason||cityText(c.summary),visa:c.entry?{label:c.entry.label,detail:c.entry.detail}:null,months:Array.from({length:12},(_,i)=>({month:i+1,meanC:c.climate?.find(row=>Number(row.month)===i+1)?.mean_c??null}))}}, path: `/cities/${c.slug}/`, indexable: c.publication_status === 'published',
-    jsonld: { '@context': 'https://schema.org', '@type': 'Place', name: c.name_zh, alternateName: c.name_en, url: `${(env.SITE_ORIGIN || 'http://127.0.0.1:8787').replace(/\/$/, '')}/cities/${c.slug}/` },
+    ...(image ? {image, imageAlt: c.name_zh + '城市风景', imageWidth: null, imageHeight: null} : {}),
+    description: searchDescription(c, coverage, monthGroups),
+    body, share:{kind:'city',city:{slug:c.slug,name:c.name_zh,nameEn:c.name_en,country:c.country_name,countryCode:c.country_id,climateModels:[...new Set(c.climate.map(row=>row.model).filter(Boolean))],scores:{internet:numberOrNull(c.ranking?.internet)},budget:c.budget_amount,budgetCurrency:c.budget_currency||'USD',budgetCheckedAt:c.budget_checked_at,checkedAt:c.checked_at,photo:c.photo_url,photoCredit:c.photo_credit,photoSource:c.photo_source,why:travelAdvisory(c)?.reason||cityText(c.summary),visa:c.entry?{label:c.entry.label,detail:c.entry.detail}:null,months:Array.from({length:12},(_,i)=>({month:i+1,meanC:c.climate?.find(row=>Number(row.month)===i+1)?.mean_c??null}))}}, path, indexable: c.publication_status === 'published',
+    jsonld: {
+      '@context': 'https://schema.org', '@type': 'Place', '@id': url + '#place',
+      name: c.name_zh, alternateName: c.name_en, url,
+      ...(image ? {image: {'@type': 'ImageObject', contentUrl: image, creditText: c.photo_credit, isBasedOn: c.photo_source}} : {}),
+    },
   };
 }

@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {readFile} from 'node:fs/promises';
+import {readFile, stat} from 'node:fs/promises';
 import {gunzipSync} from 'node:zlib';
 import {publicSeedSql} from '../scripts/bootstrap-public.mjs';
+import {cityImageURL} from '../src/seo-metadata.js';
 import worker from '../src/worker.js';
 import {publishedFallback} from '../src/published-fallback.js';
 
@@ -153,4 +154,51 @@ test('the directory and query headers remain available from the reviewed ranking
   const ranking = await publishedFallback(new Request('https://roamorrow.com/?month=12'), fallbackEnv);
   assert.equal(ranking.headers.get('X-Robots-Tag'), 'noindex, follow');
   assert.equal(ranking.headers.get('Cache-Control'), 'no-store');
+});
+
+test('a published city uses its own credited cover in search, social cards and the image sitemap', async () => {
+  const url = origin + '/cities/chiang-mai/';
+  const image = origin + '/images/city-chiang-mai.webp';
+  const html = await (await worker.fetch(new Request(url), env, context)).text();
+  assert.ok(html.includes('<meta property="og:image" content="' + image + '">'));
+  assert.ok(html.includes('<meta name="twitter:image" content="' + image + '">'));
+  assert.ok(html.includes('<meta property="og:image:alt" content="清迈城市风景">'));
+  assert.doesNotMatch(html, /property="og:image:(width|height)"/);
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+  const page = graph.find(node => node['@type'] === 'WebPage');
+  const place = graph.find(node => node['@type'] === 'Place');
+  assert.equal(page.mainEntity['@id'], place['@id']);
+  assert.equal(page.primaryImageOfPage, image);
+  const original = db.prepare("SELECT photo_credit,photo_source FROM cities WHERE slug='chiang-mai'").get();
+  assert.equal(place.image.creditText, original.photo_credit);
+  assert.equal(place.image.isBasedOn, original.photo_source);
+  assert.equal(place.image.contentUrl, image);
+  const sitemap = async options => (await worker.fetch(new Request(origin + '/sitemap.xml'), options, context)).text();
+  const xml = await sitemap(env);
+  assert.ok(xml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
+  assert.ok(xml.includes('<loc>' + url + '</loc><image:image><image:loc>' + image + '</image:loc></image:image>'));
+  const photos = db.prepare("SELECT slug,photo_url,photo_source,photo_credit FROM cities WHERE publication_status='published'").all()
+    .filter(city => cityImageURL(city, env));
+  const listed = [...xml.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(match => match[1]);
+  assert.equal(listed.length, photos.length);
+  assert.deepEqual(new Set(listed), new Set(photos.map(city => origin + city.photo_url)));
+  for (const city of photos) {
+    assert.equal(city.photo_url, '/images/city-' + city.slug + '.webp');
+    const file = await stat(new URL('../public' + city.photo_url, import.meta.url));
+    assert.ok(file.isFile() && file.size > 0, city.slug);
+  }
+  assert.doesNotMatch(await sitemap({...env, PREVIEW:'true'}), /<image:loc>/);
+  db.exec('BEGIN');
+  try {
+    db.exec("UPDATE cities SET publication_status='draft' WHERE slug='sydney'");
+    for (const replacement of [null, '/images/city-sydney.webp', 'https://example.com/other.webp']) {
+      db.prepare("UPDATE cities SET photo_url=? WHERE slug='chiang-mai'").run(replacement);
+      const filtered = await sitemap(env);
+      assert.ok(filtered.includes('<loc>' + url + '</loc>'));
+      assert.doesNotMatch(filtered, /city-(sydney|chiang-mai)\.webp|other\.webp|cities\/sydney\//);
+      const fallback = await (await worker.fetch(new Request(url), env, context)).text();
+      assert.ok(fallback.includes('property="og:image" content="' + origin + '/images/share-default.png"'));
+      assert.doesNotMatch(fallback, /"primaryImageOfPage"/);
+    }
+  } finally {db.exec('ROLLBACK');}
 });
