@@ -4,6 +4,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {readFile, stat} from 'node:fs/promises';
 import {gunzipSync} from 'node:zlib';
 import {publicSeedSql} from '../scripts/bootstrap-public.mjs';
+import {cityImageURL} from '../src/seo-metadata.js';
 import worker from '../src/worker.js';
 import {publishedFallback} from '../src/published-fallback.js';
 
@@ -176,7 +177,8 @@ test('a published city uses its own credited cover in search, social cards and t
   const xml = await sitemap(env);
   assert.ok(xml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
   assert.ok(xml.includes('<loc>' + url + '</loc><image:image><image:loc>' + image + '</image:loc></image:image>'));
-  const photos = db.prepare("SELECT slug,photo_url FROM cities WHERE publication_status='published' AND photo_url IS NOT NULL").all();
+  const photos = db.prepare("SELECT slug,photo_url,photo_source,photo_credit FROM cities WHERE publication_status='published'").all()
+    .filter(city => cityImageURL(city, env));
   const listed = [...xml.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(match => match[1]);
   assert.equal(listed.length, photos.length);
   assert.deepEqual(new Set(listed), new Set(photos.map(city => origin + city.photo_url)));

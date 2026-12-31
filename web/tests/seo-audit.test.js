@@ -58,8 +58,23 @@ test('city image audit matches sitemap URLs to the rendered cover, social cards 
   ]});
   const body = html(url, {schema, links:`<figure class="city-cover"><img src="${src}"></figure>`})
     .replace('</head>', `<meta name="twitter:image" content="${image}"><meta property="og:image" content="${image}"></head>`);
-  const audit = (images, page = body) => auditPages({origin, pages:[{url, html:page}], sitemap:[url], sitemapImages:new Map([[url, images]])});
+  const city = {slug:'example', photo:'/images/city-example.webp', photoCredit:'Photographer', photoSource:'https://example.org/source'};
+  const audit = (images, page = body, record = city) => auditPages({
+    origin, pages:[{url, html:page}], sitemap:[url], sitemapImages:new Map([[url, images]]), rankings:[record],
+  });
   assert.equal(audit([image]).errors.length, 0);
+  const fallbackImage = origin + '/images/share-default.png';
+  const fallback = body.replace(schema, '{"@type":"WebPage"}').replaceAll(image, fallbackImage);
+  for (const change of [{photoCredit:' '}, {photoSource:null}, {photo:'/images/city-other.webp'}, {photo:'https://example.org/other.webp'}, {photo:null}]) {
+    const record = {...city, ...change};
+    const page = change.photo === null ? fallback.replace(`<img src="${src}">`, '') : fallback.replace(src, change.photo || src);
+    assert.deepEqual(audit([], page, record).errors, []);
+    for (const invalid of [audit([image], page, record), audit([], page.replace(fallbackImage, image), record),
+      audit([], page.replace('{"@type":"WebPage"}', schema), record)]) {
+      assert.ok(invalid.errors.some(error => error.code === 'city_image_mismatch'));
+    }
+  }
+  assert.ok(audit([], fallback).errors.some(error => error.code === 'city_image_mismatch'));
   for (const report of [audit([]), audit([image, image]), audit([origin + '/images/city-other.webp']),
     audit([image], body.replace('twitter:image', 'missing')), audit([image], body.replace('primaryImageOfPage', 'missing'))]) {
     assert.ok(report.errors.some(error => error.code === 'city_image_mismatch'));
