@@ -156,7 +156,7 @@ function searchDescription(c, coverage, monthGroups) {
   const amount = numberOrNull(c.budget_amount);
   const datedUSD = amount > 0 && c.budget_currency === 'USD' && /^\d{4}-\d{2}-\d{2}$/.test(c.budget_checked_at);
   const facts = [
-    datedUSD && `历史月费估算${monthlyReference(amount, 'CNY')}（${c.budget_checked_at.slice(0, 7)} 核对）`,
+    datedUSD && `历史月费估算${monthlyReference(amount, 'CNY')}（${c.budget_checked_at.slice(0, 7)} 核对美元预算，按 ${RANKING_FX.date} 汇率折算）`,
     monthGroups.length > 0 && `参考月份为 ${monthGroups.join('、')} 月`,
   ].filter(Boolean);
   const intro = facts.length ? `${place}旅居，${facts.join('，')}。` : `${place}旅居与远程工作参考。`;

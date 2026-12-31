@@ -322,7 +322,7 @@ test('city snippets reuse the dated monthly estimate and the compact months show
   const record = {...city, budget_checked_at:'2026-10-17', months:[1, 2, 11].map(month => ({month, suitability:'recommended'}))};
   const page = renderCityPage(record);
   const amount = monthlyReference(record.budget_amount, 'CNY');
-  assert.ok(page.description.includes('历史月费估算' + amount + '（2026-10 核对）'));
+  assert.ok(page.description.includes('历史月费估算' + amount + '（2026-10 核对美元预算，按 ' + RANKING_FX.date + ' 汇率折算）'));
   assert.ok(page.body.includes(amount));
   assert.match(page.description, /参考月份为 1–2、11 月/);
   assert.ok(page.body.includes('href="/destinations/"'));
