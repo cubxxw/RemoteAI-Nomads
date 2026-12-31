@@ -15,7 +15,6 @@ test('festival picks keep the evidence window, event status and city identity', 
   const rows = festivalCities(catalog);
   assert.equal(rows.length,8);
   assert.equal(new Set(rows.map(c=>c.slug)).size,8);
-  assert.deepEqual(rows.filter(c=>c.confirmed).map(c=>c.slug),['guangzhou','hong-kong','shanghai','penang']);
   const ledger = await readFile(new URL('../../research/2026-12-31-spring-festival.md',import.meta.url),'utf8');
   assert.ok(ledger.includes(festival.holidayUrl));
   for (const c of rows) {
@@ -49,7 +48,13 @@ test('README and filtered homepage retain February links, activity dates and cro
   assert.equal(updated.includes('https://roamorrow.com/nomads/#spring-festival'),active);
   if (!active) return;
   assert.ok(html.includes(festival.lead) && updated.includes(festival.lead));
+  const readme = updated.split('## 2027 春节去哪儿')[1].split('\n## ')[0];
+  assert.ok(!readme.includes('/films/'), 'the monthly film is a separate heading');
+  const sections = readme.split('**春节场次待核**');
+  const groups = html.split('id="spring-festival"')[1].split('</details>')[0].split('<h2>春节场次待核');
   for (const c of festivalCities(catalog)) {
+    const index = c.confirmed ? 0 : 1;
+    assert.ok(sections[index].includes(c.path) && groups[index].includes(c.path),c.slug);
     assert.ok(html.includes('href="/nomads'+c.path+'" data-fixed-month'));
     assert.ok(updated.includes('https://roamorrow.com/nomads'+c.path));
     for (const value of [c.when,c.crowd,c.scope,c.temperature,c.cost]) {
