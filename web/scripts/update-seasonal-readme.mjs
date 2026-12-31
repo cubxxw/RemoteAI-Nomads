@@ -1,3 +1,5 @@
+import festival from '../data/spring-festival-2027.json' with {type:'json'};
+import {festivalActive, festivalCities, festivalNote} from '../src/spring-festival.js';
 import {featuredFilm as film} from '../src/monthly-film.js';
 import {monthlyPicks} from '../src/monthly-picks.js';
 import {climateStrip} from './readme-climate.mjs';
@@ -138,6 +140,32 @@ export function seasonalTopTen(catalog, editorial, edition) {
   });
 }
 
+function festivalReadme(catalog) {
+  if (!festivalActive(SEASONAL_VIEW.id)) return [];
+  const rows = festivalCities(catalog);
+  if (rows.length !== festival.cities.length) throw Error('春节目的地缺失或受限，须重新审核推荐。');
+  const entry = c => `- **[${c.name} · ${c.event}](${siteOrigin}${c.path})**　${c.when}。二月 ${c.temperature}，${c.cost}。<br>
+  ${c.crowd}（${c.scope}）。`;
+  return [
+    '## 2027 春节去哪儿',
+    '',
+    `**${festival.lead}** [内地假期安排](${festival.holidayUrl})　${festival.holiday}`,
+    '',
+    '**已公布日期**　时间按当地。槟城庙会正赶上内地补班，13 日返程就错过了。',
+    '',
+    rows.filter(c=>c.confirmed).map(entry).join('\n'),
+    '',
+    '**春节场次待核**　想看非遗、逛庙会或带孩子看灯，可以先留意这四处。',
+    '',
+    rows.filter(c=>!c.confirmed).map(entry).join('\n'),
+    '',
+    `${festivalNote}月费为历史估算，二月气温为 2023–2025 年同期均值。春节短租另询。`,
+    '',
+    `[官网看活动、降雨与错峰建议](${siteOrigin}/#spring-festival) · [逐城来源与统计范围](research/2026-12-31-spring-festival.md)（${festival.checkedOn}）`,
+    '',
+  ];
+}
+
 export function renderSeasonalBlock(catalog,editorial,edition) {
   const cities=seasonalTopTen(catalog,editorial,edition);
   const [year,month]=edition.month.split('-').map(Number);
@@ -171,6 +199,7 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     '',
     `[${month} 月攻略](${guideUrl})　·　[逐城来源](guides/seasonal-${edition.month}.md)　·　[租房与工位](research/2026-12-29-workday.md)　·　[官网选城](${siteOrigin}/)`,
     '',
+    ...festivalReadme(catalog),
     `### [${film.id.replace('-', '.')} 短片 · ${film.title}](${siteOrigin}${film.path})`,
     '',
     `[![播放短片 · ${film.question}（${film.length}）](web/public${film.path}banner.webp)](${siteOrigin}${film.path})`,
@@ -242,7 +271,7 @@ export async function generateSeasonalReadme({
   const updated=replaceSeasonalBlocks(original,table,changes,[
     {start:'<!-- reading:start -->',end:'<!-- reading:end -->',block:[
       '<!-- reading:start -->',
-      `**[${SEASONAL_VIEW.month} 月十城](#每月十城)　[国内](#国内先看哪里)　[按需求选](#按你在意的选)　[工具](#出发前用得上的工具)**`,
+      `**${festivalActive(SEASONAL_VIEW.id)?'[春节](#2027-春节去哪儿)　':''}[${SEASONAL_VIEW.month} 月十城](#每月十城)　[国内](#国内先看哪里)　[按需求选](#按你在意的选)　[工具](#出发前用得上的工具)**`,
       '<!-- reading:end -->',
     ].join('\n')},
     {start:JANUARY_START,end:JANUARY_END,block:januaryExample(catalog)},

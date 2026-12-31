@@ -1,7 +1,7 @@
 # 数字游民选城指南
 
 <!-- reading:start -->
-**[12 月十城](#每月十城)　[国内](#国内先看哪里)　[按需求选](#按你在意的选)　[工具](#出发前用得上的工具)**
+**[春节](#2027-春节去哪儿)　[12 月十城](#每月十城)　[国内](#国内先看哪里)　[按需求选](#按你在意的选)　[工具](#出发前用得上的工具)**
 <!-- reading:end -->
 
 <!-- seasonal:table:start -->
@@ -25,6 +25,36 @@ RemoteAI Nomads 收录 **350 城**<br>
 **六千元内，想看海**　比深圳凉一些，月费也更低。怕冷先问房间怎么取暖。
 
 [12 月攻略](https://roamorrow.com/nomads/guides/december-chiang-mai-penang-xiamen/)　·　[逐城来源](guides/seasonal-2026-12.md)　·　[租房与工位](research/2026-12-29-workday.md)　·　[官网选城](https://roamorrow.com/nomads/)
+
+## 2027 春节去哪儿
+
+**初一中午才到，选上海看灯。广州天河花市和香港维园年宵都已收市。** [内地假期安排](https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html)　内地 2 月 5 日（除夕）至 13 日放假，1 月 31 日、2 月 14 日上班。
+
+**已公布日期**　时间按当地。槟城庙会正赶上内地补班，13 日返程就错过了。
+
+- **[广州 · 天河迎春花市](https://roamorrow.com/nomads/cities/guangzhou/?month=2)**　2 月 2 日 8:30 至 6 日凌晨 2:00。二月 17.8°C，月费待补。<br>
+  51 万人次（2026 天河花市 4 天，截至除夕午夜）。
+- **[香港 · 维园年宵](https://roamorrow.com/nomads/cities/hong-kong/?month=2)**　1 月 31 日至 2 月 6 日清晨。二月 18.1°C，月费≈¥18,839。<br>
+  超 21 万人次（2026 除夕当天，仅维园年宵）。
+- **[上海 · 豫园灯会](https://roamorrow.com/nomads/cities/shanghai/?month=2)**　1 月 15 日至 2 月 21 日。二月 6.3°C，月费≈¥8,017。<br>
+  600 万人次（2026 灯会全程 37 天，含商城客流）。
+- **[槟城 · 乔治市庙会](https://roamorrow.com/nomads/cities/penang/?month=2)**　2 月 14 日 16:00–23:00。二月 28.2°C，月费≈¥6,280。<br>
+  约 20 万人次（2026 正月初五庙会，主办方估算）。
+
+**春节场次待核**　想看非遗、逛庙会或带孩子看灯，可以先留意这四处。
+
+- **[厦门 · 园博苑灯会](https://roamorrow.com/nomads/cities/xiamen/?month=2)**　1 月 1 日开幕，春节场次待核。二月 15.3°C，月费≈¥5,211。<br>
+  43.97 万人次（2026 春节假期园博苑全园，含白天游客）。
+- **[泉州 · 古城看非遗](https://roamorrow.com/nomads/cities/quanzhou/?month=2)**　2027 展演时间待核。二月 15.3°C，月费待补。<br>
+  28.50 万人次（2026 正月初二古城全天人流）。
+- **[北京 · 地坛庙会](https://roamorrow.com/nomads/cities/beijing/?month=2)**　2027 日期待核。二月 -1.3°C，月费待补。<br>
+  超 60 万人次（2025 地坛庙会 7 天，未计龙潭庙会）。
+- **[新加坡 · 春到河畔](https://roamorrow.com/nomads/cities/singapore/?month=2)**　2027 场次待核。二月 27.0°C，月费≈¥21,979。<br>
+  超 106 万人次（2026 年 2 月 15–24 日，共 10 天）。
+
+往年人次的统计范围不同，不能直接比较拥挤程度或预测 2027 年客流。月费为历史估算，二月气温为 2023–2025 年同期均值。春节短租另询。
+
+[官网看活动、降雨与错峰建议](https://roamorrow.com/nomads/#spring-festival) · [逐城来源与统计范围](research/2026-12-31-spring-festival.md)（2026-12-31）
 
 ### [2027.01 短片 · 三座城，三碗面](https://roamorrow.com/nomads/films/2027-01/)
 

@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-12-31
+
+- [2027 春节去哪儿](https://roamorrow.com/nomads/#spring-festival)对照八城的活动日期、往年人流、二月气候和历史月费。README 与官网共用[节庆资料](web/data/spring-festival-2027.json)，[逐城来源](research/2026-12-31-spring-festival.md)保留客流的统计范围与待核项。原月榜、预算和评分不变。
+
 ## 2026-12-29
 
 - [一月选城短片](https://roamorrow.com/nomads/films/2027-01/)上线。用一场北京晚八点的视频会比较清迈、岘港和厦门。附中文配音、字幕、分段入口和[来源与署名](research/2026-12-29-january-film.md)。
