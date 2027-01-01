@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "month": "2027-01",
+  "updated_at": "2027-01-01",
+  "city_notes": [
+    {
+      "slug": "chiang-mai",
+      "reasons": [
+        {
+          "text": "{temperature}，月参考{cost}",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "cost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "baguio",
+      "reasons": [
+        {
+          "text": "{temperature}，月参考{cost}",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "cost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bangalore",
+      "reasons": [
+        {
+          "text": "{temperature}，月参考{cost}",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "cost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "penang",
+      "reasons": [
+        {
+          "text": "{temperature}，月参考{cost}",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "cost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bangkok",
+      "reasons": [
+        {
+          "text": "{temperature}，月参考{cost}",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "cost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "da-lat",
+      "reasons": [
+        {
+          "text": "{temperature}，月参考{cost}",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "cost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chiang-rai",
+      "reasons": [
+        {
+          "text": "{temperature}，月参考{cost}",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "cost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kathmandu",
+      "reasons": [
+        {
+          "text": "{temperature}，月参考{cost}",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "cost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ahangama-weligama",
+      "reasons": [
+        {
+          "text": "{temperature}，月参考{cost}",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "cost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kigali",
+      "reasons": [
+        {
+          "text": "{temperature}，月参考{cost}",
+          "facts": [
+            {
+              "kind": "climate"
+            },
+            {
+              "kind": "cost"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "changes": [],
+  "featured": [
+    "chiang-mai",
+    "da-nang",
+    "xiamen"
+  ]
+}

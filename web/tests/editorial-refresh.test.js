@@ -1,3 +1,4 @@
+import {SEASONAL_VIEW} from '../public/modules/ranking.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile, access} from 'node:fs/promises';
@@ -49,7 +50,7 @@ test('the rendered homepage keeps hero and scene sources mounted under /nomads',
 
 test('the issue leads with the first ranked city and keeps the finder available with filters', () => {
   const first = homepage();
-  assert.match(first.body, /<h1 id="rank-hero-title">12 月首选 · 清迈<\/h1>/);
+  assert.ok(first.body.includes(`<h1 id="rank-hero-title">${SEASONAL_VIEW.month} 月首选 · 清迈</h1>`));
   assert.match(first.body, /href="#ranking-search-form"/);
   assert.match(first.body, /data-compact="false"/);
   assert.match(first.body, /id="ranking-search-form"/);

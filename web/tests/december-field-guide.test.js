@@ -8,25 +8,26 @@ import {rankingPageFromData} from '../src/rank-pages.js';
 import {shell} from '../src/render.js';
 import {monthlyReference,RANKING_FX} from '../public/modules/budget-currency.js';
 import {rankingShare} from '../public/modules/share-model.js';
-import {parseState,packRankingData,unpackRankingData,rankCities} from '../public/modules/ranking.js';
+import {SEASONAL_VIEW,parseState,packRankingData,unpackRankingData,rankCities} from '../public/modules/ranking.js';
 import {withEditionTips,seasonalCityNote} from '../src/seasonal-notes.js';
 import {climateStrip} from '../scripts/readme-climate.mjs';
-import edition from '../data/readme-2026-12.json' with {type:'json'};
+const edition=JSON.parse(await readFile(new URL(`../data/readme-${SEASONAL_VIEW.id}.json`,import.meta.url)));
+const current=JSON.parse(await readFile(new URL(`../data/seasonal-${SEASONAL_VIEW.id}.json`,import.meta.url)));
 
 const fixture=path=>readFile(new URL(path,import.meta.url));
 const catalog=JSON.parse(await fixture('../public/published-pages/rankings.json'));
 const origin='https://roamorrow.com/nomads';
 const render=query=>shell({...rankingPageFromData(catalog,new URL('https://example.org/'+query)),env:{SITE_ORIGIN:origin}});
 test('all ten issue tips link to dated sources, and a different month restores the city summary',()=>{
-  const html=render('?month=12&season=2026-12');
+  const html=render(`?month=${SEASONAL_VIEW.month}&season=${SEASONAL_VIEW.id}`);
   assert.equal((html.match(/class="rank-field-note"/g)||[]).length,10);
   for(const {slug} of edition.city_notes){
-    assert.ok(html.includes('/nomads/cities/'+slug+'/?month=12#seasonal-note-title-2026-12'));
+    assert.ok(html.includes('/nomads/cities/'+slug+'/?month='+SEASONAL_VIEW.month+'#seasonal-note-title-'+SEASONAL_VIEW.id));
     const note=seasonalCityNote(slug);
-    assert.match(note,/核对 2026-12-12/);
-    assert.match(note,/查阅 2026-12-12/);
+    assert.ok(note.includes('核对 '+current.checked_at));
+    assert.ok(note.includes('查阅 '+current.checked_at));
   }
-  assert.doesNotMatch(render('?month=1'),/class="rank-field-note"/);
+  assert.doesNotMatch(render('?month='+(SEASONAL_VIEW.month===1?2:1)),/class="rank-field-note"/);
   assert.match(seasonalCityNote('chiang-mai'),/2026-12-01 的观察/);
 });
 test('directory-only matches never receive a rank, even with custom weights and missing data enabled',()=>{
@@ -62,7 +63,7 @@ test('CNY monthly amounts agree across the chart, the site and the share card',(
   for(const slug of edition.featured){
     const c=catalog.find(c=>c.slug===slug);
     assert.ok(chart.includes(monthlyReference(c.budget,'CNY')));
-    assert.ok(chart.includes(c.months[11].meanC.toFixed(1)+'°C'));
+    assert.ok(chart.includes(c.months[SEASONAL_VIEW.month-1].meanC.toFixed(1)+'°C'));
   }
 });
 test('the ECB delta round-trips the public seed and is safe to repeat',async()=>{

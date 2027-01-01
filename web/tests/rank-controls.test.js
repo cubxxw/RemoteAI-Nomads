@@ -66,10 +66,11 @@ test('named numeric priorities actually dedicate sixty percent to their leading 
 
 test('changing the month through a command keeps visible conditions and shared state consistent',()=>{
  const state=parseState(new URL(`https://nomads.test/?month=${SEASONAL_VIEW.month}&season=${SEASONAL_VIEW.id}`));
- const january=commandItems([],'1月').find(item=>item.kind==='filter'&&item.key==='month'&&item.value===1);
- applyRankingFilter(state,january.key,january.value);
- assert.deepEqual(activeFilters(state).map(item=>item.label),['1月出发']);
- assert.equal(stateParams(state).toString(),'month=1');
+ const targetMonth=SEASONAL_VIEW.month===1?2:1;
+ const monthCommand=commandItems([],targetMonth+'月').find(item=>item.kind==='filter'&&item.key==='month'&&item.value===targetMonth);
+ applyRankingFilter(state,monthCommand.key,monthCommand.value);
+ assert.deepEqual(activeFilters(state).map(item=>item.label),[targetMonth+'月出发']);
+ assert.equal(stateParams(state).toString(),'month='+targetMonth);
  assert.deepEqual(parseState(new URL('https://nomads.test/?'+stateParams(state))),state);
  const local=storage();savePreference(state,local);
  assert.deepEqual(restorePreference(new URL('https://nomads.test/'),local),state);

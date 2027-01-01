@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
-import {featuredFilm, films, filmTeaser} from '../src/monthly-film.js';
+import {featuredFilm, films, filmTeaser, filmPage, filmForIssue} from '../src/monthly-film.js';
 import {generateSeasonalReadme} from '../scripts/update-seasonal-readme.mjs';
 import worker from '../src/worker.js';
 
@@ -115,4 +115,18 @@ test('film playback can probe and seek when the static binding only returns the 
     assert.equal(res.status,opts.status || 200);
     assert.equal(res.headers.get('Content-Range'),null);
   }
+});
+
+// The next issue may be published early without replacing this month's entry.
+test('a festival preview keeps the current film featured and unknown holiday budgets empty',()=>{
+  const january=films.find(f=>f.id==='2027-01');
+  const february=films.find(f=>f.id==='2027-02');
+  assert.equal(filmForIssue('2027-01',[february,january]),january);
+  const f=films.find(f=>f.id==='2027-02');
+  assert.equal(f.budget,null);
+  assert.ok(f.chapters.every(c=>c.cost===null));
+  const page=filmPage(f.id,{SITE_ORIGIN:origin});
+  assert.match(page.body,/春节住房预算待询/);
+  assert.doesNotMatch(page.body,/≈¥0|budget=null|budget=6000/);
+  if(featuredFilm.id==='2027-01') assert.ok(filmTeaser().includes(f.path));
 });

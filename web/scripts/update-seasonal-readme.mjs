@@ -1,6 +1,6 @@
 import festival from '../data/spring-festival-2027.json' with {type:'json'};
 import {festivalActive, festivalCities, festivalNote} from '../src/spring-festival.js';
-import {featuredFilm as film} from '../src/monthly-film.js';
+import {featuredFilm as film, films} from '../src/monthly-film.js';
 import {monthlyPicks} from '../src/monthly-picks.js';
 import {climateStrip} from './readme-climate.mjs';
 import {RANKING_FX, monthlyReference} from '../public/modules/budget-currency.js';
@@ -206,6 +206,7 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     '',
     `[按城市看](${siteOrigin}${film.path}#chapters) · [直接播放 MP4](${siteOrigin}${film.path}tour.mp4) · [资料与照片署名](${film.source})`,
     '',
+    ...films.filter(issue=>issue.id>film.id).flatMap(issue=>[`[${issue.theme==='spring-festival'?'春节专题短片':'下期短片'} · ${issue.title}](${siteOrigin}${issue.path})${issue.budget===null?'（春节住房预算待询）':''}`,'']),
     '## 每月十城',
     '',
     `**${month} 月综合推荐**　先筛适合当月出发的城市，再按安全、花费、气候、游民氛围、网络和生活条件排序。[排序方法](web/docs/data-and-methods.md) · [看${month}月全部推荐](${rankingUrl})`,
@@ -230,7 +231,7 @@ export function renderSeasonalBlock(catalog,editorial,edition) {
     lines.push(`<tr><td>${position}&nbsp;${link}<br>${flag(city.countryCode)}${visaLabels[city.visa.code]}<br><strong>${amount}</strong> ≈${cost(city)}</td><td>${label}${temp} · ${comfort}分<br>${note}</td></tr>`);
   }
   lines.push('</tbody>','</table>','',
-    `${edition.updated_at} 补查十城的出行或办公条件。历史月花费的房型和包含项不统一，按 [${RANKING_FX.date} 欧洲央行汇率](${RANKING_FX.source})换算。网络评分来自历史资料，订房前还要在房间里试网。`,'',
+    `${edition.updated_at} 按本月历史气候重算；本轮读取范围见逐城来源。历史月花费的房型和包含项不统一，按 [${RANKING_FX.date} 欧洲央行汇率](${RANKING_FX.source})换算。网络评分来自历史资料，订房前还要在房间里试网。`,'',
     `### ${month} 月资源 · 三城怎么选`,'',
     `[![三城全年气温曲线与${month}月历史花费](docs/images/nomads-climate.svg)](${guideUrl})`,'',
     `圆点标出${month}月均温，${compareLabels.map(({slug,name})=>name+' '+catalog.find(c=>c.slug===slug).months[month-1].meanC.toFixed(1)+'°C').join('，')}。横轴从一月到十二月，纵轴统一为 10–35°C。`,'',

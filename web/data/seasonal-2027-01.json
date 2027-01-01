@@ -1,0 +1,391 @@
+{
+  "version": 1,
+  "month": "2027-01",
+  "checked_at": "2027-01-01",
+  "domestic_pick": {
+    "slug": "xiamen",
+    "fit": "留在国内，想住海边",
+    "advice": "一月历史均温14.5°C；先问房间制热、电费与通话条件。"
+  },
+  "source_boundary": "2027年1月1日按公开快照重算一月排名，检查十城历史天气字段；直接重读清迈住房和日票、班加罗尔日票、槟城工位、泰国免签及TDAC、菲律宾延期公告。其余政策与原来源沿用各自日期，不是本轮重新实测。Notion仅返回10月快照；聚合接口受限不推断项目停办。",
+  "cities": [
+    {
+      "slug": "chiang-mai",
+      "name_zh": "清迈",
+      "fit": "想避寒，晚间常开会",
+      "advice": "RealSpace日票300泰铢，可用到午夜；付款前问通话间余位。",
+      "headline": "日票开放到午夜，不代表通话间有余位",
+      "summary": "一月历史均温22.3°C，月累计降水1.5毫米（2023–2025年同期）。RealSpace日票300泰铢，可用到午夜；付款前问通话间余位。 本轮未取得当前短租报价，也未在房间测速。",
+      "read_at": "2027-01-01",
+      "checked_at": "2027-01-01",
+      "sources": [
+        {
+          "url": "https://www.baannoinornmuan.com/en/monthly-stay/",
+          "title": "Baannoi · 旺季房租、押金及水电",
+          "read_scope": "opened_official_or_operator_body",
+          "read_at": "2027-01-01"
+        },
+        {
+          "url": "https://th.china-embassy.gov.cn/sgxw/202609/t20260902_12014753.html",
+          "title": "中国驻泰国使馆 · 双边免签与事先批准事项",
+          "read_scope": "opened_official_or_operator_body",
+          "read_at": "2027-01-01",
+          "published_at": "2026-09-02"
+        },
+        {
+          "url": "https://tdac.immigration.go.th/manual/en/faq.html",
+          "title": "泰国移民局 · TDAC 填写时间与转机例外",
+          "read_scope": "opened_official_or_operator_body",
+          "read_at": "2027-01-01"
+        },
+        {
+          "url": "https://th.china-embassy.gov.cn/zgqz/1w1/202609/t20260902_12014754.html",
+          "title": "驻泰国使馆：30日及90/180日免签边界",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-01",
+          "published_at": "2026-09-02"
+        },
+        {
+          "url": "https://www.baannoinornmuan.com/en/monthly-stay/",
+          "title": "Baannoi月租旺季价格与另付费用",
+          "read_scope": "opened_official_or_operator_body",
+          "read_at": "2027-01-01"
+        },
+        {
+          "url": "https://www.punspace.com/",
+          "title": "Punspace古城两址、会员时段与通话间",
+          "read_scope": "opened_operator_body_no_site_visit_or_speed_test",
+          "read_at": "2026-12-01"
+        },
+        {
+          "title": "公开城市快照：2023–2025年一月历史天气与原月费",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/data/public-catalog.json.gz",
+          "read_at": "2027-01-01",
+          "read_scope": "opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged"
+        },
+        {
+          "title": "RealSpace：日票300泰铢，9时至午夜",
+          "url": "https://realspacecm.com/day-pass",
+          "read_at": "2027-01-01",
+          "read_scope": "opened_operator_body"
+        }
+      ],
+      "previous": {
+        "checked_at": "2026-12-12",
+        "summary": "Baannoi 标准房旺季月租 15,000 泰铢。另收等额押金，入住前共需准备 30,000 泰铢。水费每人每月 200 泰铢，电费每度 8 泰铢。订房前请拿具体日期确认退押条款。"
+      }
+    },
+    {
+      "slug": "baguio",
+      "name_zh": "碧瑶",
+      "fit": "怕热，打算短住",
+      "advice": "一月历史均温约18°C；免签停留只有14日，长住另办签证。",
+      "headline": "14日免签不能覆盖整月旅居",
+      "summary": "一月历史均温17.8°C，月累计降水64.2毫米（2023–2025年同期）。一月历史均温约18°C；免签停留只有14日，长住另办签证。 本轮未取得当前短租报价，也未在房间测速。",
+      "read_at": "2027-01-01",
+      "checked_at": "2027-01-01",
+      "sources": [
+        {
+          "url": "https://evisa.gov.ph/page/policy",
+          "title": "菲律宾外交部 · 中国公民免签的指定口岸与材料",
+          "read_scope": "opened_official_chinese_nationals_section",
+          "read_at": "2026-12-12"
+        },
+        {
+          "url": "https://evisa.gov.ph/page/policy",
+          "title": "菲律宾外交部：中国公民14日免签与7日通道",
+          "read_scope": "opened_official_chinese_nationals_policy_body",
+          "read_at": "2026-12-01"
+        },
+        {
+          "url": "https://www.tourism.gov.ph/dot/news/statement-of-the-department-of-tourism-on-the-extension-of-visa-free-entry-for-chinese-nationals/",
+          "title": "菲律宾旅游部：14日免签延长至2028年1月15日",
+          "read_scope": "opened_official_or_operator_body",
+          "read_at": "2027-01-01",
+          "published_at": "2026-11-23"
+        },
+        {
+          "title": "公开城市快照：2023–2025年一月历史天气与原月费",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/data/public-catalog.json.gz",
+          "read_at": "2027-01-01",
+          "read_scope": "opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged"
+        }
+      ],
+      "previous": {
+        "checked_at": "2026-12-12",
+        "summary": "中国公民走 14 日旅游或商务免签，只能从马尼拉尼诺伊·阿基诺或麦克坦–宿务机场入境，不可延期或转换身份。须备已确认的住宿、返程或续程票，护照在计划停留结束后仍须有效至少 6 个月。"
+      }
+    },
+    {
+      "slug": "bangalore",
+      "name_zh": "班加罗尔",
+      "fit": "预算紧，工作日坐班",
+      "advice": "Infinix Palladium日票周六16时结束，晚间开会另找住处。",
+      "headline": "周六日票结束早于平日",
+      "summary": "一月历史均温20.9°C，月累计降水3.4毫米（2023–2025年同期）。Infinix Palladium日票周六16时结束，晚间开会另找住处。 本轮未取得当前短租报价，也未在房间测速。",
+      "read_at": "2027-01-01",
+      "checked_at": "2027-01-01",
+      "sources": [
+        {
+          "url": "https://wework.co.in/workspaces/on-demand/day-pass/bangalore/",
+          "title": "WeWork India · Infinix Palladium 日票时段",
+          "read_scope": "opened_official_or_operator_body",
+          "read_at": "2027-01-01"
+        },
+        {
+          "title": "公开城市快照：2023–2025年一月历史天气与原月费",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/data/public-catalog.json.gz",
+          "read_at": "2027-01-01",
+          "read_scope": "opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged"
+        }
+      ],
+      "previous": {
+        "checked_at": "2026-12-12",
+        "summary": "WeWork 印度官网列出 Whitefield 的 Infinix Palladium 日票时段。周一至周五 9:00–20:00，周六 10:00–16:00。若周六傍晚有会，先另找通话地点。其他门店请单查。"
+      }
+    },
+    {
+      "slug": "penang",
+      "name_zh": "槟城",
+      "fit": "住海边，按北京时间上班",
+      "advice": "Settlements月票24小时门禁；日票只到工作日17时。",
+      "headline": "同一运营方的日票和月票时段不同",
+      "summary": "一月历史均温27.8°C，月累计降水128.0毫米（2023–2025年同期）。Settlements月票24小时门禁；日票只到工作日17时。 本轮未取得当前短租报价，也未在房间测速。",
+      "read_at": "2027-01-01",
+      "checked_at": "2027-01-01",
+      "sources": [
+        {
+          "url": "https://settlements.work/coworking/",
+          "title": "Settlements · 日票、五日票与月票权限",
+          "read_scope": "opened_official_or_operator_body",
+          "read_at": "2027-01-01"
+        },
+        {
+          "url": "https://my.china-embassy.gov.cn/chn/fwzc/lsyw/lsbh/lstx/202607/t20260723_11990204.htm",
+          "title": "中国驻马来西亚使馆 · 入境当日计时与 MDAC",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-12",
+          "published_at": "2026-07-23"
+        },
+        {
+          "url": "https://www.mdec.my/api/media/file/DE-Rantau_Pass_FAQ_Version-11_%2029102026.pdf",
+          "title": "MDEC DE Rantau FAQ v11：收入、期限、国籍与地域",
+          "read_scope": "opened_official_pdf_pages_1_5_text",
+          "read_at": "2026-12-01",
+          "published_at": "2026-11-01"
+        },
+        {
+          "url": "https://www.mdec.my/api/media/file/Enhanced-DERantau-Pass%20Framework-FAQ-v1_%20NM.pdf",
+          "title": "MDEC增强框架：生效日、收入及续签报告",
+          "read_scope": "opened_official_pdf_Q1_23_Q41_43_text",
+          "read_at": "2026-12-01"
+        },
+        {
+          "url": "https://www.mdec.my/expats-announcements/enhanced-de-rantau-nomad-pass-framework-and-temporary-closure-of-new-application-submissions",
+          "title": "MDEC新申请过渡及12月1日恢复公告",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-01",
+          "published_at": "2026-10-29"
+        },
+        {
+          "url": "https://settlements.work/coworking/",
+          "title": "Settlements共享工位320令吉与使用时段",
+          "read_scope": "opened_official_or_operator_body",
+          "read_at": "2027-01-01"
+        },
+        {
+          "title": "公开城市快照：2023–2025年一月历史天气与原月费",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/data/public-catalog.json.gz",
+          "read_at": "2027-01-01",
+          "read_scope": "opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged"
+        }
+      ],
+      "previous": {
+        "checked_at": "2026-12-12",
+        "summary": "Settlements 日票每人 30 令吉，五日票 110 令吉，两者都只限工作日 9:00–17:00。共享月票 320 令吉，月会员可全天进出。需要独立通话间，订前另问预约条件。"
+      }
+    },
+    {
+      "slug": "bangkok",
+      "name_zh": "曼谷",
+      "fit": "爱热闹，想住温暖大城",
+      "advice": "一月历史均温约26°C；旅游免签与远程工作资格分开核实。",
+      "headline": "跨年不会重置90/180日累计停留",
+      "summary": "一月历史均温26.3°C，月累计降水4.9毫米（2023–2025年同期）。一月历史均温约26°C；旅游免签与远程工作资格分开核实。 本轮未取得当前短租报价，也未在房间测速。",
+      "read_at": "2027-01-01",
+      "checked_at": "2027-01-01",
+      "sources": [
+        {
+          "url": "https://tdac.immigration.go.th/manual/en/faq.html",
+          "title": "泰国移民局 · TDAC 填写时间与转机例外",
+          "read_scope": "opened_official_or_operator_body",
+          "read_at": "2027-01-01"
+        },
+        {
+          "url": "https://th.china-embassy.gov.cn/sgxw/202609/t20260902_12014753.html",
+          "title": "中国驻泰国使馆 · 双边免签与事先批准事项",
+          "read_scope": "opened_official_or_operator_body",
+          "read_at": "2027-01-01",
+          "published_at": "2026-09-02"
+        },
+        {
+          "url": "https://th.china-embassy.gov.cn/zgqz/1w1/202609/t20260902_12014754.html",
+          "title": "驻泰国使馆：30日及90/180日免签边界",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-01",
+          "published_at": "2026-09-02"
+        },
+        {
+          "title": "公开城市快照：2023–2025年一月历史天气与原月费",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/data/public-catalog.json.gz",
+          "read_at": "2027-01-01",
+          "read_scope": "opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged"
+        }
+      ],
+      "previous": {
+        "checked_at": "2026-12-12",
+        "summary": "持中国普通护照按双边协定短访，单次最多 30 日，每 180 日累计最多 90 日。入境前在含抵达日的 3 天内填 TDAC，每次入境重新申报。转机且不办理入境手续可免填。工作等活动须另办相应手续。"
+      }
+    },
+    {
+      "slug": "da-lat",
+      "name_zh": "大叻",
+      "fit": "怕热，喜欢高原小城",
+      "advice": "一月历史均温约17°C，入住前问清热水、被褥和桌位。",
+      "headline": "均温不代表夜里房间的温度",
+      "summary": "一月历史均温16.6°C，月累计降水46.8毫米（2023–2025年同期）。一月历史均温约17°C，入住前问清热水、被褥和桌位。 本轮未取得当前短租报价，也未在房间测速。",
+      "read_at": "2027-01-01",
+      "checked_at": "2027-01-01",
+      "sources": [
+        {
+          "url": "https://evisa.xuatnhapcanh.gov.vn/trang-chu-ttdt/",
+          "title": "越南移民局 · 电子签证期限、次数与新入口",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-12"
+        },
+        {
+          "title": "公开城市快照：2023–2025年一月历史天气与原月费",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/data/public-catalog.json.gz",
+          "read_at": "2027-01-01",
+          "read_scope": "opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged"
+        }
+      ],
+      "previous": {
+        "checked_at": "2026-12-12",
+        "summary": "越南移民局列明，电子签证最长 90 天，可签发单次或多次入境。按实际获批的起止日、次数和允许口岸订票。申请入口已迁至 evisa.gov.vn 和 thithucdientu.gov.vn。"
+      }
+    },
+    {
+      "slug": "chiang-rai",
+      "name_zh": "清莱",
+      "fit": "想去泰北，避开大城市",
+      "advice": "一月历史均温约21°C；山地行程留意短期低温和晨雾。",
+      "headline": "短期天气预报另查，历史均值不替代预警",
+      "summary": "一月历史均温21.4°C，月累计降水7.5毫米（2023–2025年同期）。一月历史均温约21°C；山地行程留意短期低温和晨雾。 本轮未取得当前短租报价，也未在房间测速。",
+      "read_at": "2027-01-01",
+      "checked_at": "2027-01-01",
+      "sources": [
+        {
+          "url": "https://th.china-embassy.gov.cn/sgxw/202609/t20260902_12014753.html",
+          "title": "中国驻泰国使馆 · 双边免签与事先批准事项",
+          "read_scope": "opened_official_or_operator_body",
+          "read_at": "2027-01-01",
+          "published_at": "2026-09-02"
+        },
+        {
+          "url": "https://tdac.immigration.go.th/manual/en/faq.html",
+          "title": "泰国移民局 · TDAC 填写时间与转机例外",
+          "read_scope": "opened_official_or_operator_body",
+          "read_at": "2027-01-01"
+        },
+        {
+          "url": "https://th.china-embassy.gov.cn/zgqz/1w1/202609/t20260902_12014754.html",
+          "title": "驻泰国使馆：30日及90/180日免签边界",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-01",
+          "published_at": "2026-09-02"
+        },
+        {
+          "title": "公开城市快照：2023–2025年一月历史天气与原月费",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/data/public-catalog.json.gz",
+          "read_at": "2027-01-01",
+          "read_scope": "opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged"
+        }
+      ],
+      "previous": {
+        "checked_at": "2026-12-12",
+        "summary": "按中泰双边协定，持中国普通护照短访单次最多 30 日，每 180 日累计最多 90 日。跨年不会重置累计天数。每次入境前在含抵达日的 3 天内填 TDAC。工作等活动另核签证。"
+      }
+    },
+    {
+      "slug": "kathmandu",
+      "name_zh": "加德满都",
+      "fit": "少花钱，能接受冷天",
+      "advice": "一月历史均温约12°C；问清制热设备、电费和供电备份。",
+      "headline": "冬天先问室内制热与电费",
+      "summary": "一月历史均温11.6°C，月累计降水0.5毫米（2023–2025年同期）。一月历史均温约12°C；问清制热设备、电费和供电备份。 本轮未取得当前短租报价，也未在房间测速。",
+      "read_at": "2027-01-01",
+      "checked_at": "2027-01-01",
+      "sources": [
+        {
+          "url": "https://cn.nepalembassy.gov.np/pages/visa/",
+          "title": "尼泊尔驻华使馆 · 旅游签费用与就业限制",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-12"
+        },
+        {
+          "url": "https://cn.nepalembassy.gov.np/pages/visa/",
+          "title": "尼泊尔驻华使馆：旅游签免签证费及禁止就业",
+          "read_scope": "opened_official_body",
+          "read_at": "2026-12-01"
+        },
+        {
+          "title": "公开城市快照：2023–2025年一月历史天气与原月费",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/data/public-catalog.json.gz",
+          "read_at": "2027-01-01",
+          "read_scope": "opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged"
+        }
+      ],
+      "previous": {
+        "checked_at": "2026-12-12",
+        "summary": "中国公民可在加德满都特里布万国际机场申请落地签，旅游签免签证费。尼泊尔驻华使馆明确禁止持旅游签就业。涉及工作，请提前向主管部门确认所需许可。"
+      }
+    },
+    {
+      "slug": "ahangama-weligama",
+      "name_zh": "阿汉加马/韦利格默",
+      "fit": "爱冲浪，能接受阵雨",
+      "advice": "一月历史累计降水约222毫米；房间通话和备用网络待问。",
+      "headline": "历史雨量较高，出门与开会留好备选",
+      "summary": "一月历史均温26.3°C，月累计降水222.1毫米（2023–2025年同期）。一月历史累计降水约222毫米；房间通话和备用网络待问。 本轮未取得当前短租报价，也未在房间测速。",
+      "read_at": "2027-01-01",
+      "checked_at": "2027-01-01",
+      "sources": [
+        {
+          "title": "公开城市快照：2023–2025年一月历史天气与原月费",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/data/public-catalog.json.gz",
+          "read_at": "2027-01-01",
+          "read_scope": "opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged"
+        }
+      ]
+    },
+    {
+      "slug": "kigali",
+      "name_zh": "基加利",
+      "fit": "想去东非，白天工作",
+      "advice": "一月历史均温约21°C；当前房价和房间网络均未实测。",
+      "headline": "历史月费不代表一月短租报价",
+      "summary": "一月历史均温20.8°C，月累计降水100.9毫米（2023–2025年同期）。一月历史均温约21°C；当前房价和房间网络均未实测。 本轮未取得当前短租报价，也未在房间测速。",
+      "read_at": "2027-01-01",
+      "checked_at": "2027-01-01",
+      "sources": [
+        {
+          "title": "公开城市快照：2023–2025年一月历史天气与原月费",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/data/public-catalog.json.gz",
+          "read_at": "2027-01-01",
+          "read_scope": "opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged"
+        }
+      ]
+    }
+  ]
+}
