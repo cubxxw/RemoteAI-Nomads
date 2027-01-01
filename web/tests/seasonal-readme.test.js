@@ -236,3 +236,21 @@ test('a domestic winner is shown once and archived copy never substitutes for a 
  for(const c of sparse)c.months[SEASONAL_VIEW.month-1].rainMm=null;
  assert.ok(monthlyPicks(sparse,editorial).picks.every(c=>c.rain==='降水待补'));
 });
+
+test('the free finder budget entry includes unreviewed seasons without altering the dated recommendations',async()=>{
+ const {rankingPageFromData}=await import('../src/rank-pages.js');
+ const html=rankingPageFromData(catalog,new URL(`https://roamorrow.com/?month=${SEASONAL_VIEW.month}`)).body;
+ const href=html.match(/data-issue-budget[^>]*href="([^"]+)"/)?.[1]?.replaceAll('&amp;','&');
+ assert.ok(href);
+ const target=new URL(href,'https://roamorrow.com');
+ assert.equal(target.searchParams.get('month'),String(SEASONAL_VIEW.month));
+ assert.equal(target.searchParams.get('budget'),'6000');
+ assert.equal(target.searchParams.has('season'),false);
+ const chosen=parseState(target),free=rankCities(catalog,chosen);
+ const dated=rankCities(catalog,parseState(new URL(`https://roamorrow.com/?month=${SEASONAL_VIEW.month}&season=${SEASONAL_VIEW.id}&budget=6000&budgetCurrency=CNY`)));
+ assert.ok(dated.every(c=>free.some(other=>other.slug===c.slug)));
+ if(SEASONAL_VIEW.id==='2027-01'){
+  assert.ok(free.some(c=>c.slug==='da-nang'));
+  assert.equal(dated.some(c=>c.slug==='da-nang'),false);
+ }
+});

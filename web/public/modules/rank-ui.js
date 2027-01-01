@@ -26,7 +26,7 @@ import {
 } from "./ranking.js";
 import {observeRankPhotos} from './photo-fallback.js';
 import { RankMap } from "./rank-map.js";
-import { UI_PRESETS, additionalFilters, viewLabel, restorePreference, savePreference, commandItems, applyRankingFilter, quickFilters, toggleQuickFilter, recommendationsActive, togglePlannedRecommendations } from "./rank-controls.js";
+import {budgetFinderURL, UI_PRESETS, additionalFilters, viewLabel, restorePreference, savePreference, commandItems, applyRankingFilter, quickFilters, toggleQuickFilter, recommendationsActive, togglePlannedRecommendations } from './rank-controls.js';
 import {workdayLink} from './workday.js';
 const root = document.querySelector("#ranking-root");
 const data = unpackRankingData(
@@ -309,7 +309,7 @@ function syncControls(editingBudget=false) {
   if (issueBudget) {
     const month=displayMonth(state);
     issueBudget.hidden=state.budgetCurrency==='CNY' && state.budget===6000;
-    issueBudget.href=sitePath('/?budget=6000&budgetCurrency=CNY&month='+month+(month===SEASONAL_VIEW.month?'&season='+SEASONAL_VIEW.id:''));
+    issueBudget.href=sitePath(budgetFinderURL(month));
     issueBudget.firstChild.nodeValue=month+' 月 · ¥6,000 以内 ';
   }
   const source = root.querySelector('#rank-cny-source');

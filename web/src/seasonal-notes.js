@@ -2,10 +2,11 @@ import {cityText} from '../public/modules/city-copy.js';
 import previousEdition from '../data/seasonal-2026-10.json' with {type:'json'};
 import novemberEdition from '../data/seasonal-2026-11.json' with {type:'json'};
 import {esc,external} from './render.js';
-import currentEdition from '../data/seasonal-2026-12.json' with {type:'json'};
+import decemberEdition from '../data/seasonal-2026-12.json' with {type:'json'};
+import currentEdition from '../data/seasonal-2027-01.json' with {type:'json'};
 
 export {currentEdition};
-const editions=[previousEdition,novemberEdition,currentEdition];
+const editions=[previousEdition,novemberEdition,decemberEdition,currentEdition];
 const profiles=new Map(editions.flatMap(edition=>edition.cities.map(city=>[city.slug,city])));
 export const seasonalProfile=slug=>profiles.get(slug)||null;
 

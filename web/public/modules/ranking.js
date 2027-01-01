@@ -7,11 +7,11 @@ import {climateComfort,communityScore,comparableMetric} from './places.js';
 import {referenceBudgetIn,monthlyReference} from './budget-currency.js';
 // A dated editorial view; the underlying historical scores remain unchanged.
 export const SEASONAL_VIEW = {
-  id: '2026-12', month: 12, label: '12月出发建议', reviewedAt: '2026-12-12',
-  guideSlug: 'december-chiang-mai-penang-xiamen',
+  id: '2027-01', month: 1, label: '1月出发建议', reviewedAt: '2027-01-01',
+  guideSlug: 'january-warm-room-after-sunset',
   excludedCountries: ['JP'],
   note: '仅看原资料推荐本月出发的城市，另按赴日提醒筛选。入境条件以大陆普通护照为例，出发前请复核。',
-  methodology: 'https://github.com/cubxxw/RemoteAI-Nomads/blob/main/guides/seasonal-2026-12.md',
+  methodology: 'https://github.com/cubxxw/RemoteAI-Nomads/blob/main/guides/seasonal-2027-01.md',
 };
 export const KEYS = [
   "safety",

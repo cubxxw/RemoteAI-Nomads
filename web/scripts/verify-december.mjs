@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
 
 const origin = 'https://roamorrow.com/nomads';
-const budget = '/?month=12&season=2026-12&budget=6000&budgetCurrency=CNY';
+const budget = '/?month=12&recommendedOnly=1&budget=6000&budgetCurrency=CNY';
 
 export function validateConfig(config) {
   assert.equal(config.name, 'remoteai-nomads');

@@ -3,6 +3,9 @@ import {readJourneyMonth} from './trip-state.js';
 import {referenceBudgetIn,budgetSymbol} from './budget-currency.js';
 import { DEFAULT_WEIGHTS, KEYS, LABELS, PRESETS, SEASONAL_VIEW, currentMonth, parseState, stateParams } from './ranking.js';
 
+// The free finder keeps all season records; dated recommendations have separate links.
+export const budgetFinderURL = month => '/?budget=6000&budgetCurrency=CNY&month='+month;
+
 export const PREFERENCE_KEY = 'nomads-ranking-view-v1';
 export const UI_PRESETS = {
   default: { ...PRESETS.default, label: '综合推荐' },

@@ -1,5 +1,67 @@
 [
   {
+    "id": "2027-02",
+    "published": "2027-01-01",
+    "title": "初一才到，花市还在吗？",
+    "question": "春节三城，先排抵达与返程日",
+    "duration": 60,
+    "summary": "2027年2月春节专题，适合可错峰、可调整会议的远程工作者。广州、上海与槟城三个日期不同；春节住房预算待询，不用历史月费冒充报价。",
+    "budget": null,
+    "source": "research/2027-01-01-spring-festival-film.md",
+    "chapters": [
+      {
+        "at": 8.5,
+        "slug": "guangzhou",
+        "place": "中国 · 广州",
+        "headline": "赶天河花市，初一中午到已错过",
+        "cost": null,
+        "description": "天河体育中心花市2月2日08:30至2月6日02:00。先赶花市，再去老城吃碗云吞面；门店春节营业另问。",
+        "work": "春节住房预算、工位开放和通话间余位均待询。"
+      },
+      {
+        "at": 21.566666666666666,
+        "slug": "shanghai",
+        "place": "中国 · 上海",
+        "headline": "想在初一后看灯",
+        "cost": null,
+        "description": "豫园灯会1月15日至2月21日，共38天；每日入场、票务另查。生煎注意热汤，旅游介绍不证明春节门店营业。",
+        "work": "灯会日期不等于豫园园林开放时间；住房与工位另询。"
+      },
+      {
+        "at": 34.13333333333333,
+        "slug": "penang",
+        "place": "马来西亚 · 槟城",
+        "headline": "留到14日晚上才赶得上庙会",
+        "cost": null,
+        "description": "乔治市庙会2月14日16–23时。13日返程会错过，14日还是内地补班日；炒粿条是城市美食介绍，不保证活动摊位出售。",
+        "work": "能调整会议再考虑；入境、工作资格与节日工位分别核实。"
+      }
+    ],
+    "notes": "活动日期按当地时间，1月1日读取官方正文。照片是城市实景，非2027年活动现场。图文与配音由AI辅助制作，中文旁白为合成；沿用本系列原创配乐。",
+    "credits": [
+      [
+        "广州城市实景",
+        "Tim Wu",
+        "by-sa/4.0",
+        "https://commons.wikimedia.org/wiki/File:Canton_Tower_20241027.jpg"
+      ],
+      [
+        "上海城市实景",
+        "xiquinhosilva",
+        "by/2.0",
+        "https://commons.wikimedia.org/wiki/File:Huangpu_Park_20124-Shanghai_%2832208802494%29.jpg"
+      ],
+      [
+        "槟城城市实景",
+        "HundenvonPenang",
+        "by-sa/4.0",
+        "https://commons.wikimedia.org/wiki/File:Skyline_of_George_Town%2C_Penang_at_night_Nov2024-29-17.jpg"
+      ]
+    ],
+    "theme": "spring-festival",
+    "version": 1
+  },
+  {
     "id": "2027-01",
     "published": "2026-12-29",
     "title": "三座城，三碗面",
