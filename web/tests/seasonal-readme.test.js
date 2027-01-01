@@ -239,7 +239,7 @@ test('a domestic winner is shown once and archived copy never substitutes for a 
 
 test('the free finder budget entry includes unreviewed seasons without altering the dated recommendations',async()=>{
  const {rankingPageFromData}=await import('../src/rank-pages.js');
- const html=rankingPageFromData(catalog,new URL('https://roamorrow.com/')).body;
+ const html=rankingPageFromData(catalog,new URL(`https://roamorrow.com/?month=${SEASONAL_VIEW.month}`)).body;
  const href=html.match(/data-issue-budget[^>]*href="([^"]+)"/)?.[1]?.replaceAll('&amp;','&');
  assert.ok(href);
  const target=new URL(href,'https://roamorrow.com');
