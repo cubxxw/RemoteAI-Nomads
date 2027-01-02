@@ -151,6 +151,7 @@ const MISSING_MAP = {
   'validity-purpose-unconfirmed': ['validity_scope', 'missing_validity_scope'],
   'validity-date-missing': ['validity_scope', 'missing_validity_date'],
   'validity-date-invalid': [null, 'invalid_validity_date'],
+  'additional-departure-missing': ['exit_deadline', 'missing_exit_deadline'],
   'additional-departure-invalid': [null, 'invalid_exit_deadline'],
   'history-kind-invalid': ['history', 'invalid_history_kind'],
 };
@@ -227,6 +228,20 @@ function historyConflictsFrom(records) {
   return conflicts;
 }
 
+function historyRecordProblem(records) {
+  for (const record of records) {
+    if (!record || typeof record !== 'object' || record.kind !== 'actual') continue;
+    const rawEntry = typeof record.entry === 'string' ? record.entry.trim() : String(record.entry ?? '');
+    const rawExit = typeof record.exit === 'string' ? record.exit.trim() : String(record.exit ?? '');
+    const start = parseISODate(record.entry);
+    const end = parseISODate(record.exit);
+    if (!start) return { reason: 'invalid_calendar_date', raw: rawEntry };
+    if (!end) return { reason: 'invalid_calendar_date', raw: rawExit };
+    if (end.dayNumber < start.dayNumber) return { reason: 'invalid_date_range' };
+  }
+  return null;
+}
+
 function conflictOrder(a, b) {
   if (a.date !== b.date) return a.date < b.date ? -1 : 1;
   return a.reason < b.reason ? -1 : a.reason > b.reason ? 1 : 0;
@@ -259,7 +274,7 @@ function premiseFor({ quotaKind, limitDays, usedDays, historyBasis, purpose, val
   return text + '（非官方裁决）';
 }
 
-function pendingMessage({ missing, reasons, spanDays, exitDeadline, exitDate, firstConflictDate, capKind }) {
+function pendingMessage({ missing, reasons, spanDays, exitDeadline, exitDate, firstConflictDate, exitConflictDate, capKind }) {
   const hasHistoryConflict = reasons.includes('history_duplicate') || reasons.includes('history_overlap');
   if (hasHistoryConflict) {
     const historyReview = ['核对并去重既往记录后再试算'];
@@ -276,8 +291,9 @@ function pendingMessage({ missing, reasons, spanDays, exitDeadline, exitDate, fi
     review.push('确认入离境日都计入');
     return { message, review };
   }
-  const conflictSuffix = exitDeadline && exitDate && firstConflictDate && reasons.includes('exit_deadline_exceeded')
-    ? ` 同时已确认离境上限 ${exitDeadline} 与离境日期 ${exitDate} 存在独立冲突（首次冲突日 ${firstConflictDate}），未知项不掩盖该冲突。`
+  const conflictFirst = firstConflictDate || exitConflictDate;
+  const conflictSuffix = exitDeadline && exitDate && conflictFirst && reasons.includes('exit_deadline_exceeded')
+    ? ` 同时已确认离境上限 ${exitDeadline} 与离境日期 ${exitDate} 存在独立冲突（首次冲突日 ${conflictFirst}），未知项不掩盖该冲突。`
     : '';
   if (only('validity_scope')) {
     message = '待核：缺有效期用途，暂不试算。' + knownSpanClause(spanDays) + '请先确认有效期用途（仅限入境使用、已确认离境上限或不涉及有效期）。' + conflictSuffix + '非官方裁决。';
@@ -333,10 +349,12 @@ export function evaluateStayCheck(input = {}) {
   const additionalRaw = typeof source.additionalDepartureLimit === 'string' ? source.additionalDepartureLimit : '';
   let validityDate = null;
   let additionalDepartureLimit = null;
+  const additionalRequested = source.additionalDepartureLimitEnabled === true
+    || (source.additionalDepartureLimitEnabled === undefined && !blank(source.additionalDepartureLimit));
   if (purpose === 'entry-only' || purpose === 'departure-limit') {
     const parsed = parseISODate(source.validityDate);
     if (parsed) validityDate = parsed.date;
-    if (purpose === 'entry-only' && !blank(source.additionalDepartureLimit)) {
+    if (purpose === 'entry-only' && additionalRequested && !blank(source.additionalDepartureLimit)) {
       const parsedAdditional = parseISODate(source.additionalDepartureLimit);
       if (parsedAdditional) additionalDepartureLimit = parsedAdditional.date;
     }
@@ -354,6 +372,7 @@ export function evaluateStayCheck(input = {}) {
   };
 
   const historyRecords = Array.isArray(source.historyRecords) ? source.historyRecords : [];
+  const historyProblem = datesValid && mode === 'quota' ? historyRecordProblem(historyRecords) : null;
   let historyConflicts = datesValid ? historyConflictsFrom(historyRecords) : [];
 
   const conflicts = [];
@@ -426,6 +445,20 @@ export function evaluateStayCheck(input = {}) {
     message = invalidMessage;
     reasons = [...invalidReasons];
     review = [...invalidReview];
+  } else if (mode === 'quota' && historyProblem) {
+    status = 'invalid';
+    spanDays = null;
+    conflicts.length = 0;
+    historyConflicts = [];
+    quota = null;
+    invalidReasons = [historyProblem.reason];
+    invalidReview = INVALID_REVIEW;
+    premise = INVALID_PREMISE;
+    message = historyProblem.reason === 'invalid_calendar_date'
+      ? `无法计算：${historyProblem.raw} 不是有效公历日期。`
+      : `无法计算：离境日期 ${exit.date} 早于入境日期 ${entry.date}，请检查日期顺序。`;
+    reasons = [...invalidReasons];
+    review = [...invalidReview];
   } else if (mode === 'quota') {
     const isSingle = quotaKind === 'single';
     const isFixed = quotaKind === 'fixed-total';
@@ -458,7 +491,10 @@ export function evaluateStayCheck(input = {}) {
     else if (purpose === 'entry-only' || purpose === 'departure-limit') {
       if (blank(source.validityDate)) pending.push('validity-date-missing');
       else if (!validityDate) pending.push('validity-date-invalid');
-      if (purpose === 'entry-only' && !blank(source.additionalDepartureLimit) && !additionalDepartureLimit) pending.push('additional-departure-invalid');
+      if (purpose === 'entry-only' && additionalRequested) {
+        if (blank(source.additionalDepartureLimit)) pending.push('additional-departure-missing');
+        else if (!additionalDepartureLimit) pending.push('additional-departure-invalid');
+      }
     }
     for (const record of historyRecords) {
       if (record && typeof record === 'object' && record.kind !== 'actual') pending.push('history-kind-invalid');
@@ -470,15 +506,26 @@ export function evaluateStayCheck(input = {}) {
     if (invalidPending.length) {
       status = 'invalid';
       spanDays = null;
-      invalidReasons = invalidPending.map(code => MISSING_MAP[code][1]);
-      if (invalidReasons.includes('invalid_limit_days') || invalidReasons.includes('invalid_used_days')) {
-        invalidMessage = '无法计算：天数上限或已用天数无效，请检查是否为正整数。';
-        invalidReview = ['检查所填天数上限与已用天数'];
+      const invalidCode = invalidPending[0];
+      if (invalidCode === 'limit-invalid') {
+        invalidReasons = ['invalid_cap'];
+        invalidMessage = '无法计算：上限天数必须是正整数。';
+        invalidReview = ['填写正整数上限天数'];
+      } else if (invalidCode === 'used-days-invalid' || invalidCode === 'used-exceeds-limit') {
+        invalidReasons = ['invalid_used_days'];
+        invalidMessage = '无法计算：已用天数必须是非负整数且不超过所填上限。';
+        invalidReview = ['填写已用天数与非负整数'];
+      } else if (invalidCode === 'validity-date-invalid') {
+        invalidReasons = ['invalid_calendar_date'];
+        invalidMessage = `无法计算：${validityDateRaw.trim()} 不是有效公历日期。`;
+        invalidReview = INVALID_REVIEW;
       } else {
-        invalidMessage = '无法计算：有效期日期无效，请填写真实存在的公历日期。';
-        invalidReview = ['检查有效期日期与公历有效性'];
+        invalidReasons = ['invalid_calendar_date'];
+        invalidMessage = `无法计算：${additionalRaw.trim()} 不是有效公历日期。`;
+        invalidReview = INVALID_REVIEW;
       }
       premise = INVALID_PREMISE;
+      message = invalidMessage;
       reasons = [...invalidReasons];
       review = [...invalidReview];
       conflicts.length = 0;
@@ -509,6 +556,7 @@ export function evaluateStayCheck(input = {}) {
       const exitLimitParsed = exitDeadline ? parseISODate(exitDeadline) : null;
       latestDepartureDate = capBoundary === null ? null :
         exitLimitParsed && exitLimitParsed.dayNumber < parseISODate(capBoundary).dayNumber ? exitDeadline : capBoundary;
+      if (latestDepartureDate !== null && latestDepartureDate < entry.date) latestDepartureDate = null;
       if (capOverDays > 0) {
         conflicts.push({ date: addDaysISO(entry.date, availableDays), reason: 'cap_exceeded' });
       }
@@ -520,9 +568,12 @@ export function evaluateStayCheck(input = {}) {
       overByDays = status === 'over' ? Math.max(capOverDays, entryOverDays, exitOverDays) : 0;
       remainingDays = capOverDays > 0 ? 0 : availableDays - rawSpanDays;
       if (status === 'over') {
-        if (capOverDays > 0) reasons.push('cap_exceeded');
-        if (exitOverDays > 0) reasons.push('exit_deadline_exceeded');
-        if (entryOverDays > 0) reasons.push('entry_deadline_exceeded');
+        for (const conflict of conflicts) if (!reasons.includes(conflict.reason)) reasons.push(conflict.reason);
+        if (!reasons.length) {
+          if (capOverDays > 0) reasons.push('cap_exceeded');
+          if (exitOverDays > 0) reasons.push('exit_deadline_exceeded');
+          if (entryOverDays > 0) reasons.push('entry_deadline_exceeded');
+        }
       } else if (status === 'at_limit') reasons.push('at_limit');
       else reasons.push('within_cap');
       deterministic = true;
@@ -562,7 +613,7 @@ export function evaluateStayCheck(input = {}) {
         review = [...unsupportedInfo.review];
       } else {
         const details = missing.map(key => MISSING_SHORT[key]).filter(Boolean);
-        const conflictSuffix = exitDeadline && exit && conflicts.some(conflict => conflict.reason === 'exit_deadline_exceeded')
+        const conflictSuffix = exitDeadline && exit && conflicts.length && conflicts.some(conflict => conflict.reason === 'exit_deadline_exceeded')
           ? ` 同时已确认离境上限 ${exitDeadline} 与离境日期 ${exit.date} 存在独立冲突（首次冲突日 ${conflicts[0].date}），未知项不掩盖该冲突。`
           : '';
         message = '待核：' + (details.length ? details.join('，') : '缺必要确认') + '，暂不试算；' + (UNSUPPORTED_PHRASE[quotaKind] || '该规则不支持按固定额度推算') + '。' + knownSpanSentence(spanDays) + '请补齐确认项并按对应规则官方口径核对。' + conflictSuffix + '非官方裁决。';
@@ -573,10 +624,12 @@ export function evaluateStayCheck(input = {}) {
         }
       }
     } else {
+      const exitConflictForMessage = conflicts.find(conflict => conflict.reason === 'exit_deadline_exceeded');
       const built = pendingMessage({
         missing, reasons, spanDays,
         exitDeadline, exitDate: exit ? exit.date : null,
         firstConflictDate: conflicts.length ? conflicts[0].date : null,
+        exitConflictDate: exitConflictForMessage ? exitConflictForMessage.date : null,
         capKind: quotaKind,
       });
       message = built.message;
@@ -586,9 +639,16 @@ export function evaluateStayCheck(input = {}) {
 
   if (datesValid && mode === 'quota' && deterministic) {
     const span = rawSpanDays;
-    if (status === 'over' && exitOverDays > 0 && capOverDays === 0) {
-      const capInside = quotaKind === 'single' ? '单次上限内' : '所填上限内';
-      message = `按你确认的条件试算：共${span}天，${capInside}余${remainingDays}天，但已确认离境上限 ${exitDeadline} 被超过${exitOverDays}天（首次冲突日 ${conflicts[0].date}）；受该上限约束最晚离境日 ${latestDepartureDate}。非官方裁决。`;
+    const conflictReasons = new Set(conflicts.map(conflict => conflict.reason));
+    const firstConflictDate = conflicts.length ? conflicts[0].date : null;
+    if (status === 'over' && conflictReasons.has('exit_deadline_exceeded') && !conflictReasons.has('cap_exceeded')) {
+      const capName = quotaKind === 'fixed-total' ? '固定总额上限' : '单次上限';
+      const latestClause = latestDepartureDate
+        ? `受该上限约束最晚离境日 ${latestDepartureDate}。`
+        : '按该上限当前无可用日期，不输出入境前日期。';
+      message = `按你确认的条件试算：共${span}天，${capName}内余${remainingDays}天，但已确认离境上限 ${exitDeadline} 被超过${overByDays}天（首次冲突日 ${firstConflictDate}）；${latestClause}非官方裁决。`;
+    } else if (status === 'over' && conflictReasons.has('entry_deadline_exceeded') && !conflictReasons.has('cap_exceeded')) {
+      message = `按你确认的条件试算：共${span}天，已确认入境截止 ${entryDeadline} 被超过（首次冲突日 ${firstConflictDate}）。非官方裁决。`;
     } else {
       let middle;
       if (status === 'over') middle = `按所填上限超${overByDays}天；`;
@@ -597,10 +657,19 @@ export function evaluateStayCheck(input = {}) {
       let validityClause = '';
       if (purpose === 'entry-only' && entryDeadline && entry && entry.dayNumber <= parseISODate(entryDeadline).dayNumber) {
         validityClause = `有效期截止 ${entryDeadline} 仅用于入境核对（入境日 ${entry.date} 在其内），不截短停留天数；`;
+      } else if (purpose === 'departure-limit' && exitDeadline && !conflictReasons.has('exit_deadline_exceeded')) {
+        validityClause = `已确认离境上限 ${exitDeadline} 未被超过；`;
       }
       let latestClause;
-      if (latestDepartureDate === null) latestClause = '当前已无可用日期，不输出入境前日期。';
-      else latestClause = `按所填上限最晚离境日 ${latestDepartureDate}。`;
+      if (status === 'over') {
+        latestClause = latestDepartureDate === null
+          ? '当前已无可用日期，不输出入境前日期。'
+          : `按所填上限最晚离境日 ${latestDepartureDate}。`;
+      } else {
+        latestClause = latestDepartureDate === null
+          ? '当前无可用日期，不输出入境前日期。'
+          : `按所填上限最晚离境日 ${latestDepartureDate}。`;
+      }
       message = `按你确认的条件试算：共${span}天，${middle}${validityClause}${latestClause}非官方裁决。`;
     }
   }

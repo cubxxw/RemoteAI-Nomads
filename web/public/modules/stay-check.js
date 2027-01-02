@@ -19,6 +19,7 @@ export function createStayCheckState(overrides = {}) {
     deduped: false,
     validityPurpose: 'unconfirmed',
     validityDate: '',
+    additionalDepartureLimitEnabled: false,
     additionalDepartureLimit: '',
     trialOrigin: null,
     ...overrides,
@@ -123,26 +124,34 @@ function basisMarkup(evaluation) {
   const capText = isFixed
     ? `固定总额 ${quota.limitDays} 天 − 已用 ${quota.usedDays} 天 = 可用 ${quota.availableDays} 天`
     : `单次上限 ${quota.limitDays} 天，可用 ${quota.availableDays} 天`;
+  const conflicts = Array.isArray(evaluation.conflicts) ? evaluation.conflicts : [];
+  const capConflict = conflicts.some(conflict => conflict.reason === 'cap_exceeded');
+  const entryConflict = conflicts.find(conflict => conflict.reason === 'entry_deadline_exceeded');
+  const exitConflict = conflicts.find(conflict => conflict.reason === 'exit_deadline_exceeded');
   const parts = [`日期跨度 ${evaluation.spanDays} 天`, capText];
-  const exitConflict = evaluation.conflicts?.some(conflict => conflict.reason === 'exit_deadline_exceeded');
+  if (capConflict) parts.push(`超出 ${quota.overBy} 天`);
+  else if (evaluation.status === 'over') parts.push(`已填上限内余 ${evaluation.remaining_days} 天`);
+  else parts.push(`余 ${evaluation.remaining_days} 天`);
+  if (entryConflict) {
+    const limit = evaluation.validity?.entryDeadline || '';
+    const entryDate = evaluation.entry ? parseISODate(evaluation.entry) : null;
+    const limitDate = limit ? parseISODate(limit) : null;
+    const over = entryDate && limitDate ? entryDate.dayNumber - limitDate.dayNumber : 0;
+    parts.push(`已确认入境截止 ${limit}，计划入境日 ${evaluation.entry} 晚于截止日 ${over} 天（首次冲突日 ${entryConflict.date}）`);
+  }
   if (exitConflict) {
     const limit = evaluation.validity?.exitDeadline || '';
     const exitDate = evaluation.exit ? parseISODate(evaluation.exit) : null;
     const limitDate = limit ? parseISODate(limit) : null;
     const over = exitDate && limitDate ? exitDate.dayNumber - limitDate.dayNumber : evaluation.over_by_days;
-    parts.push(`已确认离境上限 ${limit}，超出 ${over} 天`);
-    if (evaluation.first_conflict_date) parts.push(`首次冲突日 ${evaluation.first_conflict_date}`);
-    if (evaluation.latest_departure_date) parts.push(`受该上限约束最晚离境日 ${evaluation.latest_departure_date}`);
-    else parts.push('按此口径没有可用日期');
-  } else if (evaluation.status === 'over') {
-    parts.push(`超出 ${evaluation.over_by_days} 天`);
-    if (evaluation.latest_departure_date === null) parts.push('按此口径没有可用日期');
-  } else {
-    parts.push(`余 ${evaluation.remaining_days} 天`);
+    parts.push(`已确认离境上限 ${limit}，计划离境日 ${evaluation.exit} 超出 ${over} 天（首次冲突日 ${exitConflict.date}）`);
   }
   let html = `<p class="stay-check-basis">依据：${esc(parts.join('；'))}。</p>`;
-  if (evaluation.status === 'over' && evaluation.latest_departure_date) {
+  const showBoundary = evaluation.status === 'over' && evaluation.latest_departure_date && (capConflict || exitConflict || !entryConflict);
+  if (showBoundary) {
     html += `<p class="stay-check-boundary">按此口径的日期边界：${esc(evaluation.latest_departure_date)}。</p>`;
+  } else if (evaluation.status === 'over' && evaluation.latest_departure_date === null && (capConflict || exitConflict)) {
+    html += '<p class="stay-check-boundary">按此口径没有可用日期。</p>';
   }
   return html;
 }
@@ -279,9 +288,12 @@ export function stayCheckFormMarkup() {
       <label for="stay-check-validity-date" data-validity-date-label>对应的有效期日期</label>
       <input id="stay-check-validity-date" type="date" autocomplete="off" data-field="validityDate">
     </div>
-    <div class="stay-check-field" data-additional-departure hidden>
-      <label for="stay-check-additional-limit">另有已确认的离境上限（可选）</label>
-      <input id="stay-check-additional-limit" type="date" autocomplete="off" data-field="additionalDepartureLimit" aria-describedby="stay-check-validity-hint">
+    <div class="stay-check-confirm" data-additional-departure hidden>
+      <label class="stay-check-check"><input type="checkbox" data-field="additionalDepartureLimitEnabled"><span>另有已确认的离境上限（勾选后填写日期）</span></label>
+      <div class="stay-check-field" data-additional-departure-date hidden>
+        <label for="stay-check-additional-limit">已确认的离境上限日期</label>
+        <input id="stay-check-additional-limit" type="date" autocomplete="off" data-field="additionalDepartureLimit" aria-describedby="stay-check-validity-hint">
+      </div>
     </div>
   </fieldset>
   <div class="stay-check-result" data-result>
@@ -344,6 +356,7 @@ export function initStayCheck(root, options = {}) {
   const validityField = all('[data-validity-date]');
   const validityLabel = all('[data-validity-date-label]');
   const additionalField = all('[data-additional-departure]');
+  const additionalDateField = all('[data-additional-departure-date]');
   const resultBody = all('[data-result-body]');
   const trialButton = all('[data-action="trial"]');
   const restoreButton = all('[data-action="restore"]');
@@ -383,6 +396,7 @@ export function initStayCheck(root, options = {}) {
     if (validityField) validityField.hidden = !showsValidityDate;
     if (validityLabel) validityLabel.textContent = purpose === 'entry-only' ? '仅限入境使用的截止日' : '已确认的离境上限日期';
     if (additionalField) additionalField.hidden = !(quotaMode && purpose === 'entry-only');
+    if (additionalDateField) additionalDateField.hidden = !(quotaMode && purpose === 'entry-only' && state.additionalDepartureLimitEnabled === true);
     if (resultBody) resultBody.innerHTML = formatStayCheckResult(evaluation);
     if (trialButton) trialButton.disabled = !canTrialStayCheck(state);
     if (restoreButton) restoreButton.disabled = !state.trialOrigin;

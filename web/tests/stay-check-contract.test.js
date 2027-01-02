@@ -120,3 +120,80 @@ test('contract extra semantics hold for unsupported rules with missing confirmat
   assert.ok(samePermissionMissing.reasons.includes('missing_same_permission'));
   assert.equal(samePermissionMissing.span_days, 13);
 });
+
+test('entry deadline overrun is not attributed to the allowance, and no pre-entry departure boundary is emitted', () => {
+  const s12 = vectors.cases.find(entry => entry.id === 'S12a').input;
+  const entryInput = structuredClone(s12);
+  entryInput.trip.entry = '03-10';
+  entryInput.trip.exit = '03-10';
+  entryInput.cap.days = 30;
+  entryInput.validity.entry_deadline = '03-08';
+  const entryOver = evaluateStayCheck(stateFor(entryInput));
+  assert.equal(entryOver.status, 'over');
+  assert.equal(entryOver.span_days, 1);
+  assert.equal(entryOver.remaining_days, 29);
+  assert.equal(entryOver.over_by_days, 2);
+  assert.equal(entryOver.latest_departure_date, '2027-04-08');
+  assert.deepEqual(entryOver.conflicts, [{ date: '2027-03-10', reason: 'entry_deadline_exceeded' }]);
+  assert.deepEqual(entryOver.reasons, ['entry_deadline_exceeded']);
+  assert.equal(entryOver.message, '按你确认的条件试算：共1天，已确认入境截止 2027-03-08 被超过（首次冲突日 2027-03-10）。非官方裁决。');
+  assert.equal(entryOver.exportReady, false);
+
+  const boundaryInput = structuredClone(s12);
+  boundaryInput.trip.entry = '03-06';
+  boundaryInput.trip.exit = '03-06';
+  boundaryInput.cap.days = 30;
+  boundaryInput.confirmations.validity_scope = 'exit_deadline';
+  boundaryInput.validity.entry_deadline = null;
+  boundaryInput.validity.exit_deadline = '03-05';
+  const boundary = evaluateStayCheck(stateFor(boundaryInput));
+  assert.equal(boundary.status, 'over');
+  assert.equal(boundary.latest_departure_date, null);
+  assert.equal(boundary.over_by_days, 1);
+  assert.deepEqual(boundary.conflicts, [{ date: '2027-03-06', reason: 'exit_deadline_exceeded' }]);
+  assert.match(boundary.message, /按该上限当前无可用日期，不输出入境前日期/);
+  assert.doesNotMatch(boundary.message, /None|null|最晚离境日 2027-03-05/);
+  assert.equal(boundary.exportReady, false);
+});
+
+test('invalid cap, used days, validity dates and history records return explicit invalid messages', () => {
+  const s01 = vectors.cases.find(entry => entry.id === 'S01').input;
+  const s12 = vectors.cases.find(entry => entry.id === 'S12a').input;
+
+  const badCap = structuredClone(s01);
+  badCap.cap.days = 0;
+  const capResult = evaluateStayCheck(stateFor(badCap));
+  assert.equal(capResult.status, 'invalid');
+  assert.deepEqual(capResult.reasons, ['invalid_cap']);
+  assert.equal(capResult.span_days, null);
+  assert.equal(capResult.message, '无法计算：上限天数必须是正整数。');
+  assert.deepEqual(capResult.review, ['填写正整数上限天数']);
+
+  const badUsed = structuredClone(s01);
+  badUsed.cap.used_days = 15;
+  const usedResult = evaluateStayCheck(stateFor(badUsed));
+  assert.equal(usedResult.status, 'invalid');
+  assert.deepEqual(usedResult.reasons, ['invalid_used_days']);
+  assert.equal(usedResult.span_days, null);
+  assert.equal(usedResult.message, '无法计算：已用天数必须是非负整数且不超过所填上限。');
+  assert.deepEqual(usedResult.review, ['填写已用天数与非负整数']);
+
+  const badValidity = structuredClone(s12);
+  badValidity.validity.entry_deadline = '2027-02-29';
+  const validityResult = evaluateStayCheck(stateFor(badValidity));
+  assert.equal(validityResult.status, 'invalid');
+  assert.deepEqual(validityResult.reasons, ['invalid_calendar_date']);
+  assert.equal(validityResult.message, '无法计算：2027-02-29 不是有效公历日期。');
+  assert.deepEqual(validityResult.conflicts, []);
+  assert.equal(validityResult.span_days, null);
+
+  const badHistory = structuredClone(s01);
+  badHistory.history_records = [{ kind: 'actual', entry: '2027-02-29', exit: '03-01' }];
+  const historyResult = evaluateStayCheck(stateFor(badHistory));
+  assert.equal(historyResult.status, 'invalid');
+  assert.deepEqual(historyResult.reasons, ['invalid_calendar_date']);
+  assert.equal(historyResult.message, '无法计算：2027-02-29 不是有效公历日期。');
+  assert.equal(historyResult.span_days, null);
+  assert.deepEqual(historyResult.conflicts, []);
+  assert.notEqual(historyResult.status, 'at_limit');
+});

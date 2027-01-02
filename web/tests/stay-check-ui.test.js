@@ -42,6 +42,7 @@ test('first screen defaults to span-only with no condition pre-confirmed', () =>
   assert.equal(state.deduped, false);
   assert.equal(state.quotaKind, '');
   assert.equal(state.validityPurpose, 'unconfirmed');
+  assert.equal(state.additionalDepartureLimitEnabled, false);
   assert.equal(state.trialOrigin, null);
   const evaluation = evaluateStayCheck(state);
   assert.equal(evaluation.datesValid, false);
@@ -67,6 +68,10 @@ test('form markup is keyboard/screen-reader ready, defaults closed and has no su
   assert.match(markup, /data-single-only hidden/);
   assert.match(markup, /data-validity-date hidden/);
   assert.match(markup, /data-additional-departure hidden/);
+  assert.match(markup, /data-additional-departure-date hidden/);
+  assert.match(markup, /data-field="additionalDepartureLimitEnabled"/);
+  assert.match(markup, /另有已确认的离境上限（勾选后填写日期）/);
+  assert.match(markup, /data-field="additionalDepartureLimit"/);
   assert.match(markup, /data-result-body aria-live="polite" aria-atomic="true"/);
   assert.match(markup, /data-export-feedback role="status"/);
   for (const id of [
@@ -257,7 +262,8 @@ test('pending, unsupported and independent conflicts are formatted with their pr
   const entryOnly = createStayCheckState({
     mode: 'quota', quotaKind: 'single', entry: '2027-03-06', exit: '2027-03-10', limitDays: '10',
     inclusiveDays: true, singleHistoryNotApplicable: true,
-    validityPurpose: 'entry-only', validityDate: '2027-03-08', additionalDepartureLimit: '2027-03-09',
+    validityPurpose: 'entry-only', validityDate: '2027-03-08',
+    additionalDepartureLimitEnabled: true, additionalDepartureLimit: '2027-03-09',
   });
   const conflict = evaluateStayCheck(entryOnly);
   assert.equal(conflict.conflicts.length, 1);
@@ -269,6 +275,65 @@ test('pending, unsupported and independent conflicts are formatted with their pr
   assert.match(conflictText, /2027-03-08/);
   assert.match(conflictText, /仅限入境使用|仅用于入境核对/);
   assert.doesNotMatch(conflictText, /2027-03-03|2027-03-04|2027-03-05/);
+});
+
+
+test('departure-limit checkbox blocks blank or stale limits and basis separates validity overruns', () => {
+  const base = {
+    mode: 'quota', quotaKind: 'single', entry: '2027-03-06', exit: '2027-03-10', limitDays: '10',
+    inclusiveDays: true, singleHistoryNotApplicable: true,
+    validityPurpose: 'entry-only', validityDate: '2027-03-08',
+  };
+  const incomplete = evaluateStayCheck({ ...base, additionalDepartureLimitEnabled: true, additionalDepartureLimit: '' });
+  assert.equal(incomplete.status, 'needs_review');
+  assert.ok(incomplete.missing.includes('exit_deadline'));
+  assert.ok(incomplete.reasons.includes('missing_exit_deadline'));
+  assert.equal(incomplete.exportReady, false);
+  const incompleteText = formatStayCheckResult(incomplete);
+  assert.match(incompleteText, /待核/);
+  assert.match(incompleteText, /缺已确认的离境上限日期/);
+  assert.doesNotMatch(incompleteText, /余 5 天|边界|2027-03-15/);
+
+  const disabled = evaluateStayCheck({ ...base, additionalDepartureLimitEnabled: false, additionalDepartureLimit: '2027-03-09' });
+  assert.equal(disabled.status, 'within');
+  assert.deepEqual(disabled.conflicts, []);
+  assert.equal(disabled.exportReady, true);
+  assert.doesNotMatch(formatStayCheckResult(disabled), /独立冲突/);
+
+  const enabled = evaluateStayCheck({ ...base, additionalDepartureLimitEnabled: true, additionalDepartureLimit: '2027-03-09' });
+  assert.equal(enabled.status, 'over');
+  assert.deepEqual(enabled.conflicts, [{ date: '2027-03-10', reason: 'exit_deadline_exceeded' }]);
+  assert.equal(enabled.exportReady, false);
+
+  const entryOver = evaluateStayCheck({
+    mode: 'quota', quotaKind: 'single', entry: '2027-03-10', exit: '2027-03-10', limitDays: '30',
+    inclusiveDays: true, singleHistoryNotApplicable: true,
+    validityPurpose: 'entry-only', validityDate: '2027-03-08',
+  });
+  const entryText = formatStayCheckResult(entryOver);
+  assert.doesNotMatch(entryText, /按所填上限超|按你确认的上限：超出|超出 2 天/);
+  assert.match(entryText, /已确认入境截止 2027-03-08/);
+  assert.match(entryText, /晚于截止日 2 天/);
+  assert.match(entryText, /2027-03-10/);
+  assert.doesNotMatch(entryText, /按此口径的日期边界/);
+
+  const preEntryLimit = evaluateStayCheck({
+    mode: 'quota', quotaKind: 'single', entry: '2027-03-06', exit: '2027-03-06', limitDays: '30',
+    inclusiveDays: true, singleHistoryNotApplicable: true,
+    validityPurpose: 'departure-limit', validityDate: '2027-03-05',
+  });
+  assert.equal(preEntryLimit.latest_departure_date, null);
+  const preEntryText = formatStayCheckResult(preEntryLimit);
+  assert.doesNotMatch(preEntryText, /最晚离境日 2027-03-05|Null|undefined/);
+  assert.match(preEntryText, /按此口径没有可用日期/);
+
+  const invalidUsed = evaluateStayCheck(createStayCheckState({
+    mode: 'quota', quotaKind: 'fixed-total', entry: '2027-03-06', exit: '2027-03-17', limitDays: '10', usedDays: '12',
+    inclusiveDays: true, samePermit: true, historyComplete: true, deduped: true, validityPurpose: 'none',
+  }));
+  const invalidText = formatStayCheckResult(invalidUsed);
+  assert.match(invalidText, /无法计算：已用天数必须是非负整数且不超过所填上限。/);
+  assert.doesNotMatch(invalidText, /请检查输入/);
 });
 
 test('local .ics download happens only on explicit call, uses an object URL, and never auto-writes or navigates', () => {
@@ -320,7 +385,7 @@ test('local .ics download happens only on explicit call, uses an object URL, and
     { ...confirmedFixed({ exit: '2027-03-17' }), validityPurpose: 'unconfirmed' },
     { ...confirmedFixed({ exit: '2027-03-17' }), quotaKind: 'rolling-90-180' },
     confirmedFixed(),
-    { ...confirmedFixed({ exit: '2027-03-17' }), validityPurpose: 'entry-only', validityDate: '2027-03-08', additionalDepartureLimit: '2027-03-09' },
+    { ...confirmedFixed({ exit: '2027-03-17' }), validityPurpose: 'entry-only', validityDate: '2027-03-08', additionalDepartureLimitEnabled: true, additionalDepartureLimit: '2027-03-09' },
   ]) {
     const result = evaluateStayCheck(state);
     assert.equal(result.exportReady, false);
