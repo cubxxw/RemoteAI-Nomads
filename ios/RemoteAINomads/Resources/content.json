@@ -1,0 +1,5295 @@
+{
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-31",
+  "editorialNote": "带条件的编辑建议，不是现场验证或全球排名",
+  "sourceHashes": {
+    "destinations": "c2d6a11d842107a0697c8cfb31991796a7bbd4b4a8cfd20df4d635e2bdbc88d8",
+    "editorial": "f9431b5e0899e658e406555a5aa5d3a86c780973d11c6b0451c78cc1d3b52a96",
+    "guides": [
+      {
+        "id": "entry-and-work",
+        "sha256": "d3779b3d88da234936eb798a208f36040a8595887b307b94a47e22323adf1dbe"
+      },
+      {
+        "id": "choose-a-base",
+        "sha256": "272f4411bb3b64043f7eac3c029d3339ee62d3bc5095e0963b61ec076090d5b8"
+      },
+      {
+        "id": "first-week-checklist",
+        "sha256": "f17564bbc0472791426e55b4badd5654fe65cd0d0343e68e094bd4160528fbc1"
+      },
+      {
+        "id": "destination-notes",
+        "sha256": "e0eadb3800a8225bf1ec58be5a2e5c079e1c1d52d48e9f545afc3257e74e3cf0"
+      },
+      {
+        "id": "resources",
+        "sha256": "31a35bff2d7083d1f2c936993fbd6b89da9fe76bb52be8057718859f6ba8f0e3"
+      },
+      {
+        "id": "seasonal-2027-01",
+        "sha256": "3c2de9ee9e3d28d298214f9264e62b56938c1ea498f7eea841cc99542b18ce5d"
+      },
+      {
+        "id": "asia",
+        "sha256": "3d66f5faee2fc4302c2e52b82d407cfffd0cfff9057b4c7a3fde84e6af65bd0d"
+      },
+      {
+        "id": "europe-africa",
+        "sha256": "0567a5128e094f6926f8e3c623aa401ec5de93bc4130ae5e0ace92ab7a10ac84"
+      },
+      {
+        "id": "americas",
+        "sha256": "8033bdb4956bd0089df94bc4b3bff14739f1581d3054a4046bea85a52da81105"
+      },
+      {
+        "id": "china-communities",
+        "sha256": "5a932005e20625b2bcc25a6c1f2341ab5a61284acca0130aa60b9a5bb669f3b1"
+      }
+    ]
+  },
+  "cities": [
+    {
+      "id": "chiang-mai",
+      "name": "清迈",
+      "country": "泰国",
+      "timezone": "Asia/Bangkok",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "12月候选；官方展望泰北转凉，山地寒冷和有雾，短期雷雨仍需复核",
+      "areasToCompare": "Nimman / Santitham / Old City",
+      "goodFit": "咖啡馆与持续停留的工作同伴",
+      "caveats": "10月14日核读的洪水材料仅作历史风险提示，当前影响需出发前复核；航线噪音、年初空气污染、旺季工位；大陆普通护照短访免签单次最多30日、每180日累计90日，工作手续另核",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 420,
+          "currency": "USD",
+          "period": "30晚折算",
+          "sourceDate": "2026-09-02",
+          "sourceDateKind": "published_on",
+          "scope": "老城酒店房间，原价14/晚；非现价",
+          "isEstimate": true
+        },
+        {
+          "amount": 15000,
+          "currency": "THB",
+          "period": "月",
+          "sourceDate": "2026-11-14",
+          "sourceDateKind": "checked_on",
+          "scope": "Baannoi标准房11–2月旺季月租，页面适合1–2人；水200泰铢/人/月、电8泰铢/度、清洁洗衣早餐另计，押金一月房租，指定日期需询价",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "bangkok",
+      "name": "曼谷",
+      "country": "泰国",
+      "timezone": "Asia/Bangkok",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "12月少雨候选，白天仍可能偏热，按具体日期查预报",
+      "areasToCompare": "BTS/MRT附近",
+      "goodFit": "城市设施与交通",
+      "caveats": "通勤、热湿、社交需主动；大陆普通护照短访免签单次最多30日、每180日累计90日，工作手续另核",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 700,
+          "currency": "USD",
+          "period": "月",
+          "sourceDate": "2026-09-20",
+          "sourceDateKind": "published_on",
+          "scope": "作者公寓支出，租期未知",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "koh-lanta",
+      "name": "兰塔岛",
+      "country": "泰国",
+      "timezone": "Asia/Bangkok",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "11月1日至次年4月30日KoHub营业",
+      "areasToCompare": "Long Beach / KoHub步行范围",
+      "goodFit": "海滩与现成工位",
+      "caveats": "10月关闭、摩托依赖、每日通话间3h限制；11月14日首页显示开放，不代表指定工位或通话间有余位；南部短期强降雨与船班另核",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 6900,
+          "currency": "THB",
+          "period": "月",
+          "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
+          "scope": "仅办公会员，不含房",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "hanoi",
+      "name": "河内",
+      "country": "越南",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "10–11月季节候选",
+      "areasToCompare": "Tây Hồ / Trúc Bạch",
+      "goodFit": "凉爽秋季与城市生活",
+      "caveats": "噪音、空气、房内线路、月租待核；11月7日官方介绍的远程工作试点仍属草案，不能据此申请或认定获准工作",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 1900000,
+          "currency": "VND",
+          "period": "月起",
+          "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
+          "scope": "Toong Phan Boi Chau工位，不含房",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "da-nang",
+      "name": "岘港",
+      "country": "越南",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "按10月14日材料，10月降级；后续优先比较春季，出发前复核天气",
+      "areasToCompare": "Mỹ An / An Thượng / 河边住宅",
+      "goodFit": "海滩与开发者咖啡馆",
+      "caveats": "10月14日核读的积水/滑坡报道仅作历史风险提示，当前影响需出发前复核；施工、霉味、短租质量；11月7日官方介绍的远程工作试点仍属草案，不能据此申请或认定获准工作",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 800,
+          "currency": "USD",
+          "period": "月",
+          "sourceDate": "2025-05-09",
+          "sourceDateKind": "published_on",
+          "scope": "My An37层基础一居室旧短租",
+          "isEstimate": true
+        },
+        {
+          "amount": 2300000,
+          "currency": "VND",
+          "period": "月",
+          "sourceDate": "2026-11-14",
+          "sourceDateKind": "checked_on",
+          "scope": "Enosta共享工位月票起价，不含住宿；适用门店、税费与电话间另核，非24小时承诺",
+          "isEstimate": true
+        },
+        {
+          "amount": 15000000,
+          "currency": "VND",
+          "period": "月",
+          "sourceDate": "2026-11-14",
+          "sourceDateKind": "checked_on",
+          "scope": "Green Residence Villa单卧公寓最多2人，一月起租约1500万越南盾/月起；网络和周清洁含，水电另付；一月押金另备，最终价依日期",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "hoi-an",
+      "name": "会安",
+      "country": "越南",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "9–1月湿，2–8月较晴热",
+      "areasToCompare": "古城/田野，通勤单独核",
+      "goodFit": "散步与慢生活",
+      "caveats": "雨季洪水、稳定会议未核；11月7日官方介绍的远程工作试点仍属草案，不能据此申请或认定获准工作",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": []
+    },
+    {
+      "id": "kuala-lumpur",
+      "name": "吉隆坡",
+      "country": "马来西亚",
+      "timezone": "Asia/Kuala_Lumpur",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "全年工作便利候选，热湿有雨",
+      "areasToCompare": "轨道站 / Bangsar / TTDI",
+      "goodFit": "英语与同一时区",
+      "caveats": "不能把两人餐费账本当单人总预算；DE Rantau科技类新申请及续签年收入门槛12月1日起为3.6万美元，非科技类仍6万美元；官方列12月1日恢复新申请，未实测提交；免签与工作许可分别判断",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 500,
+          "currency": "USD",
+          "period": "月下沿",
+          "sourceDate": "2026-09-21",
+          "sourceDateKind": "published_on",
+          "scope": "作者一居室范围500–700；租期未知",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "penang",
+      "name": "槟城",
+      "country": "马来西亚",
+      "timezone": "Asia/Kuala_Lumpur",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "全年热湿，按天气安排",
+      "areasToCompare": "George Town",
+      "goodFit": "美食、老城与固定工位",
+      "caveats": "海滩期待、月房租待核；DE Rantau科技类新申请及续签年收入门槛12月1日起为3.6万美元，非科技类仍6万美元；官方列12月1日恢复新申请，未实测提交；免签与工作许可分别判断。2027 年乔治市庙会在 2 月 14 日 16:00–23:00，当天内地上班，春节假期内返程会错过。",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 320,
+          "currency": "MYR",
+          "period": "月",
+          "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
+          "scope": "Settlements共享工位，不含房",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "kuching",
+      "name": "古晋",
+      "country": "马来西亚",
+      "timezone": "Asia/Kuching",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "11–3月较湿",
+      "areasToCompare": "市区 / LinQ-uP",
+      "goodFit": "市区工作、周末雨林",
+      "caveats": "晚间权限与砂拉越许可另核",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 350,
+          "currency": "MYR",
+          "period": "月",
+          "sourceDate": "2026-10-07",
+          "sourceDateKind": "checked_on",
+          "scope": "LinQ-uP工位；旧一轮核价",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "canggu",
+      "name": "Canggu",
+      "country": "印度尼西亚",
+      "timezone": "Asia/Makassar",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "10月天气与雨季进程另核，接受阵雨再长住",
+      "areasToCompare": "住处附近的工位与活动",
+      "goodFit": "冲浪和创作者社交",
+      "caveats": "拥堵、房型/币种混用、隔音防潮",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": []
+    },
+    {
+      "id": "ubud",
+      "name": "Ubud",
+      "country": "印度尼西亚",
+      "timezone": "Asia/Makassar",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "11–12月雨季过渡候选；分区起始时间不同，接受阵雨并另核住所积水与室内工位",
+      "areasToCompare": "住所到工位实际通勤",
+      "goodFit": "自然与安静日常",
+      "caveats": "300美元为熟客优惠，不能复用为市场价",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 300,
+          "currency": "USD",
+          "period": "月",
+          "sourceDate": "2026-09-20",
+          "sourceDateKind": "published_on",
+          "scope": "一居bungalow含厨房，熟客优惠；不是公开房价",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "luang-prabang",
+      "name": "琅勃拉邦",
+      "country": "老挝",
+      "timezone": "Asia/Vientiane",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "11–2月后续候选",
+      "areasToCompare": "市区古城，实测住所",
+      "goodFit": "河边古城与离线工作",
+      "caveats": "供电与欧洲服务器延迟",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": []
+    },
+    {
+      "id": "dumaguete",
+      "name": "杜马盖地",
+      "country": "菲律宾",
+      "timezone": "Asia/Manila",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "2–4月后续候选",
+      "areasToCompare": "有备电的市区房源",
+      "goodFit": "潜水行程",
+      "caveats": "停电、日工位备电未核",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": []
+    },
+    {
+      "id": "siargao",
+      "name": "锡亚高",
+      "country": "菲律宾",
+      "timezone": "Asia/Manila",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "本轮未核全岛最佳月份",
+      "areasToCompare": "General Luna检索起点 / 工位附近",
+      "goodFit": "冲浪与海岛社交",
+      "caveats": "供电与住所Wi-Fi差异",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 7500,
+          "currency": "PHP",
+          "period": "月",
+          "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
+          "scope": "Coco Space工位，不含住宿",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "las-palmas",
+      "name": "Las Palmas",
+      "country": "西班牙",
+      "timezone": "Atlantic/Canary",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "秋冬候选",
+      "areasToCompare": "Las Canteras",
+      "goodFit": "欧洲时区城市海滩",
+      "caveats": "月租待核、通话间权益、申根天数",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 150,
+          "currency": "EUR",
+          "period": "月",
+          "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
+          "scope": "Soppa flex工位，不含房；175固定24h",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "madeira",
+      "name": "Madeira",
+      "country": "葡萄牙",
+      "timezone": "Atlantic/Madeira",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "秋季候选，当前天气/步道另核",
+      "areasToCompare": "Funchal / Ponta do Sol",
+      "goodFit": "徒步与山海",
+      "caveats": "免费工位白天开放、社区季节分歧、机场风况",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 0,
+          "currency": "EUR",
+          "period": "白天工位",
+          "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
+          "scope": "官方Ponta do Sol09–18；不含房",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "taghazout",
+      "name": "Taghazout",
+      "country": "摩洛哥",
+      "timezone": "Africa/Casablanca",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "本季候选，天气另查",
+      "areasToCompare": "明确提供办公的共居",
+      "goodFit": "冲浪与共居社交",
+      "caveats": "咖啡馆禁电脑、夜间权限、房型起价",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 29.5,
+          "currency": "EUR",
+          "period": "日，住满月条件",
+          "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
+          "scope": "SunDesk Budget起价，含房/早餐/办公，不含午晚餐",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "plovdiv",
+      "name": "Plovdiv",
+      "country": "保加利亚",
+      "timezone": "Europe/Sofia",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "春秋候选，夏季炎热",
+      "areasToCompare": "Kapana / 工位通勤",
+      "goodFit": "老城步行",
+      "caveats": "住所线路未核、申根累计；长住另有数字游民居留通道，见入境指南",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 96,
+          "currency": "EUR",
+          "period": "月",
+          "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
+          "scope": "Cat and Mouse开放工位含VAT；固定162",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "tbilisi",
+      "name": "第比利斯",
+      "country": "格鲁吉亚",
+      "timezone": "Asia/Tbilisi",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "待补最新住房/工作许可",
+      "areasToCompare": "待短住选区",
+      "goodFit": "食物、文化与山地周末",
+      "caveats": "中国护照非一年免签、税率不泛化",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": []
+    },
+    {
+      "id": "ohrid",
+      "name": "Ohrid",
+      "country": "北马其顿",
+      "timezone": "Europe/Skopje",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "春末/9月候选，秋冬另核",
+      "areasToCompare": "湖边与CoWorkOhrid通勤",
+      "goodFit": "湖景古城",
+      "caveats": "旧年租金、咖啡馆弱网、吸烟",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": []
+    },
+    {
+      "id": "sarajevo",
+      "name": "Sarajevo",
+      "country": "波黑",
+      "timezone": "Europe/Sarajevo",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "春末至秋初，冬季空气另查",
+      "areasToCompare": "按实际坡度选房",
+      "goodFit": "历史街区与周末上山",
+      "caveats": "作者长文在评论，当前报价待核",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": []
+    },
+    {
+      "id": "tirana",
+      "name": "Tirana",
+      "country": "阿尔巴尼亚",
+      "timezone": "Europe/Tirane",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "春秋试住",
+      "areasToCompare": "工位附近，线路逐房试",
+      "goodFit": "城市与巴尔干旅行",
+      "caveats": "找工作同伴困难、部分场所电/网波动",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 150,
+          "currency": "EUR",
+          "period": "月",
+          "sourceDate": "2026-10-07",
+          "sourceDateKind": "checked_on",
+          "scope": "Coolab共享工位；固定180公布24h",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "florianopolis",
+      "name": "Florianópolis",
+      "country": "巴西",
+      "timezone": "America/Sao_Paulo",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "11–3月海滩旺季，房租提前核",
+      "areasToCompare": "Campeche / Lagoa",
+      "goodFit": "冲浪、徒步、美洲班次",
+      "caveats": "跨岛耗时、旺季房价、短访措施期限",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 400,
+          "currency": "BRL",
+          "period": "月",
+          "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
+          "scope": "Impact Hub flex工位；unlimited725，不含房",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "oaxaca",
+      "name": "Oaxaca City",
+      "country": "墨西哥",
+      "timezone": "America/Mexico_City",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "11月后继续询价，节庆另核",
+      "areasToCompare": "Centro / 工位附近",
+      "goodFit": "文化、美食、美洲班次",
+      "caveats": "夜间噪音、周日关门、签证/房租待核",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 2500,
+          "currency": "MXN",
+          "period": "月",
+          "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
+          "scope": "Gubixi工位，不含房",
+          "isEstimate": true
+        }
+      ]
+    },
+    {
+      "id": "arequipa",
+      "name": "Arequipa",
+      "country": "秘鲁",
+      "timezone": "America/Lima",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "4–10月少雨线索",
+      "areasToCompare": "先短住测试",
+      "goodFit": "建筑、食物与高原户外",
+      "caveats": "高原、Cusco测速不能移植",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": []
+    },
+    {
+      "id": "cuenca",
+      "name": "Cuenca",
+      "country": "厄瓜多尔",
+      "timezone": "America/Guayaquil",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "最佳月份待核",
+      "areasToCompare": "备电住所 / IMPAQTO",
+      "goodFit": "专注与古城",
+      "caveats": "供电、高原、噪音、月租待核",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": []
+    },
+    {
+      "id": "buenos-aires",
+      "name": "Buenos Aires",
+      "country": "阿根廷",
+      "timezone": "America/Argentina/Buenos_Aires",
+      "recommendationFor": "2026-10_to_2026-12",
+      "seasonalChoice": "10–12月春季到初夏候选",
+      "areasToCompare": "Palermo / Belgrano / Colegiales",
+      "goodFit": "城市文化与社交",
+      "caveats": "租金/汇率变化、国籍许可条件",
+      "monthlyTotalBudget": null,
+      "budgetGap": "尚无同人数/房型/租期/季节的完整可比月预算",
+      "prices": [
+        {
+          "amount": 1050,
+          "currency": "USD",
+          "period": "月",
+          "sourceDate": "2025-12-05",
+          "sourceDateKind": "published_on",
+          "scope": "Palermo一居室Airbnb旧个案",
+          "isEstimate": true
+        }
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "id": "entry-and-work",
+      "title": "入境、远程工作与税务分开核对",
+      "category": "入境与工作",
+      "summary": "能以游客身份入境，不代表已经取得远程工作许可。 先按自己的护照与工作关系核对入境，再确认适用的工作或居留类别，并向雇主或客户确认跨境办公是否获准。签证通道也不直接决定税务居民身份。",
+      "relatedStayCheck": true,
+      "sources": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "能以游客身份入境，不代表已经取得远程工作许可。 先按自己的护照与工作关系核对入境，再确认适用的工作或居留类别，并向雇主或客户确认跨境办公是否获准。签证通道也不直接决定税务居民身份。"
+        },
+        {
+          "type": "paragraph",
+          "text": "下表以中国大陆普通护照的常见误区为重点，最初整理于 2026-10-07，部分来源于 10 月 14 日补核。各项以逐条来源记录和10 月 7 日账本中的实际范围为准；10 月 22 日维护本页不表示整表重新核验。其他护照可能适用不同规则，未核实类别保留待核。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "按这个顺序核对"
+        },
+        {
+          "type": "bullet",
+          "text": "先记录护照、计划入出境日、过去停留记录和实际工作关系，再找下表对应通道。没有对应条目时，走后面的官方手续入口。"
+        },
+        {
+          "type": "bullet",
+          "text": "把入境资格、境内活动许可、税务责任分成三个问题，分别核到适用对象和条件；任何一项未明确，都记录待核问题和确认入口。"
+        },
+        {
+          "type": "bullet",
+          "text": "订不可退行程前，再读取对应官方原文并确认实际申请领区。只读到访问验证页、搜索摘要或旧账本时，不能据此宣称政策已重新确认。"
+        },
+        {
+          "type": "paragraph",
+          "text": "表内“已核到”描述的是记录的阅读范围，不承诺出发当天仍适用；来源的 review_after 是维护复核提醒，日期尚未到也不构成政策有效期。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "已读记录中的关键差异"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "地点或通道",
+              "已读记录支持的内容",
+              "出发前核对"
+            ],
+            [
+              "泰国",
+              "2026-09-15起取消单方面60天免签；中国普通护照按双边协定每次不超过30天、每180天累计不超过90天。DTV 是独立通道，5年多次、每次最多180天",
+              "工作等活动需相应签证；DTV核申请领区与材料，不把5年写成连续住5年。驻泰使馆提醒 · DTV"
+            ],
+            [
+              "马来西亚",
+              "中马普通护照互免协定已生效：每次不超过30天，每180天累计不超过90天",
+              "长住和需要批准的工作另查适用许可；旧“临时免签延至2026年底”说明不再作为当前规则。驻华使馆"
+            ],
+            [
+              "砂拉越 DE Rantau",
+              "有独立官方 FAQ；3–12个月，可再续12个月，科技类年收入须超过USD24,000",
+              "处理费、工作关系、入场和覆盖地区按砂拉越文件核对；不混用半岛价格。官方 FAQ"
+            ],
+            [
+              "越南",
+              "官方电子签页面区分单次USD25、多次USD50，并非所有申请都是USD50",
+              "以获批电子签的期限、次数与入境口岸为准；旅游电子签不作为工作权证明。官方说明 · 当前申请入口"
+            ],
+            [
+              "格鲁吉亚",
+              "中格普通护照互免为每次不超过30天、每180天累计不超过90天",
+              "不套用其他护照的一年免签，也不把注册个体户当工作许可或税务保证。使馆原文"
+            ],
+            [
+              "申根地区",
+              "通常短停最多90天/任意180天；保加利亚已在申根范围内",
+              "检查签证实际准许天数与累计停留；更换申根国家不会重置天数。欧盟计算器 · 保加利亚加入说明"
+            ],
+            [
+              "保加利亚 DNV（居留许可）",
+              "《外国人法》2025年修正新增数字游民居留类别，实施细则2025-12-20生效；面向非欧盟/EEA/瑞士籍、收入全部来自境外的远程工作者，不进入保加利亚本地劳动力市场。年均毛收入至少为最低月工资的50倍（2026年最低月工资€620.20，对应约€31,010/年）；先在使领馆办D类长期签证，入境后向移民局申居留许可，1年、可续1次，不通向永居",
+              "Plovdiv 长住可走此通道，与申根短停90/180分开算；保险赔偿额度至少€30,000。收入公式随最低工资调整，按申请时口径复核；本行证据限制见下方补记"
+            ],
+            [
+              "日本 DNV",
+              "6个月且不可延长；年收入至少1000万日元，医疗保险赔偿额度也有要求；资格限指定国家/地区",
+              "中国大陆普通护照不在该资格范围，不能仅凭收入达标申请。MOFA条件 · 免签名单"
+            ],
+            [
+              "台湾 DNV",
+              "官方通道限符合条件的免签国籍",
+              "不是大陆居民的默认长期远程工作通道；入台与活动许可另核。BOCA条件"
+            ],
+            [
+              "韩国 Workcation（F-1-D）",
+              "2024年试点，2026-06-30转为常设；为境外雇主工作或经营境外企业满1年者设，不可在韩就业或取得韩国来源收入；每次最长1年、可续。收入按前一年人均GNI的1–2倍分档（2025年人均GNI约₩52,410,000：标准档2倍约₩105,000,000/年，18–34岁住首都圈外1倍约₩52,410,000/年）；医疗保险赔偿额度至少₩100,000,000",
+              "未见按国籍设限的规则，但受理领区与材料按韩国驻华使领馆口径确认；分档与金额每年调整，申请前在韩国签证门户核对当年标准；本行证据限制见下方补记"
+            ],
+            [
+              "巴西",
+              "10 月 7 日已读记录：短访免签最多30天、不可延长，措施至2026-12-31；10 月 22 日未取得协议正文，未重新确认",
+              "先看下方证据限制，付款前向领馆复核；2027出行须重查。长期境外雇主远程工作另查 VITEM XIV。官方换文"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "DTV 的官方财务证据基准是至少 THB500,000，并需符合所选活动材料。具体领馆可追加要求；本指南不承诺处理时间，也不将存款换算值写成固定人民币门槛。"
+        },
+        {
+          "type": "paragraph",
+          "text": "巴西证据入口的限制（2026-10-22）： 本次未能从原协议端点取得正文，“不可延长”等细节继续标为 10 月 7 日已读记录，不视作本次确认。可另查巴西驻北京使馆公告并向领馆确认；本次该公告仅取得访问验证页，未读正文。2026 年底后的旅行尤其需要重新核实。"
+        },
+        {
+          "type": "paragraph",
+          "text": "日本 DNV 的大陆护照限制由官方资格规则与免签名单交叉核对；本轮没有读取成功的资格名单PDF，不把读取失败包装为全文核验。"
+        },
+        {
+          "type": "paragraph",
+          "text": "2026 年签证地图变化（2026-11-18 补记）： 据公开盘点，至少36个国家和地区提供数字游民签证或同类许可，2026年新增10个；本页目的地中，保加利亚的新居留通道与韩国 F-1-D 已补入上表，日本、台湾通道此前已列（对大陆护照的限制不变）；斯洛文尼亚、斯里兰卡、摩尔多瓦等新增国不在本页目的地范围内，仅记名。同一盘点显示通道也在关停：冰岛远程工作长签的法律依据已于2026年5月废止，安提瓜和巴布达项目已停办，塞舌尔与开曼项目状态未明。通道会开也会关，不按单一项目做多年停留计划。2026 地图盘点"
+        },
+        {
+          "type": "paragraph",
+          "text": "补记的证据限制： 韩国、保加利亚两行与上段依据官方规则的公开转述和领馆材料清单整理（核读 2026-11-18），未逐字核读两国官方原文；收入分档、金额与受理口径以申请时使领馆公布为准，不把转述写成官方确认。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "其余目的地的手续入口"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "十二月1日复核"
+        },
+        {
+          "type": "paragraph",
+          "text": "MDEC当前入口提供FAQ v11。科技类年收入最低36,000美元，非科技类60,000美元；首期3–12个月，最多三次各至多12个月续签，合计至多48个月，逐次审批。旧准证不因生效日立即失效，12月1日起新申请和续签适用新门槛。公告列当日恢复新申请，本轮未实测申请提交，不能承诺门户可用或保证获批。国籍、境外雇主/客户、地域和第二次续签RER条件继续保留，详见本期范围。"
+        },
+        {
+          "type": "paragraph",
+          "text": "菲律宾旅游部2026-11-23宣布，将中国公民14日免签待遇延长至2028-01-15；这改变政策有效期，不增加单次14日停留。现行外交部政策仍列旅游/商务、不可延期/转换、马尼拉或宿务指定机场、停留结束后仍有效至少6个月的护照、住宿和离境材料；2027年出行另核移民局最终条件。旅游部公告 · 外交部入境条件。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "十一月中旬先核这两项"
+        },
+        {
+          "type": "paragraph",
+          "text": "马来西亚 DE Rantau：新申请在11月1–30日暂停，计划12月1日恢复。 MDEC于2026-10-29公告过渡安排。增强框架FAQ说明，12月1日起提交的科技类新申请和续签，年收入门槛由24,000美元升至36,000美元，非科技类仍为60,000美元。合资格持有人经逐次批准，停留最多合计4年；续签不自动获批，也不通向永居。既有准证按原批准条件保留至到期，续签按提交时规则审查。"
+        },
+        {
+          "type": "paragraph",
+          "text": "11月过渡期继续受理的首次续签有条件：初次12个月准证须在2027年1月31日或之前到期，并按规定时间提交完整材料。第二、三次续签从12月1日起开放。此处不把半岛项目通知套给砂拉越独立版本，也不据新续签政策推定沙巴地域范围改变。MDEC公告 · 增强框架FAQ，Q4、Q15–17、Q23。实际核读2026-11-14，12月1日须再确认平台恢复状态。"
+        },
+        {
+          "type": "paragraph",
+          "text": "11月19日补核三点（增强框架FAQ与MDEC公开说明，核读2026-11-19）：一、国籍限制很少，公开规则明确排除的只有以色列公民，中国大陆护照不在排除之列、可以申请——这与只认免签国籍的日本、台湾DNV不同，是大陆护照可实际使用的长住通道。二、收入须全部来自马来西亚境外（境外雇主或境外客户，不得接本地客户），并须持有覆盖马来西亚的医疗保险。三、第二次续签（第三年）须额外提交Renewal Eligibility Report，按MDEC规定格式说明此前在马的专业活动、收入来源与税务合规情况并附证明材料，模板由MDEC在Mandatory Documents中发布。"
+        },
+        {
+          "type": "paragraph",
+          "text": "越南远程工作试点仍处草案阶段。 2026-11-07政府向国会介绍旅游特殊政策草案，第11条提及受控远程工作试点。这篇报道不证明签证已经推出，没有给出可直接申请的收入门槛、费用、停留期限或办理入口。不能按报道中的拟议生效期提前安排长期工作；现行电子签和实际工作资格仍分别确认。越南政府原文，实际核读2026-11-14。"
+        },
+        {
+          "type": "paragraph",
+          "text": "没有核到完整适用条件时，先看官方入口，再按实际申请领区确认。这里不提供未经核验的停留天数或收入门槛。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "目的地",
+              "官方入口"
+            ],
+            [
+              "Oaxaca City / 墨西哥",
+              "墨西哥驻华使馆"
+            ],
+            [
+              "Arequipa / 秘鲁",
+              "秘鲁政府游客入境入口"
+            ],
+            [
+              "Cuenca / 厄瓜多尔",
+              "远程工作临时居留"
+            ],
+            [
+              "Buenos Aires / 阿根廷",
+              "移民局数字游民说明；先核国籍是否符合旅游免签条件"
+            ],
+            [
+              "Ohrid / 北马其顿、Sarajevo / 波黑、Tirana / 阿尔巴尼亚、Taghazout / 摩洛哥",
+              "中国领事服务网中的目的地信息，并向目的地驻华使馆核对；本轮未完成这些工作许可类别核验"
+            ],
+            [
+              "印尼 / 巴厘岛",
+              "印尼官方签证门户；按当前远程工作或其他许可类别核查，不沿用旧版续期和免税结论"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "税务不按“友好度”打星"
+        },
+        {
+          "type": "paragraph",
+          "text": "向相关税务机关或熟悉双方规则的专业人士确认自己的情形，准备实际停留、住所和收入来源材料。不把“不到183天”“收入来自境外”或“签证有效”单独当作免税结论。砂拉越官方 FAQ 也将税务作为单独问题说明。"
+        },
+        {
+          "type": "paragraph",
+          "text": "办理材料按实际要求准备，不承诺所有地方都接受同一种收入、保险或住宿证明。政策来源及本轮未读到的内容见来源账本。"
+        }
+      ]
+    },
+    {
+      "id": "choose-a-base",
+      "title": "先验住处和工位，再决定住一个月",
+      "category": "选址",
+      "summary": "先把两座城市放在同一口径下比较，再拿具体房源和工位验证。下面是编辑建议；城市卡里的价格和经历只是线索，最终依据是你的报价与完整工作日记录。",
+      "relatedStayCheck": false,
+      "sources": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "先把两座城市放在同一口径下比较，再拿具体房源和工位验证。下面是编辑建议；城市卡里的价格和经历只是线索，最终依据是你的报价与完整工作日记录。"
+        },
+        {
+          "type": "paragraph",
+          "text": "本页做完，你应留下两份候选记录和一个下一步决定。 先写工作底线，再复制费用卡询价；关键条件仍未知就继续问，短住后才决定延长。尚未选城市，先回本季候选。"
+        },
+        {
+          "type": "paragraph",
+          "text": "工作底线 · 两城对照 · 费用比较 · 询问模板 · 房间实测 · 夜间权限 · 季节 · 作出决定"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "先写下不能妥协的工作条件"
+        },
+        {
+          "type": "paragraph",
+          "text": "选城市之前，先用自己的日程填写这四行。涉及跨境办公时，另核入境、工作资格、雇主要求与税务，不能用能订房代替这些确认。"
+        },
+        {
+          "type": "quote",
+          "text": "固定会议：北京时间 _；目的地当地日期和时间 _。工作必需：公司工具 _；网络要求 _；安静或保密通话时段 _。日常底线：可接受通勤 _ 分钟；交通方式 _；可接受的作息 _。退出余地：短住结束日 _；最晚取消日 _；换房、换工位或回程预留 _。"
+        },
+        {
+          "type": "paragraph",
+          "text": "时间转换用实际入住日期，留意夏令时切换。高频会议者先确认安静通话空间；夜班者先确认夜间进入权限；不骑车就按步行或可用交通算通勤。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "把两个候选放在一起"
+        },
+        {
+          "type": "paragraph",
+          "text": "先从首页候选选两座待问的城市，各找一个具体房源与工位；暂时找不到就填“待找”，不拿城市印象代替房间条件。复制下表，先判断能否工作，再比较消费。表里的“通过”只用于已经完成相应验证的条件。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "判断项",
+              "候选 A：_",
+              "候选 B：_"
+            ],
+            [
+              "实际日期、当地工作与会议时段",
+              "_",
+              "_"
+            ],
+            [
+              "高频会议：通话位置、预约长度与额外费用",
+              "_",
+              "_"
+            ],
+            [
+              "不骑车：交通方式、正常班次单程时间与夜间回程",
+              "_",
+              "_"
+            ],
+            [
+              "当季营业、住宿与工位的具体入口",
+              "_",
+              "_"
+            ],
+            [
+              "必须满足的条件：自报 / 实测 / 未知",
+              "_",
+              "_"
+            ],
+            [
+              "当前代价、尚缺答复、向谁问及答复期限",
+              "_",
+              "_"
+            ],
+            [
+              "下一步：继续询问 / 安排短住 / 排除及原因",
+              "_",
+              "_"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "某项明确达不到自己的工作底线，就记录排除原因；没有答复只说明暂不能判断。两者都未满足时，可以继续找候选，不必为了凑出两个选择而降低底线。下面的费用卡和询问模板沿用这两个候选。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "用实际月份比较费用"
+        },
+        {
+          "type": "paragraph",
+          "text": "两城先约定相同入住与退房日期、人数、房型和租期。旺季临时订房、长期本地租约与合住房间不能直接横比。不要先把工位样本填成城市总预算。"
+        },
+        {
+          "type": "paragraph",
+          "text": "每城复制一份。 每项标明“已报价 / 自己估算 / 未知”，没有报价就写未知，不填 0。"
+        },
+        {
+          "type": "quote",
+          "text": "城市 A / B、街区、房源与工位链接：_。入住至退房日 _；共 _ 晚；_ 人；房型 _。报价日期 _；有效到 _；原币 _；包含与不含项目 _。依据：原帖／官网链接 _；对方书面答复与日期 _；仅自报或已现场验证 _。住这段时间的消费：房租 _；水电和网络 _；税费、清洁与平台费 _。工作与日常消费：工位 _；通话间 _；通勤 _；吃饭 _；手机网络 _；活动 _。其他消费：保险 _；手续 _；往返交通 _。注明覆盖多久，避免重复计入。已知消费小计 _；尚缺报价 _；另需占用的可退押金 _。取消：最晚日期、时间及适用时区 _；此时取消的不可退金额 _；押金退还时间与条件 _。工作条件：对方答复 _；仍未知 _；现场验证结果与日期 _。"
+        },
+        {
+          "type": "paragraph",
+          "text": "比较时先看两城能否满足工作底线，再比同一住期的消费。不同币种先各自小计；需要换算时，写同一天的汇率及来源。缺项时写“已知消费小计 + 待报价项”，暂不判断哪城更便宜。"
+        },
+        {
+          "type": "paragraph",
+          "text": "可退押金是现金占用；实际扣款或取消造成的不可退损失另记为消费，避免与已计房租重复相加。机票等一次性消费单列，不装成每月固定开销。"
+        },
+        {
+          "type": "paragraph",
+          "text": "已有工位样本回到首页城市卡查看；原有报价与核读记录保留在亚洲、欧洲与非洲、美洲。它们不含你的住房报价，也不能代替指定日期询价。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "发给房东与工位的询问模板"
+        },
+        {
+          "type": "paragraph",
+          "text": "替换空格即可发送。回复中的“有高速网”“全天开放”仍需继续问清具体条件；对方自报与现场验证分开记在上面的比较卡里。保存对应链接或书面答复及日期；原文无法读取、没有答复的项继续标“未知”。旧个案与资料读取边界见首页来源说明。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "发给房东"
+        },
+        {
+          "type": "quote",
+          "text": "你好，我想在 _ 至 _ 入住，_ 人，需要白天／晚上远程工作。想先确认几个问题：1. 这段日期具体是哪间房、什么房型？请发总报价，说明水电、税费、清洁费、平台费和押金各是多少。2. 能否在我会入住的房间，发一份近期测速和测试时间？我需要上传、下载，也想知道路由器是否共用、手机信号怎样。3. 房间有适合连续办公的桌椅吗？当地 _ 时段能否安静通话？附近是否有施工、酒吧或其他明显噪音？4. 停电或主网络断开时，有什么备用方式？路由器和电脑能否继续使用？不确定的部分请直接告诉我。5. 我想先短住再决定延长。最晚哪个日期、几点、按哪个时区能取消，会扣多少、押金何时退？延长时能否保留这间房，价格怎么算？谢谢。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "发给工位运营方"
+        },
+        {
+          "type": "quote",
+          "text": "你好，我计划 _ 至 _ 在附近住，主要在当地 _ 时段工作，想先买一天体验。1. 我的日期是否营业、有空位？日票与月票总价各是多少，税费、夜间和周末是否包含？2. 我在 _ 时段有 _ 分钟会议。哪里可以通话或开保密会议？电话间怎么预约、限时多久、是否另收费？3. 日票和月票分别最晚几点能进出？夜间有没有门禁或陪同要求？4. 能否提供近期上传、下载测速和测试时间？主网络或电力中断时，备用线路和供电能支持哪些设备？5. 能否带自己的电脑测试公司工具、坐完整工作日？如果条件不合适，月票取消或退款怎么处理？谢谢。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "网络要在你实际工作的房间测"
+        },
+        {
+          "type": "paragraph",
+          "text": "先用上面的模板拿具体房间的近期测速，至少包含上传与下载，再核对路由器位置、手机热点信号和流量限制。把它记为“对方自报”，到场前不能标为实测通过。"
+        },
+        {
+          "type": "paragraph",
+          "text": "到场后在真实工作时段，用自己的会议软件完成一次通话，测试公司 VPN、远程桌面或常用服务。记下时间、网络、卡顿或掉线及热点切换结果；按公司工具和任务要求判断，不用一个通用网速数值替所有人过关。注意延迟、丢包和晚高峰，下载快不等于会议可用。"
+        },
+        {
+          "type": "paragraph",
+          "text": "备电要问到路由器和电脑，不能只问楼里有没有发电机。完整工作日怎么试、失败后怎么调整，按第一周清单执行。"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Wired Nomad 可以发现有测速资料的住宿，但包含房东与旅客投稿及聚合数据。本次未现场验证其房源，把它作为询价线索。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "按你的时区检查工位权限"
+        },
+        {
+          "type": "paragraph",
+          "text": "先把每周固定会议换成本地时间。亚洲客户、美洲客户对同一工位的需求可能完全不同。"
+        },
+        {
+          "type": "paragraph",
+          "text": "确认日票与月票是否同样允许夜间进入，通话间是否预约、限时或另收费。海边共居的社交空间也未必适合保密会议。走一遍实际班次的通勤，确认结束会议后还能回住所；不骑摩托的人另算交通。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "季节影响的是实际日常"
+        },
+        {
+          "type": "paragraph",
+          "text": "把天气、住宿旺季和办公营业季分开看。历史气候能帮助选月份，临近出发仍需看预报与现场反馈。"
+        },
+        {
+          "type": "paragraph",
+          "text": "兰塔岛 KoHub 的营业季与当前出发限制见兰塔岛城市卡。其他地区也回到各目的地卡核当季条件；不把一个岛的旱季套成整个国家的天气规律。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "先短住，留下可以退出的空间"
+        },
+        {
+          "type": "paragraph",
+          "text": "把两份费用卡压成下面六行，再作决定。不必反复翻回报价或凭记忆比较；缺口仍写“未知”，不能因小计较低就跳过工作底线。"
+        },
+        {
+          "type": "quote",
+          "text": "比较住期、人数与房型：_；两份记录链接或名称：A _ / B _。固定会议当地时间：A _ / B _；与作息底线是否冲突：_。房间、通话与实际通勤：A 已确认 _、未知 _ / B 已确认 _、未知 _。同住期已知消费：A _ / B _；共同换算币种与汇率日期 _；各自待报价项 _。另需占用的可退押金：A _ / B _；最晚取消时间与不可退金额：A _ / B _。当前保留 _；暂缓或排除 _，原因 _；下一步问谁／试什么 _，最晚 _ 前完成。"
+        },
+        {
+          "type": "paragraph",
+          "text": "对照最初的工作底线，给每个候选写下一个结果："
+        },
+        {
+          "type": "bullet",
+          "text": "待确认： 关键报价或权限仍未知，写清要问谁、何时再查。"
+        },
+        {
+          "type": "bullet",
+          "text": "安排短住： 已取得具体报价并核清取消条件，列出到场要试的工作条件。"
+        },
+        {
+          "type": "bullet",
+          "text": "延长或调整： 完整工作日后记录通过与失败项，再决定续住、换房、换工位或离开。"
+        },
+        {
+          "type": "paragraph",
+          "text": "用第一周清单依次过订房前、到达试住、完整工作日、决定延长四关。房间、工位或班次任一项达不到自己的底线，先换可验证的方案，再决定延长；不要因已经付了短住费就追加整月。"
+        },
+        {
+          "type": "paragraph",
+          "text": "完成后记录“住了多久、做了什么工作、哪条条件没满足、最后怎样调整”。下一位读者更需要这些现场条件，而不是一个没有口径的五星总分。资源入口 · 返回预算与时差"
+        }
+      ]
+    },
+    {
+      "id": "first-week-checklist",
+      "title": "第一周：住过完整工作日，再决定延长",
+      "category": "落地",
+      "summary": "这是一份可复制的行动清单。先填自己的工作底线，每过一关再承诺更长租期；未验证的项目继续标明，不当作通过。5–7 晚是首页建议的试住长度，具体仍按工作安排和可取消的房源决定。",
+      "relatedStayCheck": false,
+      "sources": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "这是一份可复制的行动清单。先填自己的工作底线，每过一关再承诺更长租期；未验证的项目继续标明，不当作通过。5–7 晚是首页建议的试住长度，具体仍按工作安排和可取消的房源决定。"
+        },
+        {
+          "type": "paragraph",
+          "text": "按自己所在阶段开始；每阶段的结果写进同一份记录，方便决定继续、复试或离开。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "阶段",
+              "留下什么结果"
+            ],
+            [
+              "订房前",
+              "工作底线、完整报价、取消截止时间与替代方案"
+            ],
+            [
+              "到达试住",
+              "房间与设施是否一致，网络、噪音与通勤初测"
+            ],
+            [
+              "完整工作日",
+              "正常班次的实测记录，区分通过、未通过与未验证"
+            ],
+            [
+              "决定延长",
+              "延长后的总消费、权限与退出条件"
+            ],
+            [
+              "失败后怎么选",
+              "换房、换工位、复试或离开的下一步"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "订房前"
+        },
+        {
+          "type": "paragraph",
+          "text": "先复制一行底线，后面的“通过”都对照它判断，而不是只看测速数字："
+        },
+        {
+          "type": "quote",
+          "text": "试住日期 _；当地工作时段 _；必须完成的会议/任务 _；安静与保密要求 _；总消费上限 _；可承担的退出成本 _；最晚取消/决定时间 _。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 写下当地工作与会议时段、必需工具、安静通话需求和可接受通勤。用实际日期换算时区，夜班先问门禁。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 核实自己的入境与工作条件，以及雇主跨境办公要求；不确定时先回手续页，不要靠住宿承诺判断资格。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 用房东与工位模板拿到实际房型、总价、房间测速、通话空间、夜间权限和备用方案的答复。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 填同口径比较卡：房租与工位分开，消费与可退押金分开，未知项不填零。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 保存订单、取消截止时间、扣费与退押金条件；选好一个可询价的替代住处或工位，预留换房和回程资金。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这一关没过： 关键费用或取消条件不清，就先问清；实际工作时段没有可用空间，继续比较其他房源或工位。对方不能提供测速可记未知，但不要因此直接预付不可退的整月费用。短住仍要有可承担的退出成本。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "到达试住"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 确认拿到的房间与报价一致，拍下桌椅、设施和已有损坏；发现差异尽早通过约定渠道反馈。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 在实际工作房间试网络与手机热点，按自己的需求核流量限制。记录测试日期、时段和使用的网络。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 白天、夜间各观察一次噪音；试桌椅、照明和温度能否支撑工作与休息。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 走一遍住所、吃饭、超市和工位的路线。按真实班次检查交通，尤其是深夜会议结束后的回程。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 买一天工位或确认可试用安排，问清通话间预约、额外费用和日票权限。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这一关没过： 房间噪音、设施或实际房型影响工作，先要求可核实的调整；调整后再试。若问题仍在，按订单条款评估换房。通勤或夜间回程不可接受，就换更近的住处或工位，不急着办月票。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "完整工作日"
+        },
+        {
+          "type": "paragraph",
+          "text": "选择有代表性的工作日，覆盖平常的会议与专注时段；夜班按夜班试。先把试验排在取消或续住决定截止前，留出调整和复试时间；做不到时，把未测试条件与可能损失写进决定，不当作通过。一天只能证明这次表现，长住仍需保留备用方案。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 在计划长期办公的位置坐完自己的正常班次，使用公司要求的网络方式、常用服务和工作工具。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 用真实会议工具完成通话，观察上传、延迟、卡顿、掉线和背景噪音；保密会议按单位要求选择空间。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 在不影响工作与他人的前提下，试一次从主网络切到手机热点，确认能否继续任务。不能实测备电时，记“仅运营方答复，未验证”。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 实际使用通话间，核实预约能否覆盖会议长度；确认加班、周末或夜间的进出权限。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 记下桌椅、通勤和作息是否可持续，补齐当天账单与未计费用。"
+        },
+        {
+          "type": "paragraph",
+          "text": "复制这几行留下结果："
+        },
+        {
+          "type": "quote",
+          "text": "日期 / 当地工作时段 / 位置：_。用了哪些工具、开了多长会议：_。主网络表现 / 热点切换 / 通话空间：_。已验证通过 _；未通过 _；仍未验证 _。调整方案 _；何时复试 _；最晚作决定的日期、时间及时区 _。必须满足的底线是否全部通过 _；未验证项的替代方案、可用证据与额外消费 _。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这一关没过： 主网络不稳，先试已确认可用的备用网或其他工位；房间能休息但不适合通话，可比较“住处 + 独立工位”的总消费。调整后仍不能完成必要任务，就换房、换工作地点或缩短停留，不用整月预付款赌它会改善。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "决定延长"
+        },
+        {
+          "type": "paragraph",
+          "text": "把实测结果和新报价一起判断：短住通过只证明测试时的条件，延长后换房、换工位或换班次都需要重新核对受影响的项目。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 工作底线已通过实际验证；备用条件仍未验证时，已写明可接受、可承担的替代方案及其依据；必需的工作条件未通过时，先调整复试。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 复算首周实际消费，补上通话间、通勤、水电、清洁和平台费；比较长租后的总消费与现金占用。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 拿到延长日期、同一房间或替换房型、工位权限的书面确认；短住可用不代表月租包含同样服务。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 再核月租取消、提前离开、押金扣除和退还时间，保留订单与对话记录。"
+        },
+        {
+          "type": "bullet",
+          "text": "[ ] 确认停留安排仍符合个人手续与雇主要求，决定延长 _ 晚，或在 _ 日离开。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这一关没过： 有关键未知就暂不承诺整月；若短租费用与风险可接受，可延长几晚复试。预算、班次或可用空间持续不合适，就缩短停留或重选目的地。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "失败后怎么选"
+        },
+        {
+          "type": "paragraph",
+          "text": "决定前写一行：触发退出的条件 _；替代住处或工位及已确认条件 _；换房/离开日期 _；预计损失与待退押金 _。 仍没有可用替代方案时，不把“到时再找”记成已有保障。"
+        },
+        {
+          "type": "bullet",
+          "text": "只有房间不合适： 保留已验证可用的工位，先比较附近可试住的替代房源。"
+        },
+        {
+          "type": "bullet",
+          "text": "只有工位不合适： 房间能休息就先保留，试另一个工位或符合工作要求的房内方案；把额外通勤与通话费算进去。"
+        },
+        {
+          "type": "bullet",
+          "text": "作息、预算或两处都不合适： 比较调整后的实际消费与搬走成本，考虑缩短停留或换城；不要让已发生的短住消费决定继续加钱。"
+        },
+        {
+          "type": "bullet",
+          "text": "截止时间快到： 按已保存的取消条款处理，记录损失与退还款；未完成的验证继续写明，不把它包装成长住推荐。"
+        },
+        {
+          "type": "paragraph",
+          "text": "下一站仍从首页候选按时差与季节筛选，再用比较模板拿自己的报价。需要另找房源或工位时，去住房与工位资源。"
+        }
+      ]
+    },
+    {
+      "id": "destination-notes",
+      "title": "目的地笔记 · 2026 年 10 月",
+      "category": "目的地",
+      "summary": "12 月 12 日补查了十城出发条件，包括清迈押金、槟城工位和马斯喀特的停留期限。下方十月记录保留当时的适用条件。",
+      "relatedStayCheck": false,
+      "sources": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "12 月 12 日补查了十城出发条件，包括清迈押金、槟城工位和马斯喀特的停留期限。下方十月记录保留当时的适用条件。"
+        },
+        {
+          "type": "paragraph",
+          "text": "月初另看十二月季节与入境复核：马来西亚新框架到生效日、菲律宾14日免签延长、泰北冷雾与旺季住法分别核对。下文历史费用保留原日期，十二月新观察单列。"
+        },
+        {
+          "type": "paragraph",
+          "text": "返回项目首页 · 打开城市排行"
+        },
+        {
+          "type": "paragraph",
+          "text": "面向中文远程工作者，这份指南按 2026 年 10 月的资料帮你筛选 10–12 月旅居候选，入境信息按中国大陆普通护照说明。先排除工作时间和会议条件不合适的地方，再比较住处、工位和花费。"
+        },
+        {
+          "type": "paragraph",
+          "text": "按中国时间工作，先看吉隆坡、河内和清迈；11–12 月想住海边，再看兰塔岛。 欧洲秋冬看拉斯帕尔马斯，想冲浪和共居看塔哈佐特。"
+        },
+        {
+          "type": "paragraph",
+          "text": "筛选条件 · 本季候选 · 城市索引 · 预算比较 · 会议时差 · 入境与工作手续 · 第一周行动清单 · 资料日期与来源"
+        },
+        {
+          "type": "paragraph",
+          "text": "第一次来，按下面三步筛选；已有目标城市，直接用城市索引。准备订房时，转到比较与询问模板，把候选变成可以核对的具体方案。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "先排除不合适的地方，再留两三个候选"
+        },
+        {
+          "type": "bullet",
+          "text": "先写下固定会议在当地的时间。 按中国白天同步上班，先看亚洲或国内；时差表中列出的美洲城市比中国慢 11–14 小时。按欧洲或美洲团队时间工作，再比较相应地区。"
+        },
+        {
+          "type": "bullet",
+          "text": "再核工作日能否成立。 高频会议先问独立通话空间与预约上限；夜班先问夜间、周末权限与备用线路。比如兰塔岛电话间有时长限制，马德拉官方工位公布的是白天时段。不骑摩托，就按实际步行路线找住房、吃饭和工位，不能只看地图距离。"
+        },
+        {
+          "type": "bullet",
+          "text": "最后按月份和偏好缩小范围。 看下面的季节限制，留下两三个城市；先核可停留天数及工作资格，再复制预算与住处比较表拿同条件报价，按第一周清单试住后延长。"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市卡里的工位费、住宿个案和整月生活费分别看；空缺需要询价，不能按工位起价给城市总花费排序。想核一条费用或限制，先点该城市卡下的原帖或官方入口，再到来源说明查核读日期与读取边界。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "10–12 月，先从这六个地方选"
+        },
+        {
+          "type": "paragraph",
+          "text": "这六项按工作方式与生活偏好分组，不是城市排名，也不表示会议条件已经验证。先按自己的工作时间选一行，再进城市卡看代价与待问事项；每项仍需通过时差、手续和具体房源检查。没有匹配项，可到完整城市索引继续筛选。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "你更在意什么",
+              "先看这里"
+            ],
+            [
+              "按中国时间正常上班",
+              "吉隆坡：同一时区，英语、轨道交通和公寓设施方便；全年热湿有雨。"
+            ],
+            [
+              "秋天的城市生活",
+              "河内：10–11 月可先试住，比较 Tây Hồ 与 Trúc Bạch，避开过于嘈杂的住处。"
+            ],
+            [
+              "固定工位与长期同伴",
+              "清迈：11–12 月优先；10 月下旬先问清雨水影响，再订可取消住宿。"
+            ],
+            [
+              "海边住着，也能坐下来工作",
+              "兰塔岛：11月14日KoHub首页显示开放；工位余位、雨天船班另核。"
+            ],
+            [
+              "欧洲时区与城市海滩",
+              "拉斯帕尔马斯：秋冬候选，先落实住房和适用签证。"
+            ],
+            [
+              "冲浪与共居",
+              "塔哈佐特：先订有工位的共居，部分普通咖啡馆禁用电脑。"
+            ]
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "岘港、会安：雨季先核现场。 10 月 7–8 日岘港曾有积水，10 月 9 日报道山茶半岛暂停观光；这段历史不能证明今天仍关闭。当前开放、道路与房间状况需另查，整月住宿先留取消余地。10 月 9 日报道 · 季节资料"
+        },
+        {
+          "type": "quote",
+          "text": "清迈先问房东现状。 12月1日核读的官方月展望指北部转凉、山区冷雾，仍须留意局地雷雨；这不证明某个房源或道路的当天状态，十月洪水记录也不能代替现状。首周住可取消房源，出发前再看预报。十二月气象展望"
+        },
+        {
+          "type": "paragraph",
+          "text": "与欧洲团队工作，也可比较马德拉；与美洲团队工作，看瓦哈卡、弗洛里亚诺波利斯和布宜诺斯艾利斯。频繁搬家会反复花时间找房、找饭和找工位，先选一处住稳。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "城市索引｜按地区跳转"
+        },
+        {
+          "type": "bullet",
+          "text": "亚洲： 清迈 · 曼谷 · 兰塔岛 · 河内 · 岘港 · 会安 · 吉隆坡 · 槟城 · 古晋 · 苍古 · 乌布 · 琅勃拉邦 · 杜马盖地 · 锡亚高"
+        },
+        {
+          "type": "bullet",
+          "text": "欧洲与非洲： 拉斯帕尔马斯 · 马德拉 · 塔哈佐特 · 普罗夫迪夫 · 第比利斯 · 奥赫里德 · 萨拉热窝 · 地拉那"
+        },
+        {
+          "type": "bullet",
+          "text": "美洲： 弗洛里亚诺波利斯 · 瓦哈卡 · 阿雷基帕 · 昆卡 · 布宜诺斯艾利斯"
+        },
+        {
+          "type": "bullet",
+          "text": "国内社区线索： 大理 · 安吉 · 黄山；逐家核营业、收费和空房。"
+        },
+        {
+          "type": "paragraph",
+          "text": "大叻、班斯科等补充候选的办公或费用资料尚不足。已列亚洲目的地的体验补充见亚洲补充资料；欧洲待核候选见其他候选及待核条件。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "亚洲｜最容易接上中国的工作时间"
+        },
+        {
+          "type": "paragraph",
+          "text": "泰国 · 越南 · 马来西亚 · 巴厘岛 · 老挝 · 菲律宾 · 返回城市索引"
+        },
+        {
+          "type": "paragraph",
+          "text": "“工位”只含办公，“住宿”只含房间；共居套餐按列明的项目算。个人旧账用于判断数量级，预订时仍要拿自己的报价。这里没有统一房型和人数的城市总预算。预算怎么算"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇹🇭 泰国"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "清迈 Chiang Mai｜固定工位、咖啡馆和同伴"
+        },
+        {
+          "type": "paragraph",
+          "text": "12 月 12 日补查的出发条件与来源"
+        },
+        {
+          "type": "paragraph",
+          "text": "11–12 月优先，10 月下旬先试住。 适合愿意在同一处待久、慢慢认识人的远程工作者。"
+        },
+        {
+          "type": "bullet",
+          "text": "住哪里： 比较 Nimman、Santitham 和老城。Nimman 有航线噪音反馈；老城有人靠固定咖啡馆建立日常，街区偏好因人而异。"
+        },
+        {
+          "type": "bullet",
+          "text": "工位： Punspace 会员可全天进入，日票夜间权限另问；Yellow、Alt Chiang Mai 可继续询价。按美国时间工作，可从晚间办公讨论找线索；开发者活动可关注 4Seas 当周安排。"
+        },
+        {
+          "type": "bullet",
+          "text": "住宿样本： 老城酒店 14 美元/晚，来自 2026-09 两个月住客；Nimman 独立一居室 1,050 美元/月，来自 2025-12 Airbnb 个案，办公另约 100 美元/月。房型不同，均非当前空房报价。"
+        },
+        {
+          "type": "bullet",
+          "text": "11月公开月租： Baannoi标准房旺季15,000泰铢/月、较大房18,000泰铢/月，页面适合1–2人。水200泰铢/人/月、电8泰铢/度，清洁、洗衣和早餐另计；押金一月房租。2026-11-14读到的公开价与11月2日相同，具体入住日仍须询价，未实测网络。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 旺季工位可能满员，年初空气质量也可能提前变差。长住留好换城计划；10 月先核雨水影响。"
+        },
+        {
+          "type": "paragraph",
+          "text": "长住体验 · 老城房价 · 一居室房价 · 夜间办公讨论 · Punspace"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "曼谷 Bangkok｜大城市设施与商务活动"
+        },
+        {
+          "type": "paragraph",
+          "text": "12 月 12 日补查的出发条件与来源"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合需要城市交通、公共服务和商务活动的人，选房围绕轨道站。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与工作： 核对从房门到轻轨或地铁站（BTS / MRT）的步行路线。True Digital Park 可找具体活动，固定小群和咖啡馆也是社交入口。"
+        },
+        {
+          "type": "bullet",
+          "text": "费用样本： 2026-09 一位 X 作者报公寓 700 美元/月，租期未知。原帖生活支出仍有未计项，人数与覆盖范围不清，不采用其总额作费用比较。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 通勤、热湿和西式餐饮开销。办公方便，交友仍需主动；有人住了七个月，也没找到想要的创业者社群。"
+        },
+        {
+          "type": "paragraph",
+          "text": "费用原帖 · 社交讨论"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "兰塔岛 Koh Lanta｜海边生活与现成工位"
+        },
+        {
+          "type": "paragraph",
+          "text": "11 月 1 日以后再去。 KoHub 的运营季为 11 月 1 日至次年 4 月 30 日，5–10 月关闭。"
+        },
+        {
+          "type": "paragraph",
+          "text": "11月14日首页显示开放，设施说明列有通话间；这不保证指定时段有空位。泰国气象局11月至次年1月展望仍提示南部多雨，东岸更明显；兰塔在西岸，不能直接套用东岸浪高。出发前另看最新七日预报与实际船班，旧工位价格保留原核读日。"
+        },
+        {
+          "type": "bullet",
+          "text": "住哪里： 围绕 Long Beach 与 KoHub 找步行可达的房源；不骑摩托的人尤其要看买饭和办公距离。"
+        },
+        {
+          "type": "bullet",
+          "text": "工位费用： KoHub 6,900 泰铢/月，日票 400 泰铢，住宿另算。运营季内会员可全天进入，官网列备电与通话间。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 通话间每天最多预约 3 小时；1–3 月高峰期，日票不保证通话间。先试一个工作日，再付整月。"
+        },
+        {
+          "type": "paragraph",
+          "text": "运营季 · 价格与权限 · 实际工作体验"
+        },
+        {
+          "type": "paragraph",
+          "text": "亚洲索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇻🇳 越南"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "河内 Hanoi｜秋季城市生活"
+        },
+        {
+          "type": "paragraph",
+          "text": "10–11 月可先试住。 旅游局把 9–11 月列为相对凉爽、晴朗的窗口。"
+        },
+        {
+          "type": "bullet",
+          "text": "住哪里： 比较 Tây Hồ 与 Trúc Bạch。老城区适合游览，长时间开会的人先听噪音、试房内网络，也看看空气质量。"
+        },
+        {
+          "type": "bullet",
+          "text": "工位费用： Toong Phan Boi Chau 共享工位 190 万越南盾/月起，地址为 51 Phan Boi Chau；夜间与通话安排另问。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 具体月租缺少近期可比样本，先拿房源报价。工位便宜也要加上住房与通勤成本。"
+        },
+        {
+          "type": "paragraph",
+          "text": "官方气候 · 住客讨论 · Toong 报价"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "岘港 Da Nang｜海滩和开发者咖啡馆，10 月先核雨季条件"
+        },
+        {
+          "type": "paragraph",
+          "text": "等雨季风险下降，再比较春季。 10 月上旬曾有积水和滑坡报道，当前街区、道路与开放状况须另核；不要把历史关闭当成持续关闭。"
+        },
+        {
+          "type": "bullet",
+          "text": "住哪里： Mỹ An / An Thượng 靠海滩和咖啡馆；怕吵的人也比较河边住宅。房间防潮和隔音要实际检查。"
+        },
+        {
+          "type": "bullet",
+          "text": "住宿样本： 2025-05 十周住客报高层一居室 800 美元/月。另有 2026-09 X 个案报公寓 400 美元/月，房型与租期未明确；生活支出的人数、包含项目与未计项也未厘清，不采用其总额作费用比较。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 长住报告认可网络，却不满找房、霉味和建筑噪音；2026 年初到者也遇到类似问题。先试房内上传和会议，再付整月。"
+        },
+        {
+          "type": "paragraph",
+          "text": "十周体验 · 2026 年初到经历 · 费用原帖"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "会安 Hoi An｜古城、田野与慢生活"
+        },
+        {
+          "type": "paragraph",
+          "text": "2–8 月相对晴热；9–1 月较湿，9–11 月可能有洪水。 更适合重视散步和生活节奏的人。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与工作： 比较古城周边与田野住处，去岘港参加活动要另算交通。先试安静房间和会议线路。"
+        },
+        {
+          "type": "bullet",
+          "text": "费用缺口： 尚无近期可比的整月预算，住宿和办公分别询价。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 雨季留换房或离开的余地。不能把岘港的工位和社区当成会安步行可达的配套。"
+        },
+        {
+          "type": "paragraph",
+          "text": "官方气候 · 噪音讨论"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "paragraph",
+          "text": "还可继续查：大叻。 高原气候有吸引力，但 4–10 月也有雨季；11 月后可补查房源和工位，当前办公与费用材料不足。已列目的地的更多体验见亚洲补充资料。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇲🇾 马来西亚"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "吉隆坡 Kuala Lumpur｜同一时区，方便正常上班"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合把英语沟通、交通和公寓设施放在前面的人。与中国同一时区，全年热湿有雨。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与工作： 优先比较轨道站附近，也可看 Bangsar / TTDI。确认实际步行距离和房内线路，晚上吃饭与城市活动较方便。"
+        },
+        {
+          "type": "bullet",
+          "text": "住宿样本： 2026-09 X 作者报带家具一居室 500–700 美元/月，租期未知。原帖餐费按两人列，其他支出的人数、覆盖范围与未计项未完整记录，不采用其总额作费用比较。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 交通便利取决于具体地址，游民社交也未必像紧凑的工位社区那样自然。泳池照片之外，要看真正的工作日。"
+        },
+        {
+          "type": "paragraph",
+          "text": "费用与人数口径"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "槟城 Penang｜美食、老城散步和固定日常"
+        },
+        {
+          "type": "paragraph",
+          "text": "12 月 12 日补查的出发条件与来源"
+        },
+        {
+          "type": "paragraph",
+          "text": "偏好吃饭和城市生活，可以先以 George Town 为落脚点。全年热湿。"
+        },
+        {
+          "type": "paragraph",
+          "text": "春节想逛宗祠，乔治市庙会定在 2027 年 2 月 14 日 16:00–23:00。当天内地补班，13 日回去就赶不上。上届主办方估计约 20 万人次，别把电话会排在会场里。活动、客流和假期来源"
+        },
+        {
+          "type": "paragraph",
+          "text": "准备以DE Rantau长住，12月1日起科技类新申请及续签按年收入36,000美元门槛审查；官方列当日恢复新申请，本轮未实测提交，同样影响吉隆坡候选。适用日期与首次续签条件。旅游免签与工作许可分别确认，砂拉越独立版本不沿用此结论。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与工作： 让吃饭、住所和工位在日常可达范围。海景之外也比较市区便利。"
+        },
+        {
+          "type": "bullet",
+          "text": "工位费用： Settlements 共享工位 320 马币/月、固定工位 400 马币/月；月会员可全天进入。日票 30 马币，仅工作日 9:00–17:00。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 海滩和餐费的体验有分歧；住房另拿现价。运营方列 TIME / TM 两家网络，房间内能否稳定开会仍要试。"
+        },
+        {
+          "type": "paragraph",
+          "text": "工位报价 · 家庭讨论 · 中文体验与反例"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "古晋 Kuching｜市区工作，周末去雨林"
+        },
+        {
+          "type": "paragraph",
+          "text": "想把 Bako、Semenggoh 等自然行程放在休息日，可先留在城市。11–3 月较湿。"
+        },
+        {
+          "type": "bullet",
+          "text": "工位费用： LinQ-uP 20 马币/天、350 马币/月，工作日 8:30–17:30；价格沿用 10 月 7 日核读，预订前再问。"
+        },
+        {
+          "type": "bullet",
+          "text": "住哪里： 先按城市日常找房，住房另报价；夜间办公权限另问。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 长期远程工作核对砂拉越 DE Rantau 的独立要求，半岛手续不能直接套用。"
+        },
+        {
+          "type": "paragraph",
+          "text": "工位入口 · 砂拉越官方 FAQ"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇮🇩 印度尼西亚｜巴厘岛"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "苍古 Canggu｜冲浪、健身和创作者社交"
+        },
+        {
+          "type": "paragraph",
+          "text": "想接近同类社区，可以加入比较；愿不愿意接受拥堵和旅游区价格，也会改变选择。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与工作： 先选住处附近的工位和活动，再决定是否每天骑车。首周核施工、霉味与房内线路。"
+        },
+        {
+          "type": "bullet",
+          "text": "费用缺口： 近期租金讨论混用房间、合住和别墅，币种也被追问；当前没有可直接套用的月预算。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 有人认可社区，也有人因拥堵和旅游泡泡失望。旅游签与远程工作居留按用途分别核对。"
+        },
+        {
+          "type": "paragraph",
+          "text": "费用争议 · 社区的正反意见 · 官方签证入口"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "乌布 Ubud｜自然与较安静的日常"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合愿意把生活节奏放慢的人。10 月雨季转换看当地预报，接受阵雨再安排长住。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与工作： 先核住处到工位的通勤，再试房间线路、防潮和施工噪音。"
+        },
+        {
+          "type": "bullet",
+          "text": "住宿样本： X 作者报带厨房的一居小屋（bungalow）300 美元/月，回复明确是熟识当地家庭给的优惠；一般独立住所通常更贵。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 低价个案无法当作公开市场价。该作者的生活支出仍有未计项，人数与覆盖范围不清，不采用其总额作费用比较；本轮也未复核 E33G 最新材料与费用。"
+        },
+        {
+          "type": "paragraph",
+          "text": "价格与回复澄清 · 官方签证入口"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇱🇦 老挝"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "琅勃拉邦 Luang Prabang｜古城和河边，适合部分离线工作"
+        },
+        {
+          "type": "paragraph",
+          "text": "11–2 月可继续询价。 高频直播或整日远程桌面的人，先试一周。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与工作： 核房间光纤、手机信号和路由器备电；不同酒店的线路体验差别大。"
+        },
+        {
+          "type": "bullet",
+          "text": "费用缺口： 当前月租与整月预算需要单独报价。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 有通话顺畅的反馈，也有欧洲远程桌面延迟和停电反例。普通 Wi-Fi 能用，未必能满足你的工作。"
+        },
+        {
+          "type": "paragraph",
+          "text": "工作讨论 · 短住反例"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇵🇭 菲律宾"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "杜马盖地 Dumaguete｜潜水有吸引力，先解决备电"
+        },
+        {
+          "type": "paragraph",
+          "text": "2–4 月相对少雨，可看作后续窗口。 想安排潜水和 Apo Island 行程，先落实工作落点。"
+        },
+        {
+          "type": "bullet",
+          "text": "工位费用： Viranova 单工位 100 菲律宾比索/小时，价格表没有证明备电；WrkPod 的个人临时工位能否购买，需另外问。"
+        },
+        {
+          "type": "bullet",
+          "text": "住哪里： 明确询问发电机与路由器备用电源，再选住宿；当前整月成本缺报价。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 2026 年本地讨论提到计划停电。发电机存在，还要确认停电时网络是否可用。"
+        },
+        {
+          "type": "paragraph",
+          "text": "本地讨论 · 工位入口"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "锡亚高 Siargao｜冲浪和海岛社交"
+        },
+        {
+          "type": "paragraph",
+          "text": "先试一周，围绕 General Luna 找住房和活动。当地季节需单独查，不承诺 10–12 月天气。"
+        },
+        {
+          "type": "bullet",
+          "text": "工位费用： Coco Space 500 菲律宾比索/天、7,500 比索/月，官网列备电、备用网络与通话间。"
+        },
+        {
+          "type": "bullet",
+          "text": "住哪里： 先比较房源到工位的距离，普通旅馆先试会议，再考虑整月。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 长住居民与短住住客对停电、Wi-Fi 的体验不同。每天八小时在线的人，先现场验证备线。"
+        },
+        {
+          "type": "paragraph",
+          "text": "正反体验 · Coco Space"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处 · 下一地区：欧洲与非洲"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "欧洲与非洲｜海滩、徒步与城市慢住"
+        },
+        {
+          "type": "paragraph",
+          "text": "拉斯帕尔马斯 · 马德拉 · 塔哈佐特 · 普罗夫迪夫 · 第比利斯 · 奥赫里德 · 萨拉热窝 · 地拉那 · 返回城市索引"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇪🇸 西班牙"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "拉斯帕尔马斯 Las Palmas｜秋冬城市海滩"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合按欧洲时间工作、又想延续户外日常的人。先落实适用签证和申根剩余天数。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与工作： 围绕 Las Canteras 找步行可达的住房、工位；活动从 Live It Up Las Palmas 找入口。"
+        },
+        {
+          "type": "bullet",
+          "text": "工位费用： Soppa de Azul 灵活工位 150 欧元/月，全天可进入的固定工位 175 欧元/月；住宿另算，税费另确认。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 冬季短租需要现价。专用通话间另收费，基础工位不能当无限私人会议室。"
+        },
+        {
+          "type": "paragraph",
+          "text": "工位报价 · 社交体验 · 秋冬讨论"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇵🇹 葡萄牙"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "马德拉 Madeira｜山海与徒步"
+        },
+        {
+          "type": "paragraph",
+          "text": "秋季可加入候选。日常便利先看 Funchal，小镇生活再看 Ponta do Sol。"
+        },
+        {
+          "type": "bullet",
+          "text": "工位费用： Ponta do Sol 官方游民项目提供免费工位，公布时间为 9:00–18:00，住宿另算。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与生活： 房租、交通和当前步道开放情况分别查。项目有活动入口，人数随季节变化；2026-01 有社区冷清的反例。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 夜间会议另找落点。机场风况可能影响航班，重要会议与转场之间留缓冲。"
+        },
+        {
+          "type": "paragraph",
+          "text": "官方项目 · 社交反例 · 旅行讨论"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇲🇦 摩洛哥"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "塔哈佐特 Taghazout｜冲浪与共居"
+        },
+        {
+          "type": "paragraph",
+          "text": "想把冲浪排进工作周，先订带工位的共居。适合愿意一起生活、主动参加活动的人。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与工作： SunDesk 有住宿和工位套餐，房型、空位、税费及夜间使用条件预订时确认。"
+        },
+        {
+          "type": "bullet",
+          "text": "套餐费用： 住满月 Budget 29.50 欧元/日起，Standard 37.50 欧元/日起，含住宿、早餐和办公。按 30 天起价折算为 885 / 1,125 欧元，午晚餐另算。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 部分咖啡馆禁电脑，普通青旅未必能工作。每天保密长会的人，先问独立通话安排并试线路。"
+        },
+        {
+          "type": "paragraph",
+          "text": "公开套餐 · 2026 年讨论 · 共居体验与反例"
+        },
+        {
+          "type": "paragraph",
+          "text": "欧洲与非洲索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇧🇬 保加利亚"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "普罗夫迪夫 Plovdiv｜春秋老城和步行生活"
+        },
+        {
+          "type": "paragraph",
+          "text": "从 Kapana 街区和附近工位开始比较。夏季可能炎热，春秋更值得先看。"
+        },
+        {
+          "type": "bullet",
+          "text": "工位费用： Cat and Mouse 开放工位 96 欧元/月、固定工位 162 欧元/月；固定工位全天可进入，价格含增值税。"
+        },
+        {
+          "type": "bullet",
+          "text": "住哪里： 让住所靠近日常和工位，住宿另拿报价；网络为运营方自报，需现场试。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 与西班牙、葡萄牙共用申根短停天数，换国家不会重新计算。"
+        },
+        {
+          "type": "paragraph",
+          "text": "工位报价 · 已有来源记录"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "paragraph",
+          "text": "还可继续查：班斯科 Bansko。 高山、滑雪和游民社区值得补查；当前短租、工位和数字游民许可条件未核清。另可比较欧洲其他候选与待核条件。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇬🇪 格鲁吉亚"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "第比利斯 Tbilisi｜文化、食物与山地周末"
+        },
+        {
+          "type": "paragraph",
+          "text": "生活氛围有吸引力，先按自己的护照和实际用途核手续。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与费用缺口： 2026 年讨论仍有人喜欢当地日常；当前房租、工位与工作许可还需补查，先短住比较。"
+        },
+        {
+          "type": "bullet",
+          "text": "入境限制： 中国普通护照 每次最多 30 天，每 180 天累计最多 90 天。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 其他国籍常说的“一年免签”，以及“自由职业统一 1% 税”，都不能直接套用。"
+        },
+        {
+          "type": "paragraph",
+          "text": "生活讨论 · 中格协定"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇲🇰 北马其顿"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "奥赫里德 Ohrid｜湖边慢生活"
+        },
+        {
+          "type": "paragraph",
+          "text": "春末和 9 月可优先比较。10 月后长住，先补查天气和当季运营。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与工作： 核湖景房到 CoWorkOhrid 的通勤，先问当前空位和月价。"
+        },
+        {
+          "type": "bullet",
+          "text": "住宿旧例： 2022 年住客的 500–1,000 欧元/月租金是旧个案，不能填进今天的预算。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 旧体验提到湖边咖啡馆线路弱、室内吸烟；喜欢湖景也要另找可靠工位。"
+        },
+        {
+          "type": "paragraph",
+          "text": "一个月体验 · 工位入口"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇧🇦 波黑"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "萨拉热窝 Sarajevo｜历史街区与周末上山"
+        },
+        {
+          "type": "paragraph",
+          "text": "春末到秋初可比较，冬季空气质量单独查。"
+        },
+        {
+          "type": "bullet",
+          "text": "住哪里： 按实际坡度走一遍通勤，地图上的短距离也可能费力。"
+        },
+        {
+          "type": "bullet",
+          "text": "工位费用： tershouse 是继续询价的入口，具体地址是否营业、关门时间和住房现价先问清。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 旧经验中的白天工位未必适合美洲班次，夏季生活也不能全年套用。"
+        },
+        {
+          "type": "paragraph",
+          "text": "六周体验及原有评论记录 · 办公入口"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇦🇱 阿尔巴尼亚"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "地拉那 Tirana｜城市咖啡馆与巴尔干旅行"
+        },
+        {
+          "type": "paragraph",
+          "text": "春秋可短住，先试一个完整工作日。"
+        },
+        {
+          "type": "bullet",
+          "text": "工位费用： Coolab 共享工位 150 欧元/月、固定工位 180 欧元/月，固定工位可全天进入。沿用 10 月 7 日核价，当前报价再问。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与工作： 住房另询。有人住一周仍找不到一起工作的同伴，参加具体活动比只等社区出现更有用。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 部分场所的旧反馈有断电和线路波动，备手机网络；早期低价宣传不代表现在的房价。"
+        },
+        {
+          "type": "paragraph",
+          "text": "工位入口 · 社交讨论"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处 · 下一地区：美洲"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "美洲｜适合当地班次，先算与中国的时差"
+        },
+        {
+          "type": "paragraph",
+          "text": "弗洛里亚诺波利斯 · 瓦哈卡 · 阿雷基帕 · 昆卡 · 布宜诺斯艾利斯 · 返回城市索引"
+        },
+        {
+          "type": "paragraph",
+          "text": "每天要在中国白天同步开会，先看时差表。风景之外，把当地工作时间和房租一起落实。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇧🇷 巴西"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "弗洛里亚诺波利斯 Florianópolis｜海滩、冲浪与徒步"
+        },
+        {
+          "type": "paragraph",
+          "text": "11–3 月进入海滩旺季。 适合按美洲时间工作的人，住宿提前询价。"
+        },
+        {
+          "type": "bullet",
+          "text": "住哪里： 比较 Campeche / Lagoa，住宿与工位尽量在同一区域；跨岛移动容易耗时。"
+        },
+        {
+          "type": "bullet",
+          "text": "工位费用： Impact Hub 共享工位 400 巴西雷亚尔/月、无限计划 725 雷亚尔/月，具体分店与服务另核；Campeche 也可查 048 Coworking。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 2024 年千美元生活个案没算部分旅行；2025-01 有人找不到满意的千欧元以下月租。旺季别按便宜旧样本订预算，中国护照的短访措施见入境表。"
+        },
+        {
+          "type": "paragraph",
+          "text": "办公报价 · 长住体验 · 旺季租金反例"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇲🇽 墨西哥"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "瓦哈卡 Oaxaca City｜文化、美食与步行生活"
+        },
+        {
+          "type": "paragraph",
+          "text": "11 月后可继续询价。这里是内陆城市，海滩旅居资料不能直接套用。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与工作： 围绕 Centro 找房和工位，晚上到住所听噪音；夜间会议准备房内落点。"
+        },
+        {
+          "type": "bullet",
+          "text": "工位费用： Gubixi 250 墨西哥比索/天、2,500 比索/月，周日关门。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 旧气候资料提示 6–10 月雨较集中，节庆房价与整月成本需另问。中国护照入境和工作资格按领馆要求核。"
+        },
+        {
+          "type": "paragraph",
+          "text": "办公报价 · 墨西哥领馆 · 延伸资料"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇵🇪 秘鲁"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "阿雷基帕 Arequipa｜高原城市与户外"
+        },
+        {
+          "type": "paragraph",
+          "text": "4–10 月可作较少雨的季节线索。 先适应海拔，再安排密集会议。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与工作： 让房东提供房内测速，试实际会议；首周观察高原适应。"
+        },
+        {
+          "type": "bullet",
+          "text": "费用缺口： 当前房租和办公需要报价，医疗保障也先核。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 网络讨论里“光纤没问题”的明确回复指 Cusco，不能当作阿雷基帕的可靠性证据。"
+        },
+        {
+          "type": "paragraph",
+          "text": "网络讨论 · 官方气候"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇪🇨 厄瓜多尔"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "昆卡 Cuenca｜专注生活与高原古城"
+        },
+        {
+          "type": "paragraph",
+          "text": "有住客喜欢这里的专注日常，也有人不适应噪音和海拔。先短住比较。"
+        },
+        {
+          "type": "bullet",
+          "text": "住与工作： IMPAQTO 有 Cuenca 分店；发电机、备用网络和通话安排需直接问，官网未核到备电承诺。"
+        },
+        {
+          "type": "bullet",
+          "text": "费用与季节缺口： 当前整月预算和最佳月份仍缺可用资料，先拿具体房源报价。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 2024 年停电是历史风险线索，不能写成今天每天限电；出发前查当前供电情况。"
+        },
+        {
+          "type": "paragraph",
+          "text": "生活讨论 · 历史停电 · 工位入口"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "🇦🇷 阿根廷"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "布宜诺斯艾利斯 Buenos Aires｜大城市文化与社交"
+        },
+        {
+          "type": "paragraph",
+          "text": "10–12 月是春季到初夏的候选。 比较 Palermo、Belgrano 和 Colegiales，适合美洲工作关系。"
+        },
+        {
+          "type": "bullet",
+          "text": "住宿样本： 2025-12 作者报 Palermo 一居室 Airbnb 1,050 美元/月，办公另约 150–200 美元/月。"
+        },
+        {
+          "type": "bullet",
+          "text": "预算： 有消费上涨的反例；长期居民租约也与月租不同。保留日期、汇率和租期，再重算自己的账。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要代价： 比中国慢 11 小时。数字游民通道有国籍资格要求，大陆普通护照不能默认适用。"
+        },
+        {
+          "type": "paragraph",
+          "text": "费用样本 · 涨价讨论 · 手续说明"
+        },
+        {
+          "type": "paragraph",
+          "text": "城市索引 · 比较住处 · 下一地区：国内"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "国内｜先试一次长住日常"
+        },
+        {
+          "type": "paragraph",
+          "text": "大理、安吉和黄山可加入短住比较，省去跨境手续与时差。下面是社区检索线索，当前营业、收费和空房要逐家问。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "地方",
+              "可继续查的社区"
+            ],
+            [
+              "大理",
+              "大理家 Dali+、NCC、CYC 链岛青年社区"
+            ],
+            [
+              "安吉",
+              "DNA 安吉数字游民公社、DN 余村"
+            ],
+            [
+              "黄山",
+              "DN 黄山，以及 NCC 的当地线索"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "问清独立房间还是床位，安静通话空间是否另收费、活动是否必须参加。气候和交通按具体基地查；需要海外客户工具、公司网络或跨境收款，也先试完整工作日。更多国内社区"
+        },
+        {
+          "type": "paragraph",
+          "text": "返回城市索引 · 下一步：比较预算与工作条件"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "预算与时差｜先保证能过完整工作周"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "月预算，把房租和工位分开算"
+        },
+        {
+          "type": "paragraph",
+          "text": "住宿 + 水电与网络 + 吃饭 + 通勤 + 办公 + 保险与手续 + 社交活动。 机票、押金和应急换房的钱另外留。"
+        },
+        {
+          "type": "paragraph",
+          "text": "拿同一日期、房型、人数和租期的报价比较。青旅床位、独立一居室和一年租约的价格差别很大；上面的个人账本只帮你判断数量级。价格算术或房型有问题的帖子，细节保留在来源账本。"
+        },
+        {
+          "type": "paragraph",
+          "text": "要实际比较两座城市，可复制同日期、同房型的预算检查表，把押金、机票与每月消费分开记。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "网络，试自己的会议工具"
+        },
+        {
+          "type": "paragraph",
+          "text": "让房东在你要住的房间发近期上传与下载测速。到达后在真实工作时段试公司网络、会议或远程桌面，也听背景噪音、看桌椅能否坐一整天。"
+        },
+        {
+          "type": "paragraph",
+          "text": "备另一家运营商的手机热点。海岛或供电有争议的地方，问停电时路由器和移动网络是否仍能用。安静写作空间未必允许通话；全天入场的工位也可能限制电话间时长。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "时差，决定晚上还能不能正常生活"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "地方",
+              "比中国时间慢多少"
+            ],
+            [
+              "中国、马来西亚、巴厘岛",
+              "同一时区"
+            ],
+            [
+              "泰国、越南、老挝",
+              "1 小时"
+            ],
+            [
+              "拉斯帕尔马斯、马德拉",
+              "7 小时；2026-10-25 冬令时切换后 8 小时"
+            ],
+            [
+              "弗洛里亚诺波利斯、布宜诺斯艾利斯",
+              "11 小时，中国下午会议可能落在当地清晨"
+            ],
+            [
+              "瓦哈卡",
+              "14 小时，日常同步会议可能落在半夜"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "把必须参加的会议换算为当地时间，再核工位是否营业、房间能否安静通话。没有列在表里的城市，先补查目标日期的时区和夏令时，再决定是否保留。"
+        },
+        {
+          "type": "paragraph",
+          "text": "返回城市索引 · 下一步：核入境与工作手续"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "中国大陆普通护照｜先确认获准天数"
+        },
+        {
+          "type": "paragraph",
+          "text": "能入境与能远程工作要分别核对，雇主允许跨境办公与税务义务也要核。 下表保留会影响选址的限制，申请材料放到手续专题。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "地方",
+              "选址前必须知道"
+            ],
+            [
+              "泰国",
+              "2026-09-15 起，双边协定为每次 30 天，每 180 天累计 90 天。DTV 有效 5 年，每次可停留 180 天，财务证明至少 50 万泰铢；材料按申请领区核。使馆 · DTV"
+            ],
+            [
+              "马来西亚",
+              "双边协定为每次 30 天，每 180 天累计 90 天，用途须符合免签条件。长期远程工作看 DE Rantau，砂拉越独立核。使馆 FAQ"
+            ],
+            [
+              "越南",
+              "电子签最多 90 天；官方费用单次 25 美元、多次 50 美元。工作资格另核。费用为已读说明记录，付款前重核。费用说明与读取日期 · 官方申请入口"
+            ],
+            [
+              "格鲁吉亚",
+              "中国普通护照每次 30 天，每 180 天累计 90 天，工作与超期另办相应手续。中格协定"
+            ],
+            [
+              "西班牙、葡萄牙、保加利亚",
+              "申根短停通常共用每 180 天最多 90 天，实际还受签证有效期和获准天数限制。换国家不重置。官方计算器"
+            ],
+            [
+              "摩洛哥",
+              "中国公民免签最长 90 天，超期会影响离境；长期工作资格另核。使馆提醒"
+            ],
+            [
+              "巴西",
+              "10 月 7 日核读的官方措施：中国普通护照短访 30 天、不可延长，有效至 2026-12-31。10 月 22 日未取得协议正文，未重新确认；付款前向领馆复核，见证据读取限制。出发前查是否续期，长期工作另看许可。官方协议"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "日本、中国台湾和阿根廷的数字游民通道有国籍或身份限制，大陆普通护照不能默认适用。日本官方 · 中国台湾官方 · 其余目的地手续"
+        },
+        {
+          "type": "paragraph",
+          "text": "印尼、老挝、菲律宾，以及其他巴尔干和美洲目的地，尚未完成全部护照类别与远程工作许可复核。按个人身份和实际用途核领馆、移民局。境外收入也可能涉及所在地申报，停留少于某个天数不能自动免税。"
+        },
+        {
+          "type": "paragraph",
+          "text": "返回城市索引 · 下一步：第一周行动清单"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "落地第一周｜住过再决定整月"
+        },
+        {
+          "type": "paragraph",
+          "text": "完整的第一周行动清单按订房前、试住与延长分步，可直接勾选并记录结果。先用下面三步把行程留出调整余地。"
+        },
+        {
+          "type": "bullet",
+          "text": "先订 5–7 晚可取消住宿。 到房间闻霉味，白天听施工、晚上听交通或酒吧；试实际会议，再换手机热点比较。"
+        },
+        {
+          "type": "bullet",
+          "text": "先买一天工位。 坐完整工作日，问夜间与周末权限、通话间收费和预约时长。走一遍买饭、超市和工位的路线。"
+        },
+        {
+          "type": "bullet",
+          "text": "把日常过一遍，再延长。 参加一次小型活动，记下首周账单；确认水电、押金退还和取消条款，再谈月租。"
+        },
+        {
+          "type": "paragraph",
+          "text": "频繁转场会反复付适应成本。Threads 中一位从清迈搬去岘港的人说，两周后还在重新找吃饭与工作地点。实际经历"
+        },
+        {
+          "type": "paragraph",
+          "text": "返回城市索引 · 重做预算与住处比较"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "常用入口｜工作、住宿与保障"
+        },
+        {
+          "type": "paragraph",
+          "text": "找工作： 中文先看电鸭与 remote-working；英文可看 We Work Remotely、Remote OK，接单看 Upwork。核国家、时区和合同，不为“保录用”交押金；接单先约范围、验收与付款。"
+        },
+        {
+          "type": "paragraph",
+          "text": "找房： Airbnb、Booking、Flatio 用来比较短住和月租；The Wired Nomad 可找网络线索。先试房再谈整月，投稿或房东自报的网速还需实测。"
+        },
+        {
+          "type": "paragraph",
+          "text": "收款与保障： Wise、Payoneer、Airwallex 按居民地和账户类型核资格；SafetyWing、Genki 按自己的医疗和运动需求看条款，尤其是既往病、摩托、免赔与直付条件。"
+        },
+        {
+          "type": "paragraph",
+          "text": "应急现金覆盖回程与临时换房；国内医保按参保类别和属地规则处理。外汇 5 万美元是年度便利化额度，超过可按真实交易材料办理，保存合同与收入证明。外汇局说明"
+        },
+        {
+          "type": "paragraph",
+          "text": "更多工作与生活资源：按岗位、住宿、收款与保障查入口及使用条件。"
+        },
+        {
+          "type": "paragraph",
+          "text": "返回城市索引 · 第一周行动清单"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "来源与补充"
+        },
+        {
+          "type": "paragraph",
+          "text": "编辑维护日为 2026-10-22；主要资料核读于 2026-10-07 / 10-14，本次另核 10 月 22 日泰北预报与 KoHub 营业季。编辑日不等于每条资料的核读日。"
+        },
+        {
+          "type": "paragraph",
+          "text": "价格来自公开报价或注明日期的个人经历；没有现场测速，也没有核验指定日期的空房。城市卡保留原币、服务范围与个案日期，预订仍须确认自己的日期、房型和人数。"
+        },
+        {
+          "type": "paragraph",
+          "text": "查证一条信息： 城市卡下的链接指向对应原帖或运营方；下面的账本记录采集与取舍。先看原文日期、报价包含什么、适用什么身份或时段，再向房东、工位或主管机关确认自己的条件。原链接失效或无法读取时，保留“待复核”，不要据此付款；把答复日期和未确认项记入比较卡。"
+        },
+        {
+          "type": "paragraph",
+          "text": "10 月 14 日批次读取 Reddit、X、Threads 与 Instagram 可取得的文字及关键评论，签证和运营价格对照官方来源。Instagram 只读发布文案与部分可见评论，没有完整视频转录；原帖体验与运营方宣传分别记录。"
+        },
+        {
+          "type": "paragraph",
+          "text": "10 月 14 日来源账本 · 10 月 7 日来源账本 · 城市数据 · 来源数据"
+        },
+        {
+          "type": "paragraph",
+          "text": "2026-10-22 项目审计与优化建议记录本次修正、复核范围及后续维护重点。"
+        },
+        {
+          "type": "paragraph",
+          "text": "返回本季候选 · 城市索引 · 比较与试住"
+        },
+        {
+          "type": "paragraph",
+          "text": "住过这些地方，欢迎补上住期和房型，注明币种与实际工作条件，也说一件最不满意的事。贡献方式 · 纠错或补充"
+        },
+        {
+          "type": "paragraph",
+          "text": "作者 @cubxxw 的亲历见旅居专栏和 Polarsteps。微信：cubxxwAI，备注 姓名-DN。MIT License。"
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "title": "工作与生活资源",
+      "category": "资源",
+      "summary": "已有候选城市时，从住房与工位找实际日期的报价，再做比较与询问、走第一周清单。还没选城市，先回首页筛候选。",
+      "relatedStayCheck": false,
+      "sources": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "已有候选城市时，从住房与工位找实际日期的报价，再做比较与询问、走第一周清单。还没选城市，先回首页筛候选。"
+        },
+        {
+          "type": "paragraph",
+          "text": "平台是否支持你的居住地、账户类型或职业，要在注册与支付前核对；本页不按五星排序，也不把旧费率写成当前承诺。"
+        },
+        {
+          "type": "paragraph",
+          "text": "找工作 · 住房与工位 · 收款 · 保险与医保 · 装备 · 真实经验"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "找远程岗位或接单"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "任务",
+              "入口",
+              "先看什么"
+            ],
+            [
+              "中文岗位、项目与同行交流",
+              "电鸭、V2EX Jobs、中文远程工作资源",
+              "岗位发布时间、合同关系与允许工作的地区"
+            ],
+            [
+              "国际职位板",
+              "Remote OK、We Work Remotely",
+              "“Remote”是否仍限定国家、时区或工作许可"
+            ],
+            [
+              "接单与服务销售",
+              "Upwork、Fiverr",
+              "账户可用性、平台费用和具体付款条件"
+            ],
+            [
+              "找远程友好的公司",
+              "remoteintech/remote-jobs、awesome-remote-job",
+              "公司名单不是当前招聘承诺，回到企业职位页"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "远程岗位提供工作机会，旅居许可决定能否在目的地开展该工作，两者分别核对。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "找住房、工位与社区"
+        },
+        {
+          "type": "paragraph",
+          "text": "Booking、Airbnb可比较实际日期的短住与月住报价。另查房东近期评价、平台最终账单和取消条款；不要只比较搜索列表里的最低起价。"
+        },
+        {
+          "type": "paragraph",
+          "text": "海外候选先看目的地页里的具体办公入口；国内候选可从国内社区名录找待核线索，再选择通勤方便的住宿。社区规模与活动随季节变，运营方名单不能证明每天有人一起工作。"
+        },
+        {
+          "type": "paragraph",
+          "text": "找到候选后，用房东与工位询问模板核报价、房间网络和通话权限，再按第一周清单试住；回复中的承诺与自己的实测结果分别记录。"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Wired Nomad用于发现带网络资料的住房；r/digitalnomad用于搜同季节、同工作类型的体验。两者都需要进一步核对，不能代替房间通话测试。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "收款与费用"
+        },
+        {
+          "type": "paragraph",
+          "text": "从实际付款方和银行要求倒推工具。Wise、Payoneer、PayPal、Airwallex都是核对入口，支持地区与个人/企业账户限制分别确认；本轮未逐项测算当前费率或中国大陆账户可用性。"
+        },
+        {
+          "type": "paragraph",
+          "text": "人民币结售汇的等值 5万美元是年度便利化额度，不是全年绝对上限。超过便利化额度的真实、合法经常项目可按银行要求提供交易材料办理，不需要把“开公司”写成唯一方案。国家外汇管理局问答"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "保险与国内医保"
+        },
+        {
+          "type": "paragraph",
+          "text": "保险先核居住国与目的地，再读保单的活动、既往症、免赔额和除外责任。下面是产品入口，不给没有年龄和保障条件的统一月价。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "入口",
+              "核对方式"
+            ],
+            [
+              "SafetyWing Nomad Insurance",
+              "区分旅行医疗与完整健康保障；网页价格按年龄、方案及附加项变化"
+            ],
+            [
+              "Genki",
+              "看具体计划条款、持续旅居与回国覆盖"
+            ],
+            [
+              "World Nomads",
+              "根据居住国、目的地与活动取得适用报价"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "离职或跨地区后，向参保地医保经办机构确认衔接、补缴与等待期。不能把不同地区和不同险种统一写成“断缴三个月年限清零”。国家医保局：职工医保中断与补缴 · 居民医保参保机制"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "一套能维持工作的小装备"
+        },
+        {
+          "type": "paragraph",
+          "text": "先带笔记本与合适充电器，确认目的地插座和备用网络。长时间办公再考虑支架、外接键鼠与耳机；便携屏增加重量，按实际任务选择。"
+        },
+        {
+          "type": "paragraph",
+          "text": "重要账户启用多因素认证，保存离线恢复方式；设备与文件备份分开。公共网络上使用 HTTPS 和单位要求的 VPN，VPN 本身不能避免钓鱼、恶意软件或账户泄露。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "继续看真实经验"
+        },
+        {
+          "type": "paragraph",
+          "text": "作者旅居专栏与Polarsteps保留一手记录。社区原帖及反例见2026 年 10 月 7 日来源账本。"
+        },
+        {
+          "type": "paragraph",
+          "text": "旧指南的阅读线索保留《Remote: Office Not Required》与《Company of One》，可用于思考工作安排；书中观点不代替目的地近期条件。"
+        },
+        {
+          "type": "paragraph",
+          "text": "发现链接、价格或适用条件有变化，可按贡献说明提交纠错；来源的实际读取范围见核读账本。"
+        }
+      ]
+    },
+    {
+      "id": "seasonal-2027-01",
+      "title": "2027年一月旅居选择",
+      "category": "季节",
+      "summary": "本期从同一份公开城市快照与网站排序逻辑生成。综合前三为清迈、碧瑶、班加罗尔；视频中的清迈、岘港、厦门是「六千元与北京晚八点会议」场景，不是综合前三。",
+      "relatedStayCheck": false,
+      "sources": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "返回选城入口"
+        },
+        {
+          "type": "paragraph",
+          "text": "本期从同一份公开城市快照与网站排序逻辑生成。综合前三为清迈、碧瑶、班加罗尔；视频中的清迈、岘港、厦门是「六千元与北京晚八点会议」场景，不是综合前三。"
+        },
+        {
+          "type": "paragraph",
+          "text": "2027年1月1日按公开快照重算一月排名，检查十城历史天气字段；直接重读清迈住房和日票、班加罗尔日票、槟城工位、泰国免签及TDAC、菲律宾延期公告。其余政策与原来源沿用各自日期，不是本轮重新实测。Notion仅返回10月快照；聚合接口受限不推断项目停办。"
+        },
+        {
+          "type": "paragraph",
+          "text": "月费与网络评分保留原日期。天气为2023–2025年一月历史格点平均，不是2027年预报。春节短租另询，旅游免签与工作资格分别核实。"
+        },
+        {
+          "type": "paragraph",
+          "text": "一月避寒攻略 · 一月视频与出处 · 本轮来源范围"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "清迈"
+        },
+        {
+          "type": "paragraph",
+          "text": "一月历史均温22.3°C，月累计降水1.5毫米（2023–2025年同期）。RealSpace日票300泰铢，可用到午夜；付款前问通话间余位。 本轮未取得当前短租报价，也未在房间测速。"
+        },
+        {
+          "type": "bullet",
+          "text": "Baannoi · 旺季房租、押金及水电：读取 2027-01-01；opened_official_or_operator_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "中国驻泰国使馆 · 双边免签与事先批准事项：读取 2027-01-01；opened_official_or_operator_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "泰国移民局 · TDAC 填写时间与转机例外：读取 2027-01-01；opened_official_or_operator_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "驻泰国使馆：30日及90/180日免签边界：读取 2026-12-01；opened_official_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "Baannoi月租旺季价格与另付费用：读取 2027-01-01；opened_official_or_operator_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "Punspace古城两址、会员时段与通话间：读取 2026-12-01；opened_operator_body_no_site_visit_or_speed_test。"
+        },
+        {
+          "type": "bullet",
+          "text": "公开城市快照：2023–2025年一月历史天气与原月费：读取 2027-01-01；opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged。"
+        },
+        {
+          "type": "bullet",
+          "text": "RealSpace：日票300泰铢，9时至午夜：读取 2027-01-01；opened_operator_body。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "碧瑶"
+        },
+        {
+          "type": "paragraph",
+          "text": "一月历史均温17.8°C，月累计降水64.2毫米（2023–2025年同期）。一月历史均温约18°C；免签停留只有14日，长住另办签证。 本轮未取得当前短租报价，也未在房间测速。"
+        },
+        {
+          "type": "bullet",
+          "text": "菲律宾外交部 · 中国公民免签的指定口岸与材料：读取 2026-12-12；opened_official_chinese_nationals_section。"
+        },
+        {
+          "type": "bullet",
+          "text": "菲律宾外交部：中国公民14日免签与7日通道：读取 2026-12-01；opened_official_chinese_nationals_policy_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "菲律宾旅游部：14日免签延长至2028年1月15日：读取 2027-01-01；opened_official_or_operator_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "公开城市快照：2023–2025年一月历史天气与原月费：读取 2027-01-01；opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "班加罗尔"
+        },
+        {
+          "type": "paragraph",
+          "text": "一月历史均温20.9°C，月累计降水3.4毫米（2023–2025年同期）。Infinix Palladium日票周六16时结束，晚间开会另找住处。 本轮未取得当前短租报价，也未在房间测速。"
+        },
+        {
+          "type": "bullet",
+          "text": "WeWork India · Infinix Palladium 日票时段：读取 2027-01-01；opened_official_or_operator_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "公开城市快照：2023–2025年一月历史天气与原月费：读取 2027-01-01；opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "槟城"
+        },
+        {
+          "type": "paragraph",
+          "text": "一月历史均温27.8°C，月累计降水128.0毫米（2023–2025年同期）。Settlements月票24小时门禁；日票只到工作日17时。 本轮未取得当前短租报价，也未在房间测速。"
+        },
+        {
+          "type": "bullet",
+          "text": "Settlements · 日票、五日票与月票权限：读取 2027-01-01；opened_official_or_operator_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "中国驻马来西亚使馆 · 入境当日计时与 MDAC：读取 2026-12-12；opened_official_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "MDEC DE Rantau FAQ v11：收入、期限、国籍与地域：读取 2026-12-01；opened_official_pdf_pages_1_5_text。"
+        },
+        {
+          "type": "bullet",
+          "text": "MDEC增强框架：生效日、收入及续签报告：读取 2026-12-01；opened_official_pdf_Q1_23_Q41_43_text。"
+        },
+        {
+          "type": "bullet",
+          "text": "MDEC新申请过渡及12月1日恢复公告：读取 2026-12-01；opened_official_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "Settlements共享工位320令吉与使用时段：读取 2027-01-01；opened_official_or_operator_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "公开城市快照：2023–2025年一月历史天气与原月费：读取 2027-01-01；opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "曼谷"
+        },
+        {
+          "type": "paragraph",
+          "text": "一月历史均温26.3°C，月累计降水4.9毫米（2023–2025年同期）。一月历史均温约26°C；旅游免签与远程工作资格分开核实。 本轮未取得当前短租报价，也未在房间测速。"
+        },
+        {
+          "type": "bullet",
+          "text": "泰国移民局 · TDAC 填写时间与转机例外：读取 2027-01-01；opened_official_or_operator_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "中国驻泰国使馆 · 双边免签与事先批准事项：读取 2027-01-01；opened_official_or_operator_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "驻泰国使馆：30日及90/180日免签边界：读取 2026-12-01；opened_official_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "公开城市快照：2023–2025年一月历史天气与原月费：读取 2027-01-01；opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "大叻"
+        },
+        {
+          "type": "paragraph",
+          "text": "一月历史均温16.6°C，月累计降水46.8毫米（2023–2025年同期）。一月历史均温约17°C，入住前问清热水、被褥和桌位。 本轮未取得当前短租报价，也未在房间测速。"
+        },
+        {
+          "type": "bullet",
+          "text": "越南移民局 · 电子签证期限、次数与新入口：读取 2026-12-12；opened_official_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "公开城市快照：2023–2025年一月历史天气与原月费：读取 2027-01-01；opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "清莱"
+        },
+        {
+          "type": "paragraph",
+          "text": "一月历史均温21.4°C，月累计降水7.5毫米（2023–2025年同期）。一月历史均温约21°C；山地行程留意短期低温和晨雾。 本轮未取得当前短租报价，也未在房间测速。"
+        },
+        {
+          "type": "bullet",
+          "text": "中国驻泰国使馆 · 双边免签与事先批准事项：读取 2027-01-01；opened_official_or_operator_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "泰国移民局 · TDAC 填写时间与转机例外：读取 2027-01-01；opened_official_or_operator_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "驻泰国使馆：30日及90/180日免签边界：读取 2026-12-01；opened_official_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "公开城市快照：2023–2025年一月历史天气与原月费：读取 2027-01-01；opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "加德满都"
+        },
+        {
+          "type": "paragraph",
+          "text": "一月历史均温11.6°C，月累计降水0.5毫米（2023–2025年同期）。一月历史均温约12°C；问清制热设备、电费和供电备份。 本轮未取得当前短租报价，也未在房间测速。"
+        },
+        {
+          "type": "bullet",
+          "text": "尼泊尔驻华使馆 · 旅游签费用与就业限制：读取 2026-12-12；opened_official_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "尼泊尔驻华使馆：旅游签免签证费及禁止就业：读取 2026-12-01；opened_official_body。"
+        },
+        {
+          "type": "bullet",
+          "text": "公开城市快照：2023–2025年一月历史天气与原月费：读取 2027-01-01；opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "阿汉加马/韦利格默"
+        },
+        {
+          "type": "paragraph",
+          "text": "一月历史均温26.3°C，月累计降水222.1毫米（2023–2025年同期）。一月历史累计降水约222毫米；房间通话和备用网络待问。 本轮未取得当前短租报价，也未在房间测速。"
+        },
+        {
+          "type": "bullet",
+          "text": "公开城市快照：2023–2025年一月历史天气与原月费：读取 2027-01-01；opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "基加利"
+        },
+        {
+          "type": "paragraph",
+          "text": "一月历史均温20.8°C，月累计降水100.9毫米（2023–2025年同期）。一月历史均温约21°C；当前房价和房间网络均未实测。 本轮未取得当前短租报价，也未在房间测速。"
+        },
+        {
+          "type": "bullet",
+          "text": "公开城市快照：2023–2025年一月历史天气与原月费：读取 2027-01-01；opened_local_public_snapshot; climate checked 2026-10-17, historical budgets unchanged。"
+        }
+      ]
+    },
+    {
+      "id": "asia",
+      "title": "亚洲旅居候选",
+      "category": "区域",
+      "summary": "本页城市：槟城 · 古晋 · 兰塔岛 · 琅勃拉邦 · 杜马盖地 · 锡亚高",
+      "relatedStayCheck": false,
+      "sources": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "本页城市：槟城 · 古晋 · 兰塔岛 · 琅勃拉邦 · 杜马盖地 · 锡亚高"
+        },
+        {
+          "type": "paragraph",
+          "text": "延伸：槟城中文体验的反例"
+        },
+        {
+          "type": "paragraph",
+          "text": "资料核读基准：2026-10-07；后续补核以逐条记录为准。页面维护不等于重新确认报价或营业状态；下文“官网列”均指已读记录。设施来自运营方自报，报价只计列明服务，不代表住所网络或城市总成本。"
+        },
+        {
+          "type": "paragraph",
+          "text": "先按工作条件缩小候选：需要现成工位可先询槟城、古晋；想住海边先核兰塔岛营业季。琅勃拉邦、杜马盖地、锡亚高需先解决网络或备电，再决定长住。以上是询价顺序，不是稳定性排名；晚间会议另核入场与通话权限。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "槟城 George Town｜吃饭、老城散步与城市便利"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合喜欢街头美食、历史街区，仍需要日常办公设施的人。工作日留在 George Town，休息日去槟城山；这里更适合城市慢住，对海滩的期待要放低。"
+        },
+        {
+          "type": "paragraph",
+          "text": "Settlements 官网列日票 RM30、月度共享工位 RM320；月会员可24小时进入，日票只限工作日9:00–17:00。网络有 TIME、TM 两家运营商，但仍要到工位测试你的会议和公司网络。住宿按自己的旅行日期询价；不要把月工位价理解成整月生活预算。全年炎热潮湿，按天气安排室内工作与户外活动。"
+        },
+        {
+          "type": "paragraph",
+          "text": "来源：运营方正文；马来西亚旅游局 Workation；家庭旅居讨论。最后一条是2024年社区意见，主帖和关键评论已读，不代表全部游客体验。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "古晋 Kuching｜城市办公，休息日去雨林"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合把自然体验放在首位、又想保留城市办公条件的人。先住古晋市区，Bako、Semenggoh 等自然行程放到休息日，不用森林或离岛信号推断市区网络。"
+        },
+        {
+          "type": "paragraph",
+          "text": "iCube 官网列共享工位 RM10/天；LinQ-uP RM20/天、RM350/月，公布营业时间为工作日8:30–17:30。晚间会议需另核入场权限。马来西亚旅游局说明砂拉越11–3月受季风影响较湿；这座赤道城市全年都有雨，不是避暑目的地。"
+        },
+        {
+          "type": "paragraph",
+          "text": "古晋在砂拉越，长期远程工作应单独核对 DE Rantau Sarawak 官方 FAQ，不能直接套用半岛费用和许可范围。已读 FAQ 写明3–12个月、可续12个月；科技类年收入须超过 USD24,000，处理费 RM2,160（含税），另有 Pass 等费用。文档注明许可覆盖砂拉越与半岛，沙巴仍以旅游通道进入。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "兰塔岛 Koh Lanta｜有季节限制的海边办公社区"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合想下班去海滩、又希望有现成办公社区的人。围绕 Long Beach 与 KoHub 选住宿，尽量把步行距离控制在日常可接受范围；不骑摩托的人要提前算交通成本。"
+        },
+        {
+          "type": "paragraph",
+          "text": "KoHub 官方公告营业季为每年11月1日到4月30日，5–10月关闭；这条限制比广告网速更值得先看。价目表 已读报价为 ฿400/天、฿6,900/月，仅办公会员。官网列备电、会议间及显示器租赁，但1–3月日票不保证会议间可用；需保密通话的人先问房间权限。2026年一位旅居者回帖说兰塔岛比自己的曼谷、Ao Nang 行程更适合工作，也提醒频繁搬家压缩工作时间。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "琅勃拉邦 Luang Prabang｜安静古城，适合容忍网络波动的工作"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合古城散步、河边休息与能离线完成部分任务的人；不宜作为高频直播、全天远程桌面的默认选项。UNESCO 介绍其传统与殖民时期建筑融合。"
+        },
+        {
+          "type": "paragraph",
+          "text": "2026年8月的远程工作讨论 同时有「视频会议顺畅」和「连欧洲服务器延迟明显」的经验；2025年8月一位住三周的人记录停电及酒店 Wi-Fi 失效。2025年讨论"
+        },
+        {
+          "type": "paragraph",
+          "text": "先订可取消的短住，询问是否真正光纤入户、路由器备电、当地手机卡信号；不要只看下载速度。11–2月可作为较凉爽、少雨的候选窗口；这依据长期气候资料，出发前再核天气及空气质量。暂不列月预算：当前未取得同一住宿标准、同季节的可靠报价。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "杜马盖地 Dumaguete｜想看海和潜水，先解决断电"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合作为 Apo Island 潜水和周边旅行的城市落脚点；高频语音或视频工作者要先找到有备电的住宿或办公空间。2026年7月当地讨论 提到计划停电与偶发停电，居民建议确认发电机与 UPS。"
+        },
+        {
+          "type": "paragraph",
+          "text": "Viranova 公布单工位 ₱100/小时，仅供试工参考；没有从这张价目表证实备电。WrkPod Downtown 官网列发电机、多条网络和电话间，但其业务偏团队雇员办公，个人日票需另询。不要把「有设施」写成「游民可直接买日票」。PAGASA 长期平均降雨表中2–4月相对少雨，适合先查这一季的住房与户外安排。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "锡亚高 Siargao｜先落实备用电源和工位"
+        },
+        {
+          "type": "paragraph",
+          "text": "冲浪与海岛社交有吸引力，但住宿备电和网络决定能不能正常工作。2026年8月当地帖中既有四年远程工作者分享光纤/手机热点与电池组合，也有住客记录长停电、房间 Wi-Fi 问题，不能笼统宣传「全岛网络好」。原帖"
+        },
+        {
+          "type": "paragraph",
+          "text": "Coco Space 官网公布 ₱500/天、₱7,500/月，列太阳能+发电机、Starlink+备用运营商和通话间。设施为运营方自报，未实测；优先试一天，核准晚间会议时间和住宿到工位交通。本轮未完整读取岛上气候原始资料，不套用菲律宾全国的旱季月份；出发前查当地天气。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "槟城中文体验的反例"
+        },
+        {
+          "type": "paragraph",
+          "text": "一位中文旅居者在2025年5月24日的小红书笔记中喜欢青旅社交与海边咖啡馆办公；但在可见评论里，作者更推荐清迈长住，也有读者认为槟城青旅和餐食并不便宜。这可以帮助判断自己的生活偏好，不能用来证明城市网速或当前月预算。读取范围为正文与当时可见评论，未逐张核读七张图片。"
+        },
+        {
+          "type": "paragraph",
+          "text": "逐条来源与读取边界。"
+        }
+      ]
+    },
+    {
+      "id": "europe-africa",
+      "title": "欧洲与非洲旅居候选",
+      "category": "区域",
+      "summary": "本页城市：奥赫里德 · 萨拉热窝 · 地拉那 · 拉斯帕尔马斯 · 马德拉 · 塔哈佐特",
+      "relatedStayCheck": false,
+      "sources": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "本页城市：奥赫里德 · 萨拉热窝 · 地拉那 · 拉斯帕尔马斯 · 马德拉 · 塔哈佐特"
+        },
+        {
+          "type": "paragraph",
+          "text": "另看：其他候选与待核条件"
+        },
+        {
+          "type": "paragraph",
+          "text": "资料核读基准：2026-10-07；后续补核以逐条记录为准。页面维护不等于重新确认报价或营业状态；下文运营方信息均指已读记录，设施未经到场实测。老经验保留原日期，季节窗口是选房参考，不能代替当季天气或实际租金。"
+        },
+        {
+          "type": "paragraph",
+          "text": "先按会议时段筛：Madeira 的免费工位只公布白天开放，Sarajevo 的历史评论提示关门时间，Taghazout 的夜间使用口径有冲突；有晚间会议时，先取得书面答复。再比较湖边、城市或海边生活。下方“其他候选”保留待核条件，不与主要城市记录视为同等办公证据。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Ohrid · 北马其顿"
+        },
+        {
+          "type": "paragraph",
+          "text": "湖边古城，适合想把散步、游泳和周末自然活动放进日常的人。可先询五月至六月、九月的房源；七八月租金高峰来自历史旅居经验，实际差价须以同房型报价确认。先确认 CoWorkOhrid 可用工位，再选通勤方便的住处；湖景咖啡馆有网不等于能开会。当前月价待询；2022 年主帖的工位经历只作历史参考，未还原计费周期的旧价格不列作比较。"
+        },
+        {
+          "type": "paragraph",
+          "text": "来源：2022 年一个月旅居主帖 · CoWorkOhrid"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Sarajevo · 波黑"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合喜欢历史街区、当地餐饮，又想周末上山的人。先看春末至秋初；冬季空气质量另查。住处和工位要按实际步行坡度选，地图距离容易低估通勤。tershouse 提供办公入口；2022 年六周旅居帖认可 HUB387，但评论提醒关门时间可能不适合美洲班次。当前报价待询。"
+        },
+        {
+          "type": "paragraph",
+          "text": "来源：2022 年六周主帖与评论 · tershouse"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Tirana · 阿尔巴尼亚"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合把城市咖啡馆、夜生活与巴尔干周末旅行结合起来的人，优先春秋。Coolab 公布共享工位 €150/月，固定工位 €180/月含 24/7；费用只含办公。2026 年游民仍反馈部分场所断电、Wi-Fi 不稳定，先短住测试并备手机热点。不能照搬早期“东南亚价格”的宣传。"
+        },
+        {
+          "type": "paragraph",
+          "text": "来源：Coolab 报价 · 2026 年社区/网络反例 · 2026 年成本讨论"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Las Palmas de Gran Canaria · 西班牙"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合冬季想留在欧洲时区、住在城市海滩旁的人。工作落点可看 Las Canteras 一带，Soppa de Azul 公布灵活工位 €150/月、24/7 固定工位 €175/月，办公配套列共享通话间，专用租用另列价目；预约与夜间条件需确认。社区入口可查 Live It Up Las Palmas。冬季短租要单独核价；全年温暖不代表每日晴天或低房租。"
+        },
+        {
+          "type": "paragraph",
+          "text": "来源：Soppa de Azul · 社区主帖及 2026 年冬季长住评论"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Madeira · 葡萄牙"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合以海岸、徒步和慢生活为重点的人。Funchal 更方便日常生活，Ponta do Sol 可接官方游民项目；免费工位公布时间为 09:00–18:00，美洲夜间会议需另找落点。免费办公不等于住宿便宜，社交人数也随季节变化。先核短租、交通与开放步道，再决定住城市还是小镇。"
+        },
+        {
+          "type": "paragraph",
+          "text": "来源：Ponta do Sol 官方项目 · 2026 年社区冷清主帖与相反评论"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Taghazout · 摩洛哥"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合想把冲浪和海边生活排进工作周的人，先确认共居工位再订房。SunDesk 住满一月的 Budget 套餐从 €29.50/日起，含住宿、早餐和办公；不是全生活预算。2026 年帖子反馈部分咖啡馆禁用电脑，普通旅馆办公条件不稳。SunDesk 官网的夜间使用口径也有冲突，预订前确认通话时段。选有明确工位和通话安排的住处，备当地手机网络。"
+        },
+        {
+          "type": "paragraph",
+          "text": "来源：SunDesk 套餐 · 2026 年主帖及办公反例"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "其他候选与待核条件"
+        },
+        {
+          "type": "paragraph",
+          "text": "Plovdiv · 保加利亚：Kapana 街区、老城和城市步行生活，是 Bansko 之外的候选。Cat and Mouse 官网公布开放工位 €96/月、固定工位 €162/月，后者 24 小时进入，页面写价格含 VAT。官方旅游局的搜索摘要提示夏季炎热，正文此次未成功读取；适合春秋城市旅居，不宜包装成七八月高山避暑。当前数字游民签证执行条件要走官方再核，不能沿用旧版 README 的 €2,000/月。"
+        },
+        {
+          "type": "paragraph",
+          "text": "来源：工位与光纤宣传 · 市旅游局气候页 · 2023 年主帖及短访者评论"
+        },
+        {
+          "type": "paragraph",
+          "text": "Essaouira · 摩洛哥：暂不列入推荐。海滨老城和风帆活动有旅游局来源，但 Wi-Fi 经验分歧太大，2023 年一位使用 Noqta 一周的作者报告高占用时网络/通话环境差；不能从 Taghazout 某一家优质共居推断全国海滨都适合全天会议。先测试住宿与手机备线，不适合直接订长住。"
+        },
+        {
+          "type": "paragraph",
+          "text": "逐条来源与读取边界。"
+        }
+      ]
+    },
+    {
+      "id": "americas",
+      "title": "美洲旅居候选",
+      "category": "区域",
+      "summary": "本页城市：弗洛里亚诺波利斯 · 瓦哈卡 · 阿雷基帕 · 昆卡 · 布宜诺斯艾利斯",
+      "relatedStayCheck": false,
+      "sources": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "本页城市：弗洛里亚诺波利斯 · 瓦哈卡 · 阿雷基帕 · 昆卡 · 布宜诺斯艾利斯"
+        },
+        {
+          "type": "paragraph",
+          "text": "资料核读基准：2026-10-07；后续补核以逐条记录为准。页面维护不等于重新确认报价或政策；下文“官网列”均指已读记录。办公设施为运营方自报，不能代替到场实测。"
+        },
+        {
+          "type": "paragraph",
+          "text": "先画出自己的会议时段：本页城市比北京时间晚11–14小时；覆盖中国白天班次时，要先解决夜间通话。Florianópolis、Oaxaca 有办公询价入口；Cuenca 需核备电，Arequipa 需核具体房源网络并预留高原适应时间，Buenos Aires 需重算短租价格。再按这些条件决定试住对象。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Florianópolis（巴西）｜海滩、冲浪与城市办公"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合想兼顾海滩、徒步和常规工位的人。住宿与办公尽量放在同一片区域；可先考察 Campeche / Lagoa，再决定是否租满月。官方旅游局列出冲浪海滩与山林，2024 年一位长住者也推荐南部区域，但这属于个人偏好。"
+        },
+        {
+          "type": "paragraph",
+          "text": "办公落点：048 Coworking 位于 Campeche，有通话隔间、会议室和日用选项；不能根据网页高速 Wi-Fi 宣传推断房东网络。Impact Hub Floripa 官网列共享工位 R$400/月、无限计划 R$725/月；这只是办公费，服务范围和分店位置需要确认。048 的首页价与年约绑定，不作为短租价引用。"
+        },
+        {
+          "type": "paragraph",
+          "text": "性价比判断：避开临时预订旺季住宿，再比较整月报价。2025 年 1 月 Reddit 主帖报告难找低于 €1,000 的满意月租；2024 年低价旅居报告把玩乐、交通旅行排除在基数外，因此不能取 $1,000 作为当前总预算。"
+        },
+        {
+          "type": "paragraph",
+          "text": "季节/时区：官方写 11—3 月为海滩旺季；淡季省租金是待报价验证的选择，不保证海水温度。UTC−3，相比北京时间晚 11 小时。美洲客户较方便，亚洲同步会开到晚上或清晨。"
+        },
+        {
+          "type": "paragraph",
+          "text": "约束：旺季拥挤和跨岛移动耗时；葡语沟通；夜间和设备携带按具体街区评估，不复用网友 9/10 安全分。10 月 7 日已读记录载中国普通护照短访免签最多30天、不可延长，措施至2026-12-31；10 月 22 日未成功取得协议正文，以上不是本次确认。付款前按手续页的证据边界与官方入口复核，2027年出行尤其需要重查。长期境外雇主远程工作另查 VITEM XIV，不能把免签期限与工作许可混为一谈。"
+        },
+        {
+          "type": "paragraph",
+          "text": "来源索引：A1、A2、A3、A4、A5、A15、A16，详见本区账本。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Oaxaca City（墨西哥）｜文化、美食与步行生活"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合偏文化、美食和日常慢生活的人；这里是内陆城市，海滩另做短途安排。不要用 Puerto Escondido 的照片与办公反馈代表 Oaxaca City。"
+        },
+        {
+          "type": "paragraph",
+          "text": "办公落点：Gubixi 位于 Centro，官网公开 MXN250/天、MXN2,500/月；共用工位、独立办公室另报价，周日关门。对深夜亚洲会议，先确认住所可通话和手机备用网络；白天 coworking 不能覆盖所有时间段。Atzomx 索引有光纤与价格信息，直接打开超时，本轮不采用其速度数字。"
+        },
+        {
+          "type": "paragraph",
+          "text": "性价比判断：没有可信 2026 总月预算样本，保留“住宿报价＋办公费＋饮食交通”的预算入口。不要把三居家庭长期租金与单人 studio 横比。节庆期间提前看整月房源。"
+        },
+        {
+          "type": "paragraph",
+          "text": "季节/时区：墨西哥文化部门历史气候页称 6—10 月雨较集中，可将干季作为选房时点参考；这不是当季预报。UTC−6，比北京时间晚 14 小时，适合美洲工作时间。"
+        },
+        {
+          "type": "paragraph",
+          "text": "约束：Centro 吵闹可能妨碍通话；网络逐房核验。Reddit 对城市生活评价偏正面，但部分建议带自家房间出租意图，不能算独立验证。墨西哥手续见领馆入口；本轮未完成移民类别核验，不以旅游身份推定远程工作权限。"
+        },
+        {
+          "type": "paragraph",
+          "text": "来源索引：A6、A7、A8；A6 仅有搜索抓取的部分评论，本轮未完整读取，详见本区账本。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Arequipa（秘鲁）｜高原城市与峡谷户外"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合喜欢建筑、当地食物和周末户外的人；Colca Canyon 可另外安排，不写成可无缝通勤的近郊工位。首周先观察高原适应情况，不立刻安排徒步或密集会议。"
+        },
+        {
+          "type": "paragraph",
+          "text": "办公落实：房源需提供最近的上传/下载测速和一次视频通话实测。2025 年“Cusco and Arequipa wifi”讨论里，明确光纤正常的回复只指 Cusco，不能移植到 Arequipa。Fibwi 官网列出 Arequipa 光纤覆盖区，但动态套餐页出现占位符，本轮不采用具体速度和价格；地址在覆盖区仍需问房东接入情况。"
+        },
+        {
+          "type": "paragraph",
+          "text": "性价比判断：2024 南美旅居者认为价格较低，但其餐饮娱乐口径与住宿标准有限；不能写 $800 是当前全包月成本。当前月租与总开销待核验，保留候选而不虚构范围。"
+        },
+        {
+          "type": "paragraph",
+          "text": "季节/时区：PROMPERÚ 给安第斯地区 4—10 月少雨参考；不套用网页中的区域极端温度到 Arequipa 市区。UTC−5，比北京时间晚 13 小时。"
+        },
+        {
+          "type": "paragraph",
+          "text": "约束：高原不适、国际游民社群规模未独立验证；本轮没有证明 4—6 小时日会工作可稳定进行。官方游客入境页是手续入口，不是工作许可依据。"
+        },
+        {
+          "type": "paragraph",
+          "text": "来源索引：A1、A9、A10、A11、A12，详见本区账本。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Cuenca（厄瓜多尔）｜安第斯古城，先短住试办公"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合追求温和天气、文化景观与专注的人。官方旅游网站列 Cuenca 与 Cajas 组合；2026 年 6 月讨论里，有四个月居民认为适合专注，也有人因高原不适、噪音或语言困难离开，先住一周比直接交长租更稳妥。"
+        },
+        {
+          "type": "paragraph",
+          "text": "办公落点：IMPAQTO 官方确认 Cuenca 分店（Av. 12 de Abril y Francisco Tálbot），周一至五 8:00—19:00。官网没有可复用的带时间戳速度测量或备用电源承诺，须先问发电/电池、备用运营商与会议室，不能称“已验证稳定”。"
+        },
+        {
+          "type": "paragraph",
+          "text": "性价比判断：2026 评论有人认为住宿值，但没有可比的清晰总开销；当前预算待报价。2024 年两年居民的停电帖是供电风险的历史反例，不等于 2026 仍每日限电 14 小时。"
+        },
+        {
+          "type": "paragraph",
+          "text": "季节/时区：本轮没有精读可支撑最佳月份的城市气象资料；保留“高原微气候，查实际月份天气”。UTC−5，比北京时间晚 13 小时。"
+        },
+        {
+          "type": "paragraph",
+          "text": "约束：西语、噪音、高原适应；安全按地址和当前官方提示核验。官方 Rentista para trabajo remoto 路径最多两年、收入条件按统一基本工资倍数计算，还要境外工作证明和保险；不把旅游停留当工作权。"
+        },
+        {
+          "type": "paragraph",
+          "text": "来源索引：A13、A14、A17、A18、A19，详见本区账本。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Buenos Aires（阿根廷）｜大城市文化与社区，低价须重新算"
+        },
+        {
+          "type": "paragraph",
+          "text": "适合想要公共交通、文化活动、美食与城市生活的人。可比较 Palermo 与 Colegiales / Belgrano / Núñez 等区域；不要把某位本地长期居民租约套成刚落地的短租预算。"
+        },
+        {
+          "type": "paragraph",
+          "text": "办公落实：本轮没有完成具体 coworking 当前价核读，房源按实际视频会议测试；旧旅居报告良好的互联网体验不足以证明所有区域稳定。"
+        },
+        {
+          "type": "paragraph",
+          "text": "性价比判断：2025 年 1 月原帖报告吃喝涨价，评论又指出租金仍因街区和租约不同；结论是“价格变化大，拿你实际日期的房租和当前汇率重算”，不是“纽约价格”或“仍然超便宜”。不引用 2023/2024 的 $900 总预算。"
+        },
+        {
+          "type": "paragraph",
+          "text": "季节/时区：官方旅游局有春季专题，可将当地春季列作体验参考；不是给城市贴全年常春标签。UTC−3，比北京时间晚 11 小时。"
+        },
+        {
+          "type": "paragraph",
+          "text": "约束：街区、短租条件与汇率敏感。官方数字游民临时居留为 180 天、可延同等期限，限定本来旅游入境免签的国籍；中国护照不要默认适用，需先核验资格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "来源索引：A1、A20、A21、A22，详见本区账本。"
+        }
+      ]
+    },
+    {
+      "id": "china-communities",
+      "title": "国内旅居社区线索",
+      "category": "社群",
+      "summary": "以下保留旧指南收集的国内社区名称，方便继续核对。本轮重点研究海外，没有逐一确认这些社区是否仍营业、当前收费或补贴资格。 旧版星标曾表示作者体验，本页去掉星标以免被误读为当前推荐，也不把旧价格作为现价。",
+      "relatedStayCheck": false,
+      "sources": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "以下保留旧指南收集的国内社区名称，方便继续核对。本轮重点研究海外，没有逐一确认这些社区是否仍营业、当前收费或补贴资格。 旧版星标曾表示作者体验，本页去掉星标以免被误读为当前推荐，也不把旧价格作为现价。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "先把名字变成可核对的选项"
+        },
+        {
+          "type": "paragraph",
+          "text": "按城市筛出两三个名称，再找到运营方当前官方入口，核对名称、地址和主体是否对应。以下记录没有逐项来源日期或联系方式，不能仅靠同名搜索结果判断仍在运营，也不能把表中数量当作当前可订社区数量。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "决策前要补的信息",
+              "向谁核对与保留什么"
+            ],
+            [
+              "是否营业、是否接待短住",
+              "运营方；保留回复日期、准确地址及可入住日期"
+            ],
+            [
+              "能否完成工作",
+              "运营方与实际房间测试；核对工位开放时间、通话空间、网络和住宿是否包含工位"
+            ],
+            [
+              "总费用和退出条件",
+              "运营方书面报价；列明人数、房型、日期、押金、水电、退订及最短租期"
+            ],
+            [
+              "补贴是否适用自己",
+              "当地政府现行原文及受理部门；核对申请对象、期限、材料和兑现条件"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "暂时联系不上或缺少回复时，保持“待核”，优先找可确认的替代项。联系方式和营业状态补齐后，再进入出发前检查；到场后可用首周检查清单验收。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "社区名录"
+        },
+        {
+          "type": "paragraph",
+          "text": "按旧版地点分组，仅方便查找；跨地区项目单列。全部条目仍待向运营方核验。"
+        },
+        {
+          "type": "paragraph",
+          "text": "跨地区 · 云南 · 浙江 · 江苏与上海 · 四川 · 其他地区"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "跨地区"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "基地名称",
+              "📍 城市/省份",
+              "旧版描述（待核）",
+              "当前状态"
+            ],
+            [
+              "NCC社区(连锁)",
+              "大理/昆山/三亚/黄山",
+              "多地自营共居共创，苍山洱海畔",
+              "待向运营方核验"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "云南"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "基地名称",
+              "📍 城市/省份",
+              "旧版描述（待核）",
+              "当前状态"
+            ],
+            [
+              "大理家 Dali+",
+              "云南大理(西城尾村)",
+              "旧版收录；餐饮项目及优惠待运营方确认",
+              "待向运营方核验"
+            ],
+            [
+              "CYC 链岛青年社区",
+              "云南大理",
+              "旧版收录；入内消费条件待运营方确认",
+              "待向运营方核验"
+            ],
+            [
+              "BCC 美丽(龙山)",
+              "云南安宁",
+              "温泉古镇 Co-working/Co-living",
+              "待向运营方核验"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "浙江"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "基地名称",
+              "📍 城市/省份",
+              "旧版描述（待核）",
+              "当前状态"
+            ],
+            [
+              "DNA 安吉数字游民公社",
+              "浙江安吉",
+              "旧指南收录的公社",
+              "待向运营方核验"
+            ],
+            [
+              "DN 余村",
+              "浙江安吉",
+              "共居与联合办公线索",
+              "待向运营方核验"
+            ],
+            [
+              "千岛湖蓝马小镇",
+              "浙江杭州(淳安)",
+              "湖畔办公，风景如画",
+              "待向运营方核验"
+            ],
+            [
+              "良渚文化村",
+              "浙江杭州",
+              "万科打造，旧指南收录的旅居社区",
+              "待向运营方核验"
+            ],
+            [
+              "Q\\*Space",
+              "浙江杭州(萧山)",
+              "近机场，青年共居，性价比高",
+              "待向运营方核验"
+            ],
+            [
+              "Cohere",
+              "浙江丽水",
+              "山野办公线索",
+              "待向运营方核验"
+            ],
+            [
+              "木可合作社",
+              "浙江莫干山",
+              "山野树屋办公",
+              "待向运营方核验"
+            ],
+            [
+              "自然与·迹相",
+              "浙江杭州(千岛湖)",
+              "千岛湖共居",
+              "待向运营方核验"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "江苏与上海"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "基地名称",
+              "📍 城市/省份",
+              "旧版描述（待核）",
+              "当前状态"
+            ],
+            [
+              "四百盒子社区",
+              "江苏南京",
+              "可移动\"魔方\"居所",
+              "待向运营方核验"
+            ],
+            [
+              "Dweller",
+              "上海长宁",
+              "\"老友记\"式城市共居",
+              "待向运营方核验"
+            ],
+            [
+              "宜兴国际数字游民社区",
+              "江苏宜兴",
+              "国际化产业社区线索(2025)",
+              "待向运营方核验"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "四川"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "基地名称",
+              "📍 城市/省份",
+              "旧版描述（待核）",
+              "当前状态"
+            ],
+            [
+              "天星村",
+              "四川成都(温江)",
+              "\"川西林盘\"新乡村主义",
+              "待向运营方核验"
+            ],
+            [
+              "榜样青年 CSA",
+              "四川成都(温江万春)",
+              "CSA 农业社区",
+              "待向运营方核验"
+            ],
+            [
+              "DNβ",
+              "四川资阳",
+              "国际数字游民社区/孵化",
+              "待向运营方核验"
+            ],
+            [
+              "乡建CC·共创集社",
+              "四川雅安(荥经)",
+              "距成都2小时，古城村",
+              "待向运营方核验"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "其他地区"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "基地名称",
+              "📍 城市/省份",
+              "旧版描述（待核）",
+              "当前状态"
+            ],
+            [
+              "DN 黄山",
+              "安徽黄山(黟县)",
+              "产业主题数字游民社区线索",
+              "待向运营方核验"
+            ],
+            [
+              "秦托邦",
+              "陕西秦岭(终南山)",
+              "村庄办公住宿，隐居体验",
+              "待向运营方核验"
+            ],
+            [
+              "筏喻生态村 FCL",
+              "黑龙江小兴安岭",
+              "生态乌托邦",
+              "待向运营方核验"
+            ],
+            [
+              "DTN 屏南稻田数游公社",
+              "福建屏南",
+              "稻田边共居",
+              "待向运营方核验"
+            ],
+            [
+              "Free Studio 龙楼",
+              "海南文昌",
+              "海南旅居社区线索",
+              "待向运营方核验"
+            ],
+            [
+              "Nomad House 文昌",
+              "海南文昌",
+              "基础设施完善，房租友好",
+              "待向运营方核验"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "补充或预订前，向运营方确认地址、短住条件与工位权限。政策补贴另查当地政府原文，不能把项目宣传当作申请资格。"
+        }
+      ]
+    },
+    {
+      "id": "article-31",
+      "title": "马来西亚免签30天，为什么不能直接订30晚？",
+      "category": "签证与停留",
+      "summary": "中国普通护照赴马短期免签的30天，从到达日开始计算，不能照着酒店的30晚套餐排离境。先核停留记录、既往入境和访问目的，再确定住房与机票，尤其别把中国境内的次日起算方法套到马来西亚。",
+      "relatedStayCheck": true,
+      "sources": [
+        {
+          "title": "马来西亚移民局：中马互免签证问答",
+          "url": "https://www.imi.gov.my/wp-content/uploads/2022/01/21OKT_FAQs-MYS-CHINA_LULUS.pdf",
+          "scope": "中国普通及公务普通护照，短期访问、30日与90/180日限制",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "中国驻马使馆：中马互免签证问答",
+          "url": "https://my.china-embassy.gov.cn/fwzc/lsyw/lszj/fhqz2024/cjwdvisa/202508/t20250801_11681383.htm",
+          "scope": "协定适用护照及目的；在华计日说明",
+          "checkedOn": "2026-10-22"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "看到槟城“一个月”的房价，直接选11月1日入住、12月1日退房，是很自然的操作。可酒店卖的是夜晚，移民部门核的是入出境日期；飞机如果在午夜前落地，到店时已经是第二天，两张凭证还会显示不同日期。本文适合持中国普通护照、打算赴马短期访问的人。房费能覆盖多少晚，与获准停留多少天，需要先分开确认；若计划在当地持续工作，还要另核对应许可。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "先认清30日是哪一种期限"
+        },
+        {
+          "type": "paragraph",
+          "text": "马来西亚移民局的中马互免问答适用于有效期至少六个月的中国普通护照及公务普通护照。它列出短期访问目的，包括旅游、探亲访友及商务等，每次不超过30日、每180日累计不超过90日。就业、学习及需要事先批准的活动，要走相应手续。这里的商务访问不能自动扩成“可以住着给任何公司上班”。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同一份文件说停留从到达日开始，且不能按一般安排延长。网上常见“从入境次日算”的说法，可能引自中国驻马使馆对在华免签的解释。方向不同，规则不能直接互换。给酒店下单前，应使用马方入境记录与官方确认的最后日期。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "30晚的账，至少跨过31个日期"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设11月1日入住，连续住30晚，退房是12月1日。即使11月1日就是到达日，这笔订单也涉及31个自然日期；它不是“30天免签”的安全同义词。若航班10月31日深夜已抵达，住宿虽从11月1日开始，停留计算还可能更早。这个例子只说明订单与入境不一样，不替你判定最终离境期限。"
+        },
+        {
+          "type": "paragraph",
+          "text": "马方问答第4题对第30日零时的英文措辞还存在理解空间。不要把一个含糊的截止时刻补写成确定答案。先看自己获准的停留记录，有疑问向马移民部门核实；预订则留出转场余量，不用最后几小时去赌航班准点。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "“月租价”可以谈，停留额度不能靠谈"
+        },
+        {
+          "type": "paragraph",
+          "text": "向房东可以这样问：“我按已获准日期在11月27日退房，能否按整月套餐计费？是否需要实际住满30晚？提前离开押金怎样退？”这是假设对话，目的是区分按月付费与必须住满。支付一个月租金，并不要求你把每一晚都用完，也不会替你取得延长停留的权利。"
+        },
+        {
+          "type": "paragraph",
+          "text": "拿到确认后，把入住房号、入住退房日期、总房费、清洁费和押金列在同一张单上。若房东只肯卖不可退整月，计算浪费几晚的费用，再与更灵活的短住比较；不要反过来迁就便宜月租，挪动已经确认的合法离境安排。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "再检查之前来过几次"
+        },
+        {
+          "type": "paragraph",
+          "text": "每次少于30日，也不能跳过每180日累计不超过90日这一层。准备一份既往出入境表，保留实际日期与所用身份；不能只看本次酒店订单。移民局问答还说明，入境次数由口岸获授权人员结合情况判断，符合天数不是保证放行。"
+        },
+        {
+          "type": "paragraph",
+          "text": "如果你今年已经多次赴马，先让官方按记录确认剩余停留，再决定本次最长能住多久。不要把“刚出境一次”理解成清空所有旧记录；也不要用一次旅行博主的经历预测自己的入境结果。住宿和返程证明应真实对应本次目的与安排。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "按这个顺序锁定订单"
+        },
+        {
+          "type": "paragraph",
+          "text": "先确定入境目的与适用身份，再核护照、既往记录和获准停留日期，然后选可调整的航班与住宿。将退房日、到机场的交通日和离境日分别写下：凌晨起飞的飞机，可能要前一天就离开房间；先退房后临时改机票，也可能多出住宿费。"
+        },
+        {
+          "type": "paragraph",
+          "text": "为预算预留一个不会挤占最后期限的转场方案。把最新官方问答、酒店书面确认与机票离线保存，在入境后再次检查记录。若发现日期少于预期，先改住宿与行程，不能以已经付房费为理由继续停留。钱的损失可以计算，证件期限应先弄清。"
+        }
+      ]
+    },
+    {
+      "id": "article-32",
+      "title": "泰国DTV：远程工作者申请前要弄清的几件事",
+      "category": "签证与停留",
+      "summary": "DTV面向远程工作等特定类别，但不能把五年有效期读成连续住五年。先按所在地确定受理使领馆，再核材料、每次停留和延期条件。伦敦页的居留、资金与无犯罪证明要求，只能用于理解当地受理范围。",
+      "relatedStayCheck": true,
+      "sources": [
+        {
+          "title": "泰国政府：DTV类别与基础材料",
+          "url": "https://www.thailand.go.th/public/index.php/useful-information-detail/3---destination-thailand-visa-dtv",
+          "scope": "DTV工作度假类别、50万泰铢资金材料、以受理馆要求为准",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "泰国驻伦敦使馆：DTV",
+          "url": "https://london.thaiembassy.org/en/page/destination-thailand-visa",
+          "scope": "5年多次、每次180日；伦敦受理材料",
+          "checkedOn": "2026-10-22"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "一份跨国远程岗位合同，加上一笔存款，足不足以开始申请泰国DTV？这两个文件提供了线索，却还没有回答谁受理、你以哪一类申请、材料需要怎样证明的问题。本文写给正在比较清迈长住方案的中国普通护照持有人，重点是把申请前的工作顺序排清楚。先区分全国项目框架与具体受理馆的清单，再看日期和住房。材料准备得齐，不代表必然获批，也不能替代入境时的审查。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "先选类别，不是先买一份材料包"
+        },
+        {
+          "type": "paragraph",
+          "text": "泰国政府把DTV分为远程工作等工作度假、泰国软实力相关活动，以及符合条件的配偶与子女类别。工作度假条目列有职业合同、雇佣证明或能说明相应职业身份的作品材料。选择应与真实活动相符，不能因为某种证明更容易取得，就把实际工作包装成另一种目的。"
+        },
+        {
+          "type": "paragraph",
+          "text": "政府基础页还列出不少于50万泰铢的资金证明，并要求申请人查看对应使领馆的具体材料。它给的是准备方向，不是所有地区完全相同的上传清单。收入、余额与职业关系是不同的证据，不能用一张余额截图代替整个职业说明。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "伦敦清单为什么不能照抄"
+        },
+        {
+          "type": "paragraph",
+          "text": "本轮读到泰国驻伦敦使馆2026年9月8日更新的页面。它要求英国、爱尔兰或英国海外领土的永久居留证明，还列有本地无犯罪证明等材料。页面中的英镑金额、当地证明名称和收费，不能外推成中国大陆申请人的标准。持中国护照也不等于可以随意选择这家使馆。"
+        },
+        {
+          "type": "paragraph",
+          "text": "正确步骤是先确定本人实际居住地点及其受理馆，再从该馆官网进入电子签证渠道。若受理资格、居住证明或材料语言没有说清，应向对应机构询问。使用第三国页面作对照，可以帮助发现问题，但不能将对照页当作自己的申请依据。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "把五年与180日分别写进日历"
+        },
+        {
+          "type": "paragraph",
+          "text": "伦敦官方页说明DTV为五年有效、多次入境，每次停留180日；延长停留通过泰国移民局办理，一次不超过180日。五年指签证可使用的窗口，不是批准一次后五年都不用离境。延期也需要申请，不能在第一次订房时当成已经获准。"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设你想2026年11月赴清迈住三个月，先根据获签文件安排本次入境和离境；将可能的延长标为待确认，而不是提前支付不可退的半年房租。这个示例没有计算你的个人截止日，因为签发条件、实际入境日期和移民记录才是后续核对基础。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "给雇主或客户的说明写实一点"
+        },
+        {
+          "type": "paragraph",
+          "text": "可以先做一页事实表：公司在哪注册，与你是什么关系，工作内容是什么，合同何时生效，收入通过什么渠道支付，计划在哪段时间在泰国远程工作。再把工资、合同、作品或交付材料与这张表对应。自由职业者不要为了好看把多个客户写成一个雇主，雇员也不要删掉合同里的工作地点限制。"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设合同只写“可居家办公”，没有跨国授权，就先向公司确认能否在泰国履职；不能把中文里的远程二字自行解释成全球通用。文件之间日期或姓名拼写不一致，应解释并修正，不能临时拼出一段与实际不符的经历。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "获签之前与之后分别做什么"
+        },
+        {
+          "type": "paragraph",
+          "text": "申请前核对本地清单、翻译要求、资金材料时间范围和提交渠道。住房先保留可调整选项，避免把预计审核天数当作承诺。提交后若要求补件，按受理馆原文处理，不把网友另一地区的成功经验用作反驳。本文不提供保证获批的模板，也没有替你完成资格判断。"
+        },
+        {
+          "type": "paragraph",
+          "text": "获签后核对姓名、护照号、签证类别、有效日期与入境次数；入境时再确认获准停留记录。若涉及当地客户、现场服务或不同工作活动，应另查相应规定。税务、公司合规与保险也各有条件，不能因为DTV名称里含远程工作，就把其他安排一并视为完成。"
+        }
+      ]
+    },
+    {
+      "id": "article-33",
+      "title": "马来西亚DE Rantau，雇员和自由职业者怎样准备材料？",
+      "category": "签证与停留",
+      "summary": "DE Rantau新申请11月暂停、计划12月1日恢复；科技类届时年收入门槛升至36,000美元。雇员与自由职业者材料保留原核读日，续签条件与旧清单分别看。",
+      "relatedStayCheck": true,
+      "sources": [
+        {
+          "title": "MDEC Digital Nomad Pass官方入口",
+          "url": "https://www.mdec.my/md-programmes/digital-nomad-pass",
+          "scope": "现行报名与FAQ入口",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "MDEC Remote Worker强制材料表",
+          "url": "https://www.mdec.my/static/pdf/derantau/251105%20Mandatory%20Documents%20for%20Remote%20Worker%20Final%20v1.pdf",
+          "scope": "雇员定义、合同与近3月工资/入账及其他材料",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "MDEC Freelancer强制材料表",
+          "url": "https://www.mdec.my/static/pdf/derantau/251105%20Mandatory%20Documents%20for%20Freelancer%20Final%20V1%20.pdf",
+          "scope": "自由职业者客户合同、近3月发票/收款/流水、可选作品及共同材料",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "MDEC DE Rantau FAQ v10",
+          "url": "https://www.mdec.my/api/media/file/DE-Rantau_Pass_FAQ_v10.pdf",
+          "scope": "当前材料与申请条件待核",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "马来西亚移民局：中马互免签证问答",
+          "url": "https://www.imi.gov.my/wp-content/uploads/2022/01/21OKT_FAQs-MYS-CHINA_LULUS.pdf",
+          "scope": "中国普通及公务普通护照，短期访问、30日与90/180日限制",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "MDEC：11月暂停新申请与12月增强框架",
+          "url": "https://www.mdec.my/expats-announcements/enhanced-de-rantau-nomad-pass-framework-and-temporary-closure-of-new-application-submissions",
+          "scope": "2026-10-29公告正文；新申请暂停与首次续签分开",
+          "checkedOn": "2026-11-14"
+        },
+        {
+          "title": "MDEC：增强框架FAQ",
+          "url": "https://www.mdec.my/api/media/file/Enhanced-DERantau-Pass%20Framework-FAQ-v1_%20NM.pdf",
+          "scope": "PDF正文Q1–27；另核第1、3、5页渲染",
+          "checkedOn": "2026-11-14"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "准备去槟城或吉隆坡长期远程工作，先看申请窗口。MDEC公告：DE Rantau新申请在2026年11月1–30日暂停，计划12月1日恢复；科技类届时新申请和续签年收入门槛升至36,000美元，非科技类仍60,000美元。下文雇员与自由职业者材料来自10月22日已读文件，本次没有重新核读，12月提交前须再与平台清单核对。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "11月先看申请窗口，12月核新条件"
+        },
+        {
+          "type": "paragraph",
+          "text": "MDEC于10月29日公告，新申请在11月1–30日暂停，计划12月1日恢复。增强框架FAQ说明，12月1日起提交的科技类新申请和续签，年收入门槛由24,000美元升至36,000美元，非科技类仍60,000美元。符合条件的持有人经逐次审批，最多可合计停留4年；续签不自动获批，也不提供永居通道。"
+        },
+        {
+          "type": "paragraph",
+          "text": "11月仍受理的首次续签限初次12个月准证于2027年1月31日或之前到期者，并须按规定时段提交完整材料。第二、三次续签从12月1日起开放。已有准证保留原批准条件至到期，续签按提交时规则审查。以下材料表保留10月22日核读范围，不能当成本次重新确认的12月完整清单。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "雇员先把三种关系说明白"
+        },
+        {
+          "type": "paragraph",
+          "text": "MDEC雇员表的定义是受雇于未在马来西亚注册的境外公司，工作不绑定实体办公室，安排允许灵活远程履职。合同须说明远程安排、职位职责、期限、薪酬及雇主资料；表中将申请时已开始雇佣至少三个月列为条件，同时用建议措辞说明合同最好从申请日起仍有效至少六个月，不能把“最好”改成硬性要求。"
+        },
+        {
+          "type": "paragraph",
+          "text": "表中还要求最近三个月工资单与能对应入账的银行流水，并列护照全部页面、至少十四个月有效期及六页空白页等。雇主确认信属于可选但强烈建议，不是保证批准的特殊文件。假设你刚入职两周，即使有余额和合同，也不能跳过已开始履职三个月这一项；应先核是否符合当前规则再安排付款。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "自由职业者整理的是交付链"
+        },
+        {
+          "type": "paragraph",
+          "text": "10月22日已读的MDEC自由职业者表列出签署的客户合同或自由职业协议，客户可在境外或马来西亚，需明确服务范围、期限与付款条件。与雇员的工资单不同，自由职业者要提供近三个月开出的发票、实际收款证明及近三个月银行流水。表中还提示雇佣或服务合同在提交前至少已开始三个月，不能只拿尚未履行的新合同代替记录。"
+        },
+        {
+          "type": "paragraph",
+          "text": "作品集、网站或客户评价属可选但建议；数字营销岗位的营销报告或作品则有强制要求。假设设计师有两个客户，一位按月付、一位项目结算，就分别对应合同、发票与入账，不把所有流水写成固定工资。客户所在地这一条只是材料说明，不是对全部当地业务或其他许可的保证，具体活动仍须核范围。"
+        },
+        {
+          "type": "paragraph",
+          "text": "12月起适用的增强框架FAQ在续签说明中要求持续为境外客户或雇主远程工作，并称同一时间最多3个境外客户或雇主。旧材料表写过的境内客户条件不能直接外推到新续签；具体活动须按申请时规则确认。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "共同材料也需要分开核对"
+        },
+        {
+          "type": "paragraph",
+          "text": "两表共同列护照全本、至少十四个月有效期与六页空白页、履历、良民证明、个人保证书、最高学历、医疗保险与LHDN税务登记回执等。雇员另列收入或报税材料。保险需在马有效并覆盖适用家属，原文允许在获批后、贴签前提交，至少三个月有效期；具体时点按完整清单和平台确认，不把所有文件都改成同一天提交。"
+        },
+        {
+          "type": "paragraph",
+          "text": "两表都要求英文或认证英文翻译、文件清楚可读、姓名与收入一致。把每项标为已有原件、需公司或客户确认、需官方解释。没有的材料不伪造；合同、银行入账和翻译日期不同应解释修正。家属与适用地区还要单独核对，主申请人材料齐全不能替全家完成全部条件。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "提交前把待核变成明确答复"
+        },
+        {
+          "type": "paragraph",
+          "text": "提交前回MDEC官方入口核对恢复状态、申请类型、收入门槛和所需材料。申请日期跨到12月1日，科技类收入标准也会改变；不能用旧聚合表中的24,000美元给自己确认达标。处理时间和最终批准仍需按平台与实际审批判断。"
+        },
+        {
+          "type": "paragraph",
+          "text": "本轮未重读两份旧材料表，也未据增强框架推定沙巴或砂拉越的地域规则改变。准备合同、发票和银行记录时保留真实雇佣或业务关系，疑问先向官方核实，再付不可退费用。"
+        }
+      ]
+    },
+    {
+      "id": "article-34",
+      "title": "签证有效期和停留期，一张签证上为什么有两个日期？",
+      "category": "签证与停留",
+      "summary": "签证有效期决定何时可以使用签证，获准停留决定这次什么时候离境。次数、护照有效期和居留手续又是其他条件。用泰国DTV与马来西亚免签作对照，先看字段与本次入境记录，再订连续住宿。",
+      "relatedStayCheck": true,
+      "sources": [
+        {
+          "title": "泰国驻伦敦使馆：DTV",
+          "url": "https://london.thaiembassy.org/en/page/destination-thailand-visa",
+          "scope": "5年多次、每次180日；伦敦受理材料",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "马来西亚移民局：中马互免签证问答",
+          "url": "https://www.imi.gov.my/wp-content/uploads/2022/01/21OKT_FAQs-MYS-CHINA_LULUS.pdf",
+          "scope": "中国普通及公务普通护照，短期访问、30日与90/180日限制",
+          "checkedOn": "2026-10-22"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "签证上写着五年，为什么入境后还要看180日？免签没有贴纸，又为什么仍有最后停留日期？准备长期旅居时，这两个疑问经常出现在同一张机票订单里。本文帮助持中国普通护照的读者区分文件上不同日期的用途，适合第一次看电子签证或打算连续换城市的人。本文教你把签证、准证和本次实际停留记录分开放进日历，不能代你判断某一天一定可以入境。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "先找“何时可以使用”"
+        },
+        {
+          "type": "paragraph",
+          "text": "有效期通常说明这份签证可在什么窗口内使用，具体是入境截止还是其他含义，要看签发机关的字段解释。不能只读到一个靠后的日期，就把房子订到那天。即使签证仍有效，护照、入境次数与访问目的也可能影响能否使用；不同国家文件的英文标签未必完全一致。"
+        },
+        {
+          "type": "paragraph",
+          "text": "以泰国驻伦敦使馆的DTV说明为例，页面写五年、多次入境，又单列每次180日。这恰好说明两层时间并存。伦敦页面可以用于理解这一区别，但其受理居住资格、资金材料与费用不能直接拿来替代中国大陆受理馆要求。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "再找“这次可以停多久”"
+        },
+        {
+          "type": "paragraph",
+          "text": "每次停留不是简单复制签证有效期。入境后应检查护照章、电子记录或获发准证中的实际信息。若看不懂或与预期不一致，应向目的地移民部门核实。不要先在手机里加180日，之后才发现自己所持类别、延期条件或记录与示例不同。"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设一张文件在2026年10月签发，允许多次使用；你计划2026年11月16日入境。应在行程表上分别记录签证有效日期、本次实际入境日和本次获准离境期限，不以“还有几年才过期”替代最后一栏。这个假设没有替任何人的文件计算最终日期。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "没有签证贴纸，也有停留上限"
+        },
+        {
+          "type": "paragraph",
+          "text": "马来西亚中马互免问答适用于特定中国护照与短期访问目的，仍规定每次与累计停留上限。免签省去的是事先申请某类签证的步骤，不是省去入境审查和期限。房东说“可以月租”，只能说明他愿意怎样卖房间，不能说明你获准住多久。"
+        },
+        {
+          "type": "paragraph",
+          "text": "住宿表中的晚数、航空公司的当地起飞日与移民记录都应按当地时间核对。午夜前落地、第二天入住、凌晨离境，会让三张凭证显示不同日期。将它们放在同一张时间线上，往往比反复搜索“一个月到底几天”更能发现问题。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "延期与再次入境是另外的动作"
+        },
+        {
+          "type": "paragraph",
+          "text": "泰国DTV页面提到向移民局申请延长停留，这不是自动发生的。应把“原有期限”“已提交申请”“已获批准的新期限”分开记录。申请已递交不等于必然延长；在没有相应确认时，不把期望结果写入不可退的租约。再次入境也必须符合当时签证与入境条件。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同样，某次出境不会让所有制度的累计记录都归零。存在90/180日等限制时，要核其适用身份与官方计算方式，不能只留一个最新入境章。用旅游免签、工作准证或其他设施入境的记录，也应分别保留，以便官方按真实身份判断。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "一张表核完再付款"
+        },
+        {
+          "type": "paragraph",
+          "text": "把证件名称、签发机关、护照号码、有效期、入境次数、本次实际入境日期和停留期限列好。对照电子签证时先查姓名与号码，再查日期；号码错了，即使有效期看起来很长，也不能自行认定文件能用。存一份离线副本，原件与记录保留在安全位置。"
+        },
+        {
+          "type": "paragraph",
+          "text": "最后才填航班、退房和续住安排。跨城旅行不等于出境，换一家酒店也不改变移民期限。若租期长于获准时间，先谈缩短或退订；若入境时给的期限比预期短，立即处理行程，不等到最后一个周末才联系机构。所有日期变更都应同步到住宿与工作安排。"
+        }
+      ]
+    },
+    {
+      "id": "article-35",
+      "title": "拿旅游签证远程办公，官方规则去哪里查？",
+      "category": "签证与停留",
+      "summary": "旅游签证、免签与远程工作许可不能混为一谈。查询时先写清自己的护照、所在地区、雇主和实际工作，再分别读移民机关、受理使领馆与税务机关原文。用马来西亚和泰国说明查找顺序，遇到官方资料缺失就保留待核。",
+      "relatedStayCheck": true,
+      "sources": [
+        {
+          "title": "马来西亚移民局：中马互免签证问答",
+          "url": "https://www.imi.gov.my/wp-content/uploads/2022/01/21OKT_FAQs-MYS-CHINA_LULUS.pdf",
+          "scope": "中国普通及公务普通护照，短期访问、30日与90/180日限制",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "泰国政府：DTV类别与基础材料",
+          "url": "https://www.thailand.go.th/public/index.php/useful-information-detail/3---destination-thailand-visa-dtv",
+          "scope": "DTV工作度假类别、50万泰铢资金材料、以受理馆要求为准",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "马来西亚税务局：2026年第2号公共裁定",
+          "url": "https://www.hasil.gov.my/wp-content/uploads/pr-2-2026-tax-treatment-of-foreign-nationals-exercising-employment-in-malaysia.pdf",
+          "scope": "在马履职的外国国民雇佣所得、来源与协定等核查框架",
+          "checkedOn": "2026-10-22"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "“工资不在当地发，拿旅游签就能办公吧？”这句话遗漏了活动发生在哪里，以及目的地怎样定义和许可工作。对打算边住边上班的人来说，只查能否入境还不够。本文以中国普通护照为起点，给出一条可以自己重复的核查路线。它适合尚未付款订长租、愿意把实际安排说明白的读者：先查官方原文，再问具体情形，不把朋友的一次入境经历变成普遍许可。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "先把自己的情况写成五句话"
+        },
+        {
+          "type": "paragraph",
+          "text": "先写护照种类、目前合法居住地点、拟去的国家与日期、与你签约及付薪的主体，以及到当地实际做什么。最后一项要具体到日常：在线交付设计、主持客户培训、到场安装设备，不能全部压缩成“远程”。这些信息决定需要查看哪个受理地区、哪些活动规定，也方便官方或专业人士给出针对性回答。"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设某雇员11月去吉隆坡四周，每天给中国雇主处理客户资料。事实表应写每日履职、数据类别和工作地点，不能只写“旅游四周”。如果一部分时间确实休假，也分清休假日和工作日；不能凭一张往返机票把整段活动都归为旅行。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "入境规则从移民机关开始"
+        },
+        {
+          "type": "paragraph",
+          "text": "目的地移民局负责的入口应优先于签证代理和讨论帖。确认页面是目的地政府官方域名后，查看适用护照、允许目的、停留限制、文件版本与更新时间。使领馆页面则帮助你确认自己所在领区的受理条件。中国领事服务信息有助于发现护照差异，但不能替代目的地对具体工作的定义。"
+        },
+        {
+          "type": "paragraph",
+          "text": "例如马来西亚移民局的中马免签问答，明确短期访问范围和需事先申请的活动。它不是一份笼统的全球远程办公许可。若某页面只讲入境天数，没有谈你的工作方式，正确记录是“工作活动尚待核”，而不是把没有提到理解成已经允许。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "查有针对性的通道，再读细则"
+        },
+        {
+          "type": "paragraph",
+          "text": "泰国政府的DTV基础说明把远程工作等列入相应工作度假类别，并要求以有关使领馆材料为准。这个入口比一句“旅游也能上网”更接近真实问题。之后还要查受理资格、工作范围和获批条件，不能仅凭类别名称认定所有客户、所有活动都涵盖在内。"
+        },
+        {
+          "type": "paragraph",
+          "text": "搜索时把活动与机关一起写，如“目的地移民局 remote worker”“目的地使馆 workcation”，再回到原文。若页面打不开，保留链接和错误，换官方目录寻找现行版本；第三方文章可以告诉你还有什么问题，却不能替你补完没读到的关键规定。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "税务要开另一条查询线"
+        },
+        {
+          "type": "paragraph",
+          "text": "马来西亚税务局2026年第2号公共裁定讨论外国国民在马履职的雇佣所得，并把履职地、所得来源及相关协定问题单独说明。这提醒读者：签证名称、工资汇入的账户所在地，并不足以直接得出个人税务结果。本文不据此判断你需不需要缴税，也不把某个天数当作通用安全线。"
+        },
+        {
+          "type": "paragraph",
+          "text": "带着出入境记录、雇佣或客户合同、实际履职地点与支付记录，再向两地税务机关或熟悉相关规则的人核实。若情况涉及自由职业、经营或不同收入类别，不把雇佣所得文件硬套过去。把要确认的问题写清，比转发一句“境外收入免税”更能减少误会。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "询问时给事实，不只问能不能"
+        },
+        {
+          "type": "paragraph",
+          "text": "一封有效的询问可以是：“持中国普通护照，居住在某地，计划在某国停留某段日期，为境外公司在线完成某项服务，是否需特定准证？应查哪份现行规定？”这是问题示例，不代表我们已替你发出或取得答复。保留官方回复日期与适用条件，不删掉限制转述给别人。"
+        },
+        {
+          "type": "paragraph",
+          "text": "如果答案仍不明确，先保持住宿和行程可调整，不用无法核实的假设支撑半年安排。把查明的、待确认的和与你无关的规则分开。到出发前再复核一次页面版本；政策变化、换雇主、增加当地客户，都可能让原来的核查不再覆盖新的计划。"
+        }
+      ]
+    },
+    {
+      "id": "article-36",
+      "title": "公司同意远程办公，就能去国外上班了吗？",
+      "category": "签证与停留",
+      "summary": "公司允许远程，可能只覆盖国内居家，并不自动涵盖跨国履职。出发前把具体国家、日期、工作内容、客户数据与保险分别确认，再核当地许可及税务。一封经理同意的消息，是内部安排的一部分，不能替代境外规则。",
+      "relatedStayCheck": true,
+      "sources": [
+        {
+          "title": "马来西亚移民局：中马互免签证问答",
+          "url": "https://www.imi.gov.my/wp-content/uploads/2022/01/21OKT_FAQs-MYS-CHINA_LULUS.pdf",
+          "scope": "中国普通及公务普通护照，短期访问、30日与90/180日限制",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "马来西亚税务局：2026年第2号公共裁定",
+          "url": "https://www.hasil.gov.my/wp-content/uploads/pr-2-2026-tax-treatment-of-foreign-nationals-exercising-employment-in-malaysia.pdf",
+          "scope": "在马履职的外国国民雇佣所得、来源与协定等核查框架",
+          "checkedOn": "2026-10-22"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "经理在聊天里回了一句“可以远程”，机票是不是就能买了？先看原问题是“周五在家上班”，还是“未来一个月在境外履职”。这两个请求需要确认的范围差很多。本文适合受雇于公司的中国普通护照持有人，尤其是仍使用公司设备、访问客户资料、需要固定开会的人。这里不判断任何雇佣合同的法律效力，而是把出发前要补齐的信息拆开，让内部同意与目的地要求各自落到具体事实。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "让同意覆盖具体地点和日期"
+        },
+        {
+          "type": "paragraph",
+          "text": "先把申请写得能被明确批准：目的地国家、起止日期、是否途经其他地点、正常工作时段，以及期间有哪些休假。只有“可以居家”的制度，未必允许跨国履职。应由公司按现有流程确认谁有权批准，不把直属经理的口头认可扩大成公司对所有税务与数据问题的承诺。"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设你想2026年11月16日至12月13日在槟城，按北京时间工作。可以提交一份四周安排，请公司确认境外履职、每日在线时段与应急返回方式。不要只告诉同事“人在外面”，也不要把当地时区隐藏起来，等安全系统提示异常登录后才补说明。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "目的地许可独立核对"
+        },
+        {
+          "type": "paragraph",
+          "text": "公司可以决定是否同意工作安排，却不能代表另一国批准入境或工作。马来西亚移民局中马互免问答区分短期访问与就业等需事先批准的活动。持中国普通护照能按某种目的免签，并不意味着内部批准后所有工作方式都符合当地制度。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把自己的合同关系与实际活动带到目的地官方规则中查。若要申请专门远程工作项目，应核现行职业、材料与地区范围；如果看不到完整规定，就标待核。不能因计划只有四周便默认无须确认，也不能把旅游行程与工作内容拆成两份不一致的解释。向不同机构提供的事实应保持真实一致。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "工资在哪发，不是税务的全部"
+        },
+        {
+          "type": "paragraph",
+          "text": "境外履职可能需要公司的人事、财务或法务一起判断。马来西亚税务局2026年第2号公共裁定讨论在马履职的外国雇员，说明雇佣所得需要看实际活动等因素。本文只用它说明应当单独核税务，不能据此给你算免税天数、确定税务居民或断言公司一定产生某项义务。"
+        },
+        {
+          "type": "paragraph",
+          "text": "准备历年相关停留记录、合同、实际工作日与薪酬支付情况，交给能处理双方制度的人确认。若公司政策只允许特定国家或限定时长，按政策执行；不要把网络上一个“183天”的数字当作对公司的法律意见。短期、外币工资和境外账户都不能替代完整核查。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "把客户资料和设备也带进讨论"
+        },
+        {
+          "type": "paragraph",
+          "text": "列出工作会用到的数据和服务：客户身份信息、财务资料、代码仓库、公司通信、带地区限制的软件。由公司确认是否允许从拟定地点访问，以及是否需要使用受管设备、既有安全通道或更严格的存储方式。网络不通时应联系公司处理，不能为了开会临时关闭安全控制或把文件转存私人网盘。"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设客户合同限制资料访问地区，即使你用同一台电脑、同一个账户，也不能推定更换物理地点毫无影响。此处不声称存在某项普遍禁令，而是提醒你把真实约束找出来。对不能携带的设备、不能跨境的数据，提前安排替代工作或调整行程。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "把应急方案写进四周计划"
+        },
+        {
+          "type": "paragraph",
+          "text": "确认保险是否覆盖境外正常工作期间的相关情况、公司设备损坏由谁处理、紧急事件如何联系，以及若网络中断能怎样请假或返回。保险产品名称相似，承保活动和地区也可能不同，不能用“买了旅行险”一句话替代核对条款。没有确认的部分，保持待办状态，不勾成已完成。"
+        },
+        {
+          "type": "paragraph",
+          "text": "最后用一张表记录公司审批、目的地许可、税务核查、数据与设备、会议时段及返程方案。给每项放明确联系人或文件，不必写成一份冗长宣言。出发日期、国家或工作内容改变后重新确认受影响的部分，保留书面结果；这会比下飞机后才补手续更容易安排工作。"
+        }
+      ]
+    },
+    {
+      "id": "article-37",
+      "title": "免签快到期了，出境再回来能重新算天数吗？",
+      "category": "签证与停留",
+      "summary": "离境一次不代表此前的停留记录消失，也不保证下一次免签入境获准。以中国普通护照赴马短访为例，既要看每次30日，也要核每180日累计限制和真实目的。行程需要官方按具体记录确认，不用短途往返设计保证续住。",
+      "relatedStayCheck": true,
+      "sources": [
+        {
+          "title": "马来西亚移民局：中马互免签证问答",
+          "url": "https://www.imi.gov.my/wp-content/uploads/2022/01/21OKT_FAQs-MYS-CHINA_LULUS.pdf",
+          "scope": "中国普通及公务普通护照，短期访问、30日与90/180日限制",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "中国驻马使馆：中马互免签证问答",
+          "url": "https://my.china-embassy.gov.cn/fwzc/lsyw/lszj/fhqz2024/cjwdvisa/202508/t20250801_11681383.htm",
+          "scope": "协定适用护照及目的；在华计日说明",
+          "checkedOn": "2026-10-22"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "房租还剩半个月，免签期限却快到了，有人建议“出去两天再回来”。这听起来像一次普通周末出游，实际同时涉及旧的累计停留、下一次入境审查，以及你为什么反复返回。本文以中国普通护照赴马来西亚短期访问为例，解释出境与重新获得停留并不是同一件事。它不提供规避审查的路线，也不替任何读者判断下一次会给多少天；要解决的是让已付款的租约与真实允许的行程重新对齐。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "先停下“重新算”的假设"
+        },
+        {
+          "type": "paragraph",
+          "text": "马来西亚移民局中马互免问答同时设置单次不超过30日与每180日累计不超过90日。它还说明入境次数由口岸获授权人员判断，实际剩余天数会影响可获停留。因此，即使每一次都按时离开，也不能仅凭一次往返就认定又有完整30日。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这份问答的180日例子与中国驻马使馆关于在华的计算说明，表述方向并不完全相同。不要自己挑一个更宽松的解释，更不能照搬中国对在华次日起算的方法。应把全部实际记录交给马方确认，既核本次期限，也核是否及何时可以再次使用免签。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "用三次行程理解累计的意义"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设一位旅客已经有两段各28日的短期访问，打算第三次再住30日。算术上前两段共56日，再加30日是86日；这只说明一个累计数字，不能据此承诺他能入境或一定获准30日。三段是否处于适用周期、出入境日如何计、访问目的是否符合，都还需按官方与本人记录确认。"
+        },
+        {
+          "type": "paragraph",
+          "text": "若只是出境后更换城市，旧记录并未因此从证件里消失。安排下一次长住前，先整理每段到达与离开日期、所持身份、已获停留和实际目的。票务软件的“境外两晚”字段不具备移民审批功能，不能让它替代累计停留表。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "房子没住完，先处理合同"
+        },
+        {
+          "type": "paragraph",
+          "text": "先问房东能否提前退房、转为较短套餐，或按真实离境日期结算。假设还剩十晚，每晚的预算成本是150元，未用部分约1500元；这个假设金额可以与改票或退租损失比较，但不能被拿来证明多住一定合理。已付的钱只是处理租约时的信息，不会增加停留额度。"
+        },
+        {
+          "type": "paragraph",
+          "text": "谈判时把确定离境日说清楚，保留书面结果。不要为了保留优惠而虚构病情、工作邀请或下一次行程，也不要假设“房东说没事”就代表移民部门认可。如果合同不能调整，记录损失并按获准期限离开；下一站选择按自己的入境与活动条件重新核查。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "边检关心的是这次真实安排"
+        },
+        {
+          "type": "paragraph",
+          "text": "官方问答提示旅客准备回程或续程机票、住宿与相关访问证明。文件应对应实际目的，不把短期商务、休闲旅游和持续工作混写。连续长时间待在同一地点、仅短暂离境的情况，不能由一篇经验帖替你预测审查结果；同一口岸另一个人曾顺利入境，也不是针对你的许可。"
+        },
+        {
+          "type": "paragraph",
+          "text": "若你的真实需求是持续在当地居住或工作，先查适合这一需求的签证或准证，而不是反复更换旅游叙述。当前项目材料未读到、身份是否适用不清楚时，就保留待核。承认需要另办手续，比照着他人路线购买一串不可退机票更接近问题本身。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "到期前安排一条确定的离境线"
+        },
+        {
+          "type": "paragraph",
+          "text": "把获准最后日期、计划离境日期、退房与机场交通分开写。航班取消或身体原因需要协助时，应在期限届满前联系当地移民部门；马方问答对紧急或不可抗力情形指向具体评估，不能把它理解成每位旅客都有额外宽限。常规免签停留也不能默认延期。"
+        },
+        {
+          "type": "paragraph",
+          "text": "选择日期时留出处理改票的余量，并把工作截止时间提前，避免交付与赶飞机撞在一起。离境后若还想返回，重新核当前规则和自己的完整记录，再订下一段。不要在尚无确定答复时先承诺房东“周一回来续住”；把未获确认的计划当作可变方案，才不会被租约反过来牵着走。"
+        }
+      ]
+    },
+    {
+      "id": "article-38",
+      "title": "住里斯本或马德里，按北京时间上班是什么作息？",
+      "category": "编辑专题",
+      "summary": "2026年11月16日，北京9–18点对应里斯本1–10点、马德里2–11点。到2027年7月15日，两地又分别变成2–11点、3–12点。整班同步与只参加一个晚会差别很大，先排睡觉、买菜与住房，再决定欧洲是否适合这份工作。",
+      "relatedStayCheck": false,
+      "sources": [
+        {
+          "title": "IANA Time Zone Database",
+          "url": "https://www.iana.org/time-zones",
+          "scope": "按城市与日期换算的时区方法",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "欧盟委员会：夏令时安排",
+          "url": "https://transport.ec.europa.eu/transport-themes/summertime_en",
+          "scope": "现行3月与10月最后周日切换规则",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "Google日历：在不同时区使用日历",
+          "url": "https://support.google.com/calendar/answer/37064?hl=en",
+          "scope": "事件指定时区、旅行显示与附加时区",
+          "checkedOn": "2026-10-22"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把里斯本电车或马德里街景设成工作背景，和连续四周在当地按北京上班，是两种安排。若合同要求北京9点到18点一直在线，欧洲白天的城市生活可能恰好是你的补觉时间。本文适合已有明确中国团队工作时段、想比较两城的人。用两个固定日期把完整工作日换算出来，再看只开一场会或允许异步时会怎样变化。时差计算可以做得准确，睡得好不好仍需自己试一段时间。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "11月整班同步，先看凌晨"
+        },
+        {
+          "type": "paragraph",
+          "text": "按2026年11月16日的规则，北京9–18点对应里斯本当日1–10点、马德里当日2–11点。里斯本要从凌晨1点开始，马德里也不是正常早班。北京时间午休若为12–13点，分别落在里斯本4–5点、马德里5–6点，不会自动变成本地午餐。这里用城市时区和固定日期换算，没有把整个葡萄牙或西班牙都当成同一时区。"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设你需提前半小时准备，里斯本起床可能要在0点前后。结束工作后能否连续睡、室友是否已经起床、窗帘能否遮住白天，都比“当地下午很自由”更实际。这是一份示例作息，不说明所有人的睡眠都能适应。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "夏天只差一小时，也会改变安排"
+        },
+        {
+          "type": "paragraph",
+          "text": "2027年7月15日，北京9–18点在里斯本是2–11点，在马德里是3–12点。夏季相对冬季晚一小时开工，但整班仍从凌晨开始，不能据此改称“无时差办公”。如果只看冬季截图订半年房，到了季节切换还需检查每天的闹钟与家人作息。"
+        },
+        {
+          "type": "paragraph",
+          "text": "本文计算使用城市时区Europe/Lisbon、Europe/Madrid与北京Asia/Shanghai。欧盟委员会当前说明仍规定3月与10月最后一个周日切换，取消切换的提案尚不能当作已经实施。远期日期只是按当前规则演算；实际出发前，仍应让设备和日历更新规则后再核一遍。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "只开一场会，结论可能相反"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设你只需参加北京17点的半小时例会，11月在里斯本是9点、马德里10点；7月则是10点、11点。这样的会议容易放在正常白天，其余工作若能异步完成，欧洲安排与整班同步完全不同。但是否能异步，应由团队确认，不是旅居者单方面把在线要求改掉。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把一周所有固定会议列出来，而不是只查一场舒服的例会。还要标注临时客户会、发布值班和需要即时协作的时间。若每周只有一天要凌晨开会，可以单独安排；若每天连续九小时都要求在线，则应按整段工作时段评估，而不是用一场白天会议作代表。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "房间要适应你，不能只看景观"
+        },
+        {
+          "type": "paragraph",
+          "text": "凌晨工作需要能说话又不打扰他人的空间。询问房东夜间安静规定、桌子是否在独立卧室、网络是否共用，以及白天补觉时会不会有清洁或装修。假设合租房的桌子在公共客厅，即使房价低，也可能不适合凌晨连续主持会议；窗外照片无法回答这个问题。"
+        },
+        {
+          "type": "paragraph",
+          "text": "工位也要核你真正开始工作的时段。普通日票、月票、门禁和通话间不一定覆盖凌晨，不能看到“共享办公”就默认全天可进。预算中若原来按房间办公计算，改买月票后须另加费用；必要的隔音和遮光也应成为看房条件，避免到达后连续换住处。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "订一个可试的周期再决定"
+        },
+        {
+          "type": "paragraph",
+          "text": "先做一个完整工作周的模拟：按计划起床和开会，把吃饭、采购、散步、清洁与睡眠排进去。试验只观察你能否维持安排，不保证在目的地同样顺利。真正入住后的首周保持房费可调整，并让公司知道可联系时段；若适应不佳，及早改为异步协作或更合适的时区。"
+        },
+        {
+          "type": "paragraph",
+          "text": "日历可以同时显示北京与目的地时区，会议则保留组织者指定的基准。不要把日历显示改了，就以为会议本身也改变。入境、工作许可和税务应另核，本文没有确认两国的个人资格。先确定这份工作能否在这段时间、这个地点正常完成，再为一个月的城市生活付款。"
+        }
+      ]
+    },
+    {
+      "id": "article-39",
+      "title": "北京早上9点的例会，在清迈、槟城和博卡拉分别几点？",
+      "category": "编辑专题",
+      "summary": "在2026年11月16日，北京9点例会对应清迈8点、槟城9点、博卡拉6点45分。同日18点下班分别是17点、18点、15点45分。把提前准备、工位开门与通话空间也算进去，不能只按整点时差选择城市。",
+      "relatedStayCheck": false,
+      "sources": [
+        {
+          "title": "IANA Time Zone Database",
+          "url": "https://www.iana.org/time-zones",
+          "scope": "按城市与日期换算的时区方法",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "Google日历：在不同时区使用日历",
+          "url": "https://support.google.com/calendar/answer/37064?hl=en",
+          "scope": "事件指定时区、旅行显示与附加时区",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "RealSpace官方营业与价目",
+          "url": "https://realspacecm.com/",
+          "scope": "RealSpace清迈常规日票300泰铢、共享热桌月票4000泰铢、每日9点至午夜营业",
+          "checkedOn": "2026-10-22"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "北京9点开会，对槟城可能只是正常早晨，对博卡拉则要在天刚亮的时段就把电脑和网络准备好。差几个小时很好查，真正容易漏掉的是那45分钟，以及办公室还没开门。本文适合每天有固定早会、想在亚洲换一座城市的人。我们用2026年11月16日与2027年7月15日两个日期换算，再安排一个假设工作日。它不提供任何房间网络实测，也不因时区接近便认定当地工作许可已经解决。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "三个城市，早会分别几点"
+        },
+        {
+          "type": "paragraph",
+          "text": "固定在北京9点的会议，在2026年11月16日清迈为8点，槟城为9点，博卡拉为6点45分。北京时间18点下班，对应清迈17点、槟城18点、博卡拉15点45分。2027年7月15日这组结果相同。这是指定日期下的计算，不把永远不变当作政策承诺。"
+        },
+        {
+          "type": "paragraph",
+          "text": "清迈采用Asia/Bangkok，槟城采用Asia/Kuala_Lumpur，博卡拉采用Asia/Kathmandu，北京采用Asia/Shanghai。尼泊尔与北京不是整数小时差；如果把6点45分粗略记成7点，早会可能已经开始一刻钟。会议邀请与闹钟应写出完整分钟，不用口头“差两小时左右”排关键事项。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "早会前还要留准备时间"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设你要提前30分钟吃点东西、检查音频并打开资料，清迈开始准备是7点30分，槟城8点30分，博卡拉6点15分。下班较早并不能抵消一整个月早起的影响。你还要确认早餐能否自己做、热水和照明是否可用，以及早晨讲话会不会影响同住的人。"
+        },
+        {
+          "type": "paragraph",
+          "text": "如果第一场会必须开摄像头，房间的光线、镜头背景和通话回声也需检查。没有必要为一场会立即换高档房，可以先做实际通话；但如果只能在床上坐着、室友还在睡，低价房间省下的钱就可能换来每天的摩擦。把这些条件写进试住问题，而不是只问无线网络密码。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "工位有网，也不一定赶得上"
+        },
+        {
+          "type": "paragraph",
+          "text": "本轮核读RealSpace清迈官方页，公布每日9点到午夜开放。北京9点的早会在清迈8点，按这份营业时间，不能默认到店参加。即使以后购买月票，也要另外确认门禁及早晨使用权限，不能从“月票”两个字推导提前一小时入场。这里没有替店家确认额外权限。"
+        },
+        {
+          "type": "paragraph",
+          "text": "一种假设安排是首场会在合适的房间完成，之后再去共享办公；另一种是找明确覆盖早会时段的空间。比较时加入出门、打车、开机和找通话间的时间。不能把地图显示的到店时间当作已经坐稳开会，更不能用下午一次测速证明早晨共享线路一定稳定。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "把一整天换算，而不是只换开头"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设团队每天北京12点午休、14点评审、17点30分做交接。清迈分别是11点、13点、16点30分；槟城保持12点、14点、17点30分；博卡拉则是9点45分、11点45分、15点15分。你的午饭可以另排，但若团队午休期间仍有人找你，就要提前说明响应安排。"
+        },
+        {
+          "type": "paragraph",
+          "text": "博卡拉较早结束同步时段，下午可能适合个人活动，也可能刚好需要补充休息；清迈下班17点，仍要看住处到生活设施的距离。以上是工作时间的差异，不是城市优劣排名。将周会和客户会一并放进一周视图，会比只看一行时差更接近日常。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "给团队发一张双方能核的表"
+        },
+        {
+          "type": "paragraph",
+          "text": "沟通时写“周一北京9点／清迈8点”，不要只发“早上8点”。日历保留原会议的指定时区，自己额外显示目的地时区，检查电脑与手机显示是否一致。跨国转场那一天，记录航班到达日期及下一场会，必要时提前请假，不把机场候机厅当作确定能用的工位。"
+        },
+        {
+          "type": "paragraph",
+          "text": "试住时按实际开会时段测试房间，再决定月租和办公票。若选博卡拉，就认真试6点45分这场会；若选清迈，就核8点房间条件与9点后通勤。时差表解决的是时间，不会证明网络、健康、签证或工作许可。把每一个尚未验证的部分留下具体核查动作，才能判断这座城市是否适合你的工作。"
+        }
+      ]
+    },
+    {
+      "id": "article-40",
+      "title": "旅居赶上夏令时切换，日历里的会议会不会变？",
+      "category": "签证与停留",
+      "summary": "会议当地显示时间会随旅行地点、事件基准时区和夏令时规则变化。以2026年10月23日至26日为例，固定北京9点在里斯本由2点变1点。固定里斯本9点的会议，北京却由16点变17点。先核事件时区，再核整组重复会议。",
+      "relatedStayCheck": true,
+      "sources": [
+        {
+          "title": "Google日历：在不同时区使用日历",
+          "url": "https://support.google.com/calendar/answer/37064?hl=en",
+          "scope": "事件指定时区、旅行显示与附加时区",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "Microsoft：管理Outlook时区设置",
+          "url": "https://support.microsoft.com/en-us/outlook/getstarted/manage-time-zone-settings-in-outlook",
+          "scope": "新版、经典及网页Outlook时区设置",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "欧盟委员会：夏令时安排",
+          "url": "https://transport.ec.europa.eu/transport-themes/summertime_en",
+          "scope": "现行3月与10月最后周日切换规则",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "IANA Time Zone Database",
+          "url": "https://www.iana.org/time-zones",
+          "scope": "按城市与日期换算的时区方法",
+          "checkedOn": "2026-10-22"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "周五日历里还是凌晨2点，周一同一场例会却变成1点。会议没有人手动改过，也可能是当地夏令时结束了。另一种情况正相反：欧洲同事坚持当地9点，北京参会者便会晚一小时开始。本文适合在不同国家之间移动、使用Google日历或Outlook的人。我们用2026年10月的真实日期解释两种变化，再给出检查重复会议的方法；没有登录或修改你的日历，也不假定所有应用都使用同一套菜单。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "先问会议固定的是哪座城市的9点"
+        },
+        {
+          "type": "paragraph",
+          "text": "固定北京9点，与固定里斯本9点，是两种不同的约定。会议邀请里应保存具体日期和事件时区，参会者则在自己的显示时区看到换算后的时间。只在标题写“周会9点”会丢掉最关键的参照；标题里的文字也未必与事件真正设置一致，不能只读标题判断。"
+        },
+        {
+          "type": "paragraph",
+          "text": "Google官方说明允许事件指定时区，并会按参与者当地时区显示。Outlook官方文档也区分显示设置与会议的时区处理。因此，旅居时更改日历显示，不等于替组织者重排会议。先打开事件详情核基准，再看页面左侧的时钟，能减少很多误改。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "2026年10月，用两个工作日对照"
+        },
+        {
+          "type": "paragraph",
+          "text": "按当前欧盟规则，2026年10月25日结束夏令时。若会议固定北京9点，10月23日在里斯本为2点、马德里为3点；10月26日则分别为1点、2点。本地时间提前了一小时，会议在北京没有变化。这些结果按城市时区与具体日期计算，不能把冬季偏移量写成全年固定差。"
+        },
+        {
+          "type": "paragraph",
+          "text": "若会议固定里斯本当地9点，10月23日北京是16点，10月26日则是17点。此时应该跟着变化的是北京显示，里斯本参会者仍在9点出席。两组例子看似相反，其实只是不同城市承担了“固定9点”的角色；不要用其中一组去纠正另一组的邀请。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "重复会议要看切换前后两次"
+        },
+        {
+          "type": "paragraph",
+          "text": "打开连续的重复会议，分别核切换前和切换后的具体场次。确认组织者希望保持哪个城市的固定时间，再看是否已有单独改动过的一次会议。有些异常只发生在某个例外场次，不能为了修一场就把整组全部挪一小时。与组织者确认时，发两座城市的日期和时间，避免来回说“早一点”。"
+        },
+        {
+          "type": "paragraph",
+          "text": "跨不同地区的团队还可能经历不同周的切换，不能假设所有国家同一天调钟。本文只计算里斯本、马德里与北京的示例；若团队含其他地方，应逐城逐日核算。不要预先给所有十一月会议统一加减一小时，尤其别把单次视频会议链接当作它的时间依据。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "设置双时区，减少靠心算"
+        },
+        {
+          "type": "paragraph",
+          "text": "Google日历官方帮助说明可在电脑端设置主要及附加时区，也能为事件指定时区。Outlook的新版本和网页通常从设置中的日历视图调整，经典版菜单不同。按自己实际版本添加北京与旅居城市，并给显示标签起清楚的名字；不必为旅行创建一套重复邀请。"
+        },
+        {
+          "type": "paragraph",
+          "text": "设备也要保持日期、时间及规则更新。本次演算使用的时区资料并非IANA官网最新版本，因此我们同时核了欧盟当前切换规则；远期会仍建议出发前复查。如果手机与电脑显示不一致，先检查账户、事件时区和系统设置，截图发给组织者确认，不要凭一个设备的结果擅自改全员日程。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "切换周给自己留一次人工核对"
+        },
+        {
+          "type": "paragraph",
+          "text": "在切换前最后一个工作日，核下一周首场会议与值班交接，把双时区时间写进个人提醒。比如10月23日确认周一北京9点／里斯本1点，提前调整起床与房间通话安排。这里是自查示例，不要求每位同事都按你的所在地改会，也不是我们已替你设置提醒。"
+        },
+        {
+          "type": "paragraph",
+          "text": "再核航班、退房和跨午夜事项。会议显示的是指定时区下的时间，酒店退房按当地时间，不能把同一条备注直接复制到所有订单。若凌晨换乘当天无法可靠参会，就提前请假或调整任务。一次具体日期的核对，比记住“欧洲慢七八小时”更能避免在夏令时周错过会议。"
+        }
+      ]
+    },
+    {
+      "id": "article-46",
+      "title": "共享办公日票和月票，去几天才值得买？",
+      "category": "编辑专题",
+      "summary": "以清迈RealSpace公开常规日票300泰铢、共享月票4000泰铢为例，只比票面价格，第14个使用日开始月票较低。但开门时间、通话间、税费和可退条件可能改变选择。本站计算器按整张月票预留，不能把月票除以30当日票。",
+      "relatedStayCheck": false,
+      "sources": [
+        {
+          "title": "RealSpace官方营业与价目",
+          "url": "https://realspacecm.com/",
+          "scope": "RealSpace清迈常规日票300泰铢、共享热桌月票4000泰铢、每日9点至午夜营业",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "Roamorrow预算计算方法",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/content/city-guides/budget-model.mjs",
+          "scope": "整张工位票、30晚分摊、缺失值与费用排除",
+          "checkedOn": "2026-10-22"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "一个月住在清迈，不等于每天都去共享办公。有人只在周二评审时需要通话间，有人每个工作日都要离开房间，还有人周末才写长文。月票看着更划算，前提是你真的会在有效期内使用。本文用已经核读的公开价目做票面比较，再把工作日和进门条件放回来。算例按单人一张票计算，不是团购方案，也没有替你确认当月空位与最终含税报价。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "先算14天，再问能否用"
+        },
+        {
+          "type": "paragraph",
+          "text": "2026年10月22日核读RealSpace官方页，常规日票300泰铢，共享热桌月票4000泰铢。13天日票3900泰铢，14天4200泰铢；只比票面，第14天起月票较低。官网的首日150泰铢优惠不能套给每次访问，这里也没有混入固定座位或制作套餐。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这个交点不代表14天就一定该买月票。先确认从购买日还是首次使用日起算、是否覆盖计划日期、是否能暂停，以及两种票包含的设施是否一样。若月票按自然月，月底开始的14天不能直接按一张票判断。不要在缺少有效期答复时先交整月费用。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "用四周会议表代替冲动"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设四周每周二、四去工位，共8天，常规日票合计2400泰铢，低于4000泰铢月票；剩余日期在已确认可办公的房间工作。若每周一到五都去，按20天算，日票6000泰铢，月票票面少2000泰铢。以上是假设次数，并非我们实际到店记录。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把节假日、转场、休假和外出安排从工作表扣掉。不要为把月票用够而挤掉本来需要休息的日子。反过来，若房间每天都有噪声，也别用只去8天的理想方案低估成本。先试房间，再按实际需求选频次；有人陪你去、环境好看，都不能代替自己会使用几天。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "开会时间要落在营业时段"
+        },
+        {
+          "type": "paragraph",
+          "text": "RealSpace公开营业为每日9点到午夜。北京9点例会在清迈8点，按开门时间不能默认在此参加；月票是否有其他门禁权限要另问，不能从“月票”推导全天可进。若首场会要在房间完成，之后去工位的交通与时间也应计入工作日。"
+        },
+        {
+          "type": "paragraph",
+          "text": "还要问能否通话、电话间是否预约或另收费、开放座位允许怎样开会。普通座位月票不等于独立会议室长期包用。需要保密会议的人，应比较包含相同条件的产品；不能一边算最便宜热桌票，一边期待所有通话都有私人空间。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "预算工具按完整张数预留"
+        },
+        {
+          "type": "paragraph",
+          "text": "本站城市指南计算器有主要在房间、偶尔办公与共享办公月票三种工作方式。偶尔办公按每30晚4天日票、随晚数向上取整；月票按整张预留，超过30晚不会把第二张折成几天。它是一种规划方式，票的实际有效期仍需核实。"
+        },
+        {
+          "type": "paragraph",
+          "text": "例如31晚选月票，工具会为两张留额度；这不证明运营方必须卖两张，也不证明不能买一张月票加一张日票。若混合购买更合适，按已确认条件另列账。工具不知道哪天不营业、何时通话间有空位，也不能替你选择最便宜的即时促销。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "试一天，确认你买到的东西"
+        },
+        {
+          "type": "paragraph",
+          "text": "先在真实使用时段试座椅、温度、噪声与会议条件，网络用自己的公司软件测试。运营方标示的线路速度不能当现场体验。决定买月票时取得完整费用、起止日期与退改条件，税费和押金未确认就保持待询，不因为票价写得清楚便把附加条件补成免费。"
+        },
+        {
+          "type": "paragraph",
+          "text": "工位费与住房分开。原预算已经含月票就不要重复加；默认房间办公的零额外工位费，改买票后要重算。咖啡和通勤也按真实安排预留。省下多少票钱只是一项，能够稳定完成工作、合理出门并保持行程可调整，才决定这张票是否值得买。"
+        }
+      ]
+    },
+    {
+      "id": "article-47",
+      "title": "房东说Wi-Fi很快，视频会议为什么还会卡？",
+      "category": "编辑专题",
+      "summary": "Wi-Fi标称下载快，不代表视频会议稳定。要在自己的房间、真实开会时段检查上传、延迟与持续通话，同时区分无线覆盖、共享拥堵和设备问题。官方会议要求可作排查依据，房东的截图和本文假设算例都不能替代现场测试。",
+      "relatedStayCheck": false,
+      "sources": [
+        {
+          "title": "Google Meet音视频质量排查",
+          "url": "https://support.google.com/meet/answer/10620583?hl=en",
+          "scope": "稳定性、有线、无线频段与设备排查",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "Microsoft Teams网络要求",
+          "url": "https://learn.microsoft.com/en-us/microsoftteams/prepare-network",
+          "scope": "会议方式、终端与带宽的关系",
+          "checkedOn": "2026-10-22"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "房东截图显示下载很快，入住后共享屏幕却卡住，对面还说声音断断续续。这并不矛盾：测速可能在大厅、白天或服务器很近的路径，而你晚上在卧室用的是另一段连接。本文适合每天开会、还没确定月租的人。通过假设排查解释应该问什么、试什么；没有任何房源现场测速，也不把会议厂商的带宽建议写成一条保证不卡的门槛。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "把“快”拆成几个问题"
+        },
+        {
+          "type": "paragraph",
+          "text": "下载影响接收画面与文件，上传影响发出摄像头与共享内容；延迟关系到对话往返，连接能否持续稳定也重要。房东说的500兆可能是整楼接入方案，不是房间独享，也未说明上传。问测量地点、时间、当时是否有人共用、线路与路由器怎样安排，比只问“能否办公”具体。"
+        },
+        {
+          "type": "paragraph",
+          "text": "Teams官方按通话、会议、共享内容和每个终端区分需求，实际用量随布局和分辨率变化。因此不能把一个平台的数字写成所有软件的唯一门槛。电脑和手机同时入会，也不等于只有一台终端占用网络。带宽足够仍需要实际通话，才能观察问题出现在哪段。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "用一次假设故障来排查"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设周一北京9点，在房间开20分钟会。开摄像头声音断，关掉稍好，共享静态文档仍可用。先记录同一时段表现，再核上传与波动；不能凭一次下载测速就认定平台出错，也不能见声音断就断言房东限速。设备、无线覆盖和连接路径都可能有关。"
+        },
+        {
+          "type": "paragraph",
+          "text": "若改用允许使用的网线后改善，说明无线环节值得检查；若有线也卡，再查共享线路等因素。这只是方法，并非已进行测量。每次尽量只改一个条件，并问远端同事实际听到什么；自己的预览流畅，不代表别人收到的声音和画面也流畅。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "在真实房间和时段试"
+        },
+        {
+          "type": "paragraph",
+          "text": "请房东确认能否在计划房号试会，不合适怎样换房或退订。大厅信号好，不代表隔两道墙的卧室一样。共享人数随早晚变化，尽量在常用时段完成一场摄像头、共享屏幕与协作的会议，不能只打开一个网页便签月租。"
+        },
+        {
+          "type": "paragraph",
+          "text": "Google Meet官方建议观察带宽与延迟随时间是否稳定，并比较有线或不同无线连接。持续表现不能用单张截图代替。看房还需听门外噪声、试耳机和话筒，检查空调声；若问题实际是回声，盲目升级宽带未必有用。把联网和声学问题分开，才能知道换房还是换设备。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "按公司规则检查网络路径"
+        },
+        {
+          "type": "paragraph",
+          "text": "Google官方提到网络设备和额外转发路径可能影响通话。对受管公司设备，这不等于能随意关闭安全通道、防火墙或终端保护。记录问题后交公司IT确认允许的配置与替代连接，不为试网把客户资料转到私人电脑。真实工作需要什么保护，测试就应覆盖那个条件。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同时检查电脑负载、浏览器和音视频设置，关闭无关的占带宽任务，在许可范围简化连接。更改前记原状，试后恢复。不能用没有公司配置的私人电脑测好，就承诺公司电脑同样可用；也不能为追求更高的测速数字，把必须遵守的工作要求抹掉。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "备用网络也要验证"
+        },
+        {
+          "type": "paragraph",
+          "text": "手机热点是候选，要核室内信号、套餐流量和电脑能否按公司要求接入。“有第二张卡”不等于备援已经可用，同一种覆盖问题可能影响两部手机。工位若为备用，还需核开门时间和路程，别等正式会议开始后才发现附近空间未营业。"
+        },
+        {
+          "type": "paragraph",
+          "text": "试住后留一页日期、房间、设备、会议方式、问题和替代方案，避开客户内容、账户和精确住址。一次通过只说明那段时间表现，仍要留调整空间。确认自己真正用的配置能完成工作，再把可退短住改成长期租约；无法复现的问题也如实记录，不写成已经解决。"
+        }
+      ]
+    },
+    {
+      "id": "article-48",
+      "title": "看到一条便宜月租，怎样确认自己真的能租到？",
+      "category": "编辑专题",
+      "summary": "便宜月租先核日期、房型与签约方，再问是否有库存、总价包含什么、押金如何退。月租广告、历史挂牌和编辑预算都不是指定日期的确认单。用一段假设看房对话，把付款前必须明确的项目收拢到一份书面报价。",
+      "relatedStayCheck": false,
+      "sources": [
+        {
+          "title": "Roamorrow数据与方法",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/docs/data-and-methods.md",
+          "scope": "来源、预算、评分与季节数据边界",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "Roamorrow博卡拉月住指南原稿",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/content/city-guides/pokhara-monthly-budget.html",
+          "scope": "单间与整租、公开参考及未确认费用",
+          "checkedOn": "2026-10-20"
+        },
+        {
+          "title": "Roamorrow预算计算方法",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/content/city-guides/budget-model.mjs",
+          "scope": "整张工位票、30晚分摊、缺失值与费用排除",
+          "checkedOn": "2026-10-22"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "收藏页里写着很低的月租，点进去可能只有一个房间、只适用特定月份，或只限一套。“我看到了这个价格”和“我能按这个价格入住”之间，还差日期、库存与完整费用。本文适合刚联系长租、担心一问就被催付款的人。通过一段假设对话，把广告逐步变成可核的订单；没有替你联系房东、确认房源，也不判断任何一笔具体交易可靠。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "先认清自己在看什么"
+        },
+        {
+          "type": "paragraph",
+          "text": "把原页面的房型、人数、租期和适用月份抄下来。独卫单间、带厨房套间和整套一居室不是同一产品；按人计费也不能当作整间价格。标题写月租，正文却写长租起价或只适用若干月份，应保留限制，不能用最低数字替目标日期报价。"
+        },
+        {
+          "type": "paragraph",
+          "text": "本站指南把公开参考和编辑住房预留分开，后者仅帮助规划额度，不对应已确认空房。博卡拉稿中也分别保留房间与整租条件。用它们找问题可以，用它们证明一定租得到则超出证据。旧截图说明曾有这条信息，库存和完整房价仍需回原渠道询问。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "第一轮就问日期和房型"
+        },
+        {
+          "type": "paragraph",
+          "text": "可以发：“一人，11月16日入住，12月14日退房，共28晚。我看到的是独卫整间吗？这段有房吗？请给总房费和房型，能否做饭、每天在房内开会？”这是假设对话，不是已经确认的询盘。先给日期，避免对方只回一张通用月价表。"
+        },
+        {
+          "type": "paragraph",
+          "text": "若回答只是“都有”“来再看”，继续问能否同一房间连住、中途是否换房、窗户桌椅厨房是否与照片一致。集中最影响决定的条件，不需要几十条零散追问。保留完整回复，别把聊天中一个“可以”从语境里截出来，当作对全部费用和房间状态的承诺。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "费用和占用资金分开算"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设房费3000元、清洁200元、水电另计、押金1000元，已知消费至少3200元，入住资金至少4200元；水电未知，不能说最终总价就是3200元。押金可能可退，仍需要先准备。金额均是假设，不是大理或博卡拉现价，更不代表有人已订到这个房间。"
+        },
+        {
+          "type": "paragraph",
+          "text": "继续问水电计费、网络是否包含、管理费、入住退房清洁、额外住客与提前退房收费。每项保留原币。最后要求给出同一组日期的书面合计和未含项目，不把“差不多”填成零。若最低租期一月，28晚能否使用月价也要明确，不能自行按28/30乘完便认定可订。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "核房源、联系人和收款对象"
+        },
+        {
+          "type": "paragraph",
+          "text": "从运营方原页或清晰渠道联系，核地址、房型、签约与收款主体能否对应。视频看房可减少照片不匹配，但也不能单独证明出租权。临时换收款人、催促绕开原渠道、拒绝提供基本合同信息时，先暂停付款并查明，不因优惠限时便跳过核对。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这里不承诺看过身份证就安全，也不要求向陌生人发送过量资料。按交易需要核查，敏感材料适当处理；必要时向平台或当地具备资格的机构核实。付款、取消、退款和押金扣除规则应在付款前明确，不能等争议发生才发现此前只有一句口头保证。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "试住之后才确认月租"
+        },
+        {
+          "type": "paragraph",
+          "text": "如果能安排，先用可调整的短住试一个真实工作日：开会、洗澡、做饭、晚间噪声和早晨出门各检查一次。再问试住能否抵月租、转月租从哪天算、提前离开怎样结。能否抵扣以书面条款为准，别把别人成功谈价当成自己的权利。"
+        },
+        {
+          "type": "paragraph",
+          "text": "确认单应能回答：住什么、哪几晚、付给谁、含什么、缺什么、取消怎样算。费用未知继续留待询，库存没确认就不写已订。如果低价必须靠忽略日期、人数或附加费才能成立，重新比较其他房源。预算可以有余量，但证据中没有的空房和服务，不能靠乐观想象补进去。"
+        }
+      ]
+    },
+    {
+      "id": "article-49",
+      "title": "换个住法，预算差多少？用旅居计算器算一遍",
+      "category": "编辑专题",
+      "summary": "本站城市月住指南的计算器可改档位、晚数、季节、工作方式、币种和整段房费。以大理30晚舒适档5700元编辑预留作基线，输入自己取得的房费后比较差额。工位或旺季缺价就保持待询，押金与机票另算，不能把演算当作订单。",
+      "relatedStayCheck": false,
+      "sources": [
+        {
+          "title": "Roamorrow大理月住指南原稿",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/content/city-guides/dali-monthly-budget.html",
+          "scope": "30晚舒适档编辑预留、工位缺价与费用口径",
+          "checkedOn": "2026-10-20"
+        },
+        {
+          "title": "Roamorrow预算计算方法",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/content/city-guides/budget-model.mjs",
+          "scope": "整张工位票、30晚分摊、缺失值与费用排除",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "Roamorrow预算计算器交互",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/content/city-guides/guide-tools.mjs",
+          "scope": "表单可改项、房费覆盖及分享链接",
+          "checkedOn": "2026-10-22"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "同一座城市，有人住便宜一点的房间再去工位，有人愿意多付房租换一张合适的桌子。只比较“全城月预算”看不出差额从哪来。本站计算器放在城市月住指南里，能帮你固定其他条件，只改一项住法。本文按现有表单和计算方法解释怎么使用，以大理为主做假设演算；预算资料仍是原来的编辑预留与公开参考，没有变成你今天能订到的房价。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "从城市指南进入，不必找新工具"
+        },
+        {
+          "type": "paragraph",
+          "text": "打开大理月住指南，找到预算计算器。现有表单包含预算档位、入住晚数、季节、工作方式、显示币种，以及房费覆盖值。先用30晚、舒适、普通日期、主要在房间工作保留一份基线，再改一个变量，便能看出差额来自哪里。"
+        },
+        {
+          "type": "paragraph",
+          "text": "表单还有“复制我的预算链接”和“恢复默认方案”。链接保存的是所选条件，不是锁价或预订。别人打开后仍应查看同页来源与排除项目；若以后公开数据更新，也不应把分享链接当作不可变化的报价凭证。本文仅核源页和交互代码，没有替你完成任何订单。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "大理5700元包含哪些假设"
+        },
+        {
+          "type": "paragraph",
+          "text": "大理指南的预算资料核读日为2026年10月20日；30晚舒适规划为5700元：住房3500、餐饮1200、交通350、水电杂费150、日用品150、活动200、机动150。额外共享工位为0，含义是主要在房间工作，不是已经得到免费工位。这组数字是单人编辑预留，不是城市统计均价。"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设你拿到符合全部30晚的房费总额2800元，在房费覆盖值输入2800，其余条件不变，差额是700元，规划变为5000元。这个2800是假设报价，未获本站核价；还要确认水电与清洁含项，避免新房费与原生活预留重复计入或漏掉必要费用。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "输入的是全部晚数房费"
+        },
+        {
+          "type": "paragraph",
+          "text": "房费覆盖值表示所选整个住宿期间的总额，不是每晚单价，也不是月价。假设住15晚，拿到整段2100元的报价，应输入2100，而不是140或再把2100除以两次。该输入不会再次按晚数分摊；剩余生活预留则随晚数变化，仍需按自己的固定费用调整。"
+        },
+        {
+          "type": "paragraph",
+          "text": "如果不填覆盖值，工具会把既有30晚住房预留按晚数分摊。但这只是规划，月租房未必允许住半个月，更不保证半个月恰好半价。工具也不自动知道每周清洁、最低租期或跨季收费。已有指定日期报价时，优先用真实整段总额，再逐项核剩余费用。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "改工作方式，先看有没有价格"
+        },
+        {
+          "type": "paragraph",
+          "text": "从房间办公改为偶尔工位或月票，需要额外票价。大理源稿未取得可采用的现行日票与独立月票价，因此选择这些方式时合计会保持待询；不能用零替缺价，也不能把过去含工位的住房套餐拆成今天的独立办公票。缺失本身是你要补的询价动作。"
+        },
+        {
+          "type": "paragraph",
+          "text": "对有参考票价的城市，偶尔办公按每30晚4天预留，月票按整张购买，31晚可能预留两张。以槟城等城市练习时看清工位是否已含在默认方案里，别再次重复添加。若实际是月票加日票混合，工具不替你自动优化；按已确认条件另列比较，再看交通差额。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "缺价与押金需要继续往外算"
+        },
+        {
+          "type": "paragraph",
+          "text": "选择旺季后房费若没有证据，合计会显示待询，而不是套统一涨幅。手里有明确整段报价时可输入，但输入不会把未知税费自动变成已含。显示人民币也需要现有同日汇率，缺失币种不能补成零；逐项取整与总额换算可能有少量差额，比较时优先看原币。"
+        },
+        {
+          "type": "paragraph",
+          "text": "押金、机票、签证、保险以及未确认附加费等仍在合计之外。为入住资金另留一栏：5700元消费规划加假设2000元可退押金，需要至少7700元流动资金，还没含机票。把基线、改后方案和真实报价都保存，确认省下的钱没有被交通、工位或不可退条款吃掉，再决定换哪种住法。"
+        }
+      ]
+    },
+    {
+      "id": "article-50",
+      "title": "选旅居城市，哪些数据能信，哪些得住过才知道？",
+      "category": "编辑专题",
+      "summary": "政策、气象历史、公开价格、消费样本和个人体验回答的是不同问题。先核来源、日期、单位、适用人群与读取范围，再决定用它缩小城市范围还是必须实地验证。网络、安静和可订房源需落到具体房间，城市分数不能替代自己的工作日。",
+      "relatedStayCheck": false,
+      "sources": [
+        {
+          "title": "Roamorrow数据与方法",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/docs/data-and-methods.md",
+          "scope": "来源、预算、评分与季节数据边界",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "Roamorrow消费数据来源",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/docs/cost-sources.md",
+          "scope": "城市单项、家庭统计、租金挂牌与历史预算的区别",
+          "checkedOn": "2026-10-22"
+        },
+        {
+          "title": "Roamorrow预算计算方法",
+          "url": "https://github.com/cubxxw/RemoteAI-Nomads/blob/main/web/content/city-guides/budget-model.mjs",
+          "scope": "整张工位票、30晚分摊、缺失值与费用排除",
+          "checkedOn": "2026-10-22"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "一座城市分数很高，房价截图也便宜，为什么到达后仍可能不合适？因为分数未必包含你的凌晨会议，截图未必覆盖你的入住日期，城市网络指标也不能证明那间卧室的连接。本文适合已经收藏多座候选城市、想判断资料能用到哪一步的人。先区分数据在回答什么，再用一个假设工作日安排核查；不把统计、编辑预算和别人的体验混成一种确定结论。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "先问这条资料能证明什么"
+        },
+        {
+          "type": "paragraph",
+          "text": "政府原文适合核政策框架和适用范围，但仍要看护照、目的、地区与日期；某次获批经验不能替代它。运营方页面能证明公开列过某种产品与价格，却不一定确认库存或最终含税价。入住者的帖子能帮助发现噪声、步行等问题，却只是特定时间与条件下的个人记录。"
+        },
+        {
+          "type": "paragraph",
+          "text": "不要把“官方”理解为覆盖一切问题。城市旅游介绍可能适合找季节线索，却不负责确认你的工作许可；税务文件又要区分收入类别与适用条件。先给问题找到合适的来源，读到的范围有多大就写多大。页面打不开或只看到搜索摘要时，关键事实仍要待核。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "价格的单位比一个数字更重要"
+        },
+        {
+          "type": "paragraph",
+          "text": "每人一晚、整间一月、挂牌租金、实际成交和编辑预留，不能放在同一列直接排名。本站消费文档把城市单项价格与完整月预算分开：少数商品样本不能加起来冒充整月生活费，全国某类家庭月支出也不能当作某城单人旅居账单。地域、人数、周期和含项都应保留。"
+        },
+        {
+          "type": "paragraph",
+          "text": "例如假设看到槟城某笔交通单价，不知道你住哪里、每天走多远，就无法推出月交通总额。住房挂牌更不代表自己日期可租。比较两条房租时，先统一房型、租期、人数与费用，再看总额；统一不了就说明区别，不为了排出名次把缺失条件补成一样。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "天气历史帮助规划，不回答下周"
+        },
+        {
+          "type": "paragraph",
+          "text": "本站相关三年气象样本来自2023–2025年ERA5城市格点历史记录，不是气候常年值，也不是未来天气预报。它能帮助比较特定月份过去的情况，却不能保证今年某一周无雨，或者海边每个房间都不潮。格点和城市范围也不等于具体山坡、楼层与朝向。"
+        },
+        {
+          "type": "paragraph",
+          "text": "决定出发日期时，历史用于缩小范围，临近出发再看当地预警和天气预报。看房则核屋顶、排水、通风和晒衣条件。一次晴天照片不足以证明雨季可步行通勤，同样，过去某年降雨偏多也不能替代今年的预报。将历史与未来各自放回该回答的问题里。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "用一个真实需求检验城市分数"
+        },
+        {
+          "type": "paragraph",
+          "text": "假设你每周五天北京9点开会，还要自行做饭。先将城市时区换算到工作日，再核房间网络、隔音、桌椅、厨房和附近采购。即使综合分数高，只要早会空间无法使用，这个住处就可能不适合你；换另一个街区或房间，结论又会改变。城市平均值无法覆盖这些差异。"
+        },
+        {
+          "type": "paragraph",
+          "text": "地图坐标能帮助找位置，缓存步行时间只能作为估时，没有现场走过就不能称实测。照片显示街景，不说明店铺今天开门。把每天两三条必须走的路线在试住中亲自走一遍，把固定会议完整开一次，比为综合分再增加一位小数更接近你的选择。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "把结论分成可决策和待验证"
+        },
+        {
+          "type": "paragraph",
+          "text": "做一张个人表，写来源、读取日、单位、适用条件以及下一步验证。政策未明先核官方，房费缺总额就询价，房间网络未试就留短住余量。已经读过的页面保留日期；复用历史资料就写原日期，不能因为今天打开自己的收藏夹，就把旧价改称今天核价。"
+        },
+        {
+          "type": "paragraph",
+          "text": "最后只用已确认的条件做不可退决定。你可以先选两座候选城，再各找一两种可调整的住法，不必把资料库每一座城市都研究完。缺项保持缺项，体验也保留具体房间与时间。数据帮助你减少盲选，但能否过好自己的工作日，需要把那些最影响生活的问题逐项验证。"
+        }
+      ]
+    }
+  ]
+}
