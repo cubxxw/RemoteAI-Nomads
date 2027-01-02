@@ -164,7 +164,7 @@ def _require_date_or_null(value, where):
         raise VerifyError(f"{where} must be a date string or null")
 
 
-def validate_document(doc, raw):
+def validate_document(doc):
     doc = _require_dict(doc, "document")
     _require_keys(
         doc,
@@ -463,47 +463,46 @@ def evaluate(case_id, inp, default_year=2027):
         unsupported.append(cap_type)
         _add_reason(reasons, reason_code)
         review.append(review_text)
-    else:
-        if conf["cap_basis"] != "confirmed":
-            missing.append("cap_basis")
-            _add_reason(reasons, "missing_cap_basis")
-        if conf["positive_integer_days"] != "confirmed":
-            missing.append("positive_integer_days")
-            _add_reason(reasons, "missing_positive_integer_days")
-        if conf["inclusive_entry_exit"] == "unconfirmed":
-            missing.append("day_counting")
-            _add_reason(reasons, "missing_day_counting")
-        elif conf["inclusive_entry_exit"] == "declined":
-            unsupported.append("day_counting")
-            _add_reason(reasons, "unsupported_day_counting")
-        if cap_type == "fixed_total":
-            if conf["history"] not in {"confirmed_complete", "confirmed_deduplicated"}:
-                missing.append("history")
-                if conf["history"] == "summary_unconfirmed":
-                    _add_reason(reasons, "history_dedup_unconfirmed")
-                else:
-                    _add_reason(reasons, "missing_history")
-            if cap["same_permission"] is not True:
-                missing.append("same_permission")
-                _add_reason(reasons, "missing_same_permission")
-        elif conf["history"] != "confirmed_not_applicable":
+    if conf["cap_basis"] != "confirmed":
+        missing.append("cap_basis")
+        _add_reason(reasons, "missing_cap_basis")
+    if conf["positive_integer_days"] != "confirmed":
+        missing.append("positive_integer_days")
+        _add_reason(reasons, "missing_positive_integer_days")
+    if conf["inclusive_entry_exit"] == "unconfirmed":
+        missing.append("day_counting")
+        _add_reason(reasons, "missing_day_counting")
+    elif conf["inclusive_entry_exit"] == "declined":
+        unsupported.append("day_counting")
+        _add_reason(reasons, "unsupported_day_counting")
+    if cap_type == "fixed_total":
+        if conf["history"] not in {"confirmed_complete", "confirmed_deduplicated"}:
             missing.append("history")
             if conf["history"] == "summary_unconfirmed":
                 _add_reason(reasons, "history_dedup_unconfirmed")
             else:
                 _add_reason(reasons, "missing_history")
-        scope = conf["validity_scope"]
-        if scope == "unconfirmed":
-            missing.append("validity_scope")
-            _add_reason(reasons, "missing_validity_scope")
-        elif scope == "entry_only":
-            if validity["entry_deadline"] is None:
-                missing.append("entry_deadline")
-                _add_reason(reasons, "missing_entry_deadline")
-        elif scope == "exit_deadline":
-            if validity["exit_deadline"] is None:
-                missing.append("exit_deadline")
-                _add_reason(reasons, "missing_exit_deadline")
+        if cap["same_permission"] is not True:
+            missing.append("same_permission")
+            _add_reason(reasons, "missing_same_permission")
+    elif cap_type == "single_entry" and conf["history"] != "confirmed_not_applicable":
+        missing.append("history")
+        if conf["history"] == "summary_unconfirmed":
+            _add_reason(reasons, "history_dedup_unconfirmed")
+        else:
+            _add_reason(reasons, "missing_history")
+    scope = conf["validity_scope"]
+    if scope == "unconfirmed":
+        missing.append("validity_scope")
+        _add_reason(reasons, "missing_validity_scope")
+    elif scope == "entry_only":
+        if validity["entry_deadline"] is None:
+            missing.append("entry_deadline")
+            _add_reason(reasons, "missing_entry_deadline")
+    elif scope == "exit_deadline":
+        if validity["exit_deadline"] is None:
+            missing.append("exit_deadline")
+            _add_reason(reasons, "missing_exit_deadline")
 
     # Validate optional deadlines as calendar dates when present and interpreted.
     scope = conf["validity_scope"]
@@ -580,10 +579,7 @@ def evaluate(case_id, inp, default_year=2027):
         )
         # Include conflict reasons after missing/unsupported reasons.
         for conflict in result["conflicts"]:
-            if conflict["reason"] not in {"history_duplicate", "history_overlap"}:
-                _add_reason(reasons, conflict["reason"])
-            elif conflict["reason"] not in reasons:
-                _add_reason(reasons, conflict["reason"])
+            _add_reason(reasons, conflict["reason"])
         result["reasons"] = reasons
         result["premise"] = (
             "待核：条件未完整确认或规则不支持，仅给出已知跨度、缺项与复核入口，"
@@ -837,8 +833,8 @@ def _confirmed_message(
     return f"{prefix}共{span}天，与已确认条件存在冲突（首次冲突日 {first_conflict_date}）。非官方裁决。"
 
 
-def recompute_and_check(doc, raw, cases_path):
-    validate_document(doc, raw)
+def recompute_and_check(doc):
+    validate_document(doc)
     default_year = doc["defaultYear"]
     failures = []
     for case in doc["cases"]:
@@ -887,7 +883,7 @@ def main(argv=None):
     path = Path(args.cases)
     try:
         doc, raw = load_document(path)
-        failures = recompute_and_check(doc, raw, path)
+        failures = recompute_and_check(doc)
     except VerifyError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

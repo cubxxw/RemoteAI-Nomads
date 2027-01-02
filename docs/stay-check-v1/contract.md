@@ -25,7 +25,7 @@
 | `id` / `mode` | 用例编号；`plan` 或 `actual` |
 | `status` | `invalid`（输入无效）、`needs_review`（待核或不支持）、`over`（超出已确认上限/约束）、`at_limit`（已达所填上限，余 0）、`within`（仅在已填天数内） |
 | `entry_date` / `exit_date` / `time_zone` | 规范化后的日期与原时区标签；无效日期可为 null |
-| `span_days` | 含首尾天数；计日口径未确认或日期无效时为 null |
+| `span_days` | 含首尾天数；计日口径未确认、日期无效或上限/已用天数无效时为 null |
 | `remaining_days` | 所填额度剩余天数；超额度时为 0；待核/无效时 null |
 | `over_by_days` | 超出已确认约束的天数；未超为 0；待核/无效时 null |
 | `latest_departure_date` | 同时满足所填额度与已确认离境上限的最晚离境日；无可用日期或待核/无效时 null |
@@ -34,7 +34,7 @@
 | `premise` / `message` | 试算前提与中文结果句；所有结论带“非官方裁决” |
 | `review` | 待核/复核入口提示；确定性结果为空 |
 
-状态优先级：输入日期或上限无效 → `invalid`；有不支持规则、历史重复/重叠、未确认项 → `needs_review`（但已确认的独立冲突仍写入 `conflicts`、`first_conflict_date` 与 `reasons`，不被未知项覆盖）；全部确认且无独立冲突 → `over` / `at_limit` / `within`。信息不完整时只给已知跨度、缺项与复核入口，其余确定性字段为 null。
+状态优先级：输入日期或上限无效 → `invalid`；有不支持规则、历史重复/重叠、未确认项 → `needs_review`（已确认的独立约束冲突，例如另有明确离境上限，S12/S12c，仍写入 `conflicts`、`first_conflict_date` 与 `reasons`，不被未知项覆盖；额度超限判断只在五项确认齐备后计算）；全部确认且无独立冲突 → `over` / `at_limit` / `within`。信息不完整时只给已知跨度、缺项与复核入口，其余确定性字段为 null。
 
 ## 口径与反例
 
@@ -99,6 +99,13 @@ python3 docs/stay-check-v1/verify.py --cases "$tmp/cases.json"
 echo "exit=$?（应为 1）"
 rm -rf "$tmp"
 ```
+
+## 本次实测结果
+
+- `python3 docs/stay-check-v1/verify.py`：`OK: 25 cases verified; version=1.0.0; contractVersion=1; vector_sha256=67d60a4c95aab6d608f86ca28f003a32a678ff3f0f22f7bc6a004de417a6bfc1`（退出码 0）。
+- `python3 docs/stay-check-v1/test_stay_check_v1.py -v`：26 项测试全部通过（退出码 0）。
+- 临时副本把 S01 期望 `span_days` 改为 12：退出码 1，输出 `FAIL S01: span_days: expected 12, computed 13 (off-by-one day)`，原件未动。
+- 仓库既有门禁：`unittest discover -s tests` 100 项通过，`check_data.py`、`check_links.py --exclude web`、`check_reading.py`、`git diff --check` 均通过。
 
 ## 校验边界
 

@@ -353,6 +353,31 @@ class SemanticsTests(unittest.TestCase):
         out = verify.evaluate("BADUSED", bad_used, self.year)
         self.assertEqual((out["status"], out["reasons"]), ("invalid", ["invalid_used_days"]))
 
+    def test_unsupported_rule_still_lists_unconfirmed_conditions(self):
+        inp = copy.deepcopy(case_by_id("S13a", self.doc)["input"])
+        inp["confirmations"]["validity_scope"] = "unconfirmed"
+        out = verify.evaluate("S13_MIX", inp, self.year)
+        self.assertEqual(out["status"], "needs_review")
+        self.assertEqual(out["unsupported"], ["rolling_window"])
+        self.assertEqual(out["missing"], ["validity_scope"])
+        self.assertIn("unsupported_rolling_window", out["reasons"])
+        self.assertIn("missing_validity_scope", out["reasons"])
+        self.assertIsNone(out["remaining_days"])
+        self.assertIsNone(out["latest_departure_date"])
+
+    def test_confirmed_cap_over_is_withheld_when_condition_missing(self):
+        inp = copy.deepcopy(case_by_id("S01", self.doc)["input"])
+        inp["confirmations"]["validity_scope"] = "unconfirmed"
+        out = verify.evaluate("S01_MISSING", inp, self.year)
+        self.assertEqual(out["status"], "needs_review")
+        self.assertEqual(out["missing"], ["validity_scope"])
+        self.assertEqual(out["conflicts"], [])
+        self.assertIsNone(out["remaining_days"])
+        self.assertIsNone(out["latest_departure_date"])
+        self.assertIn("待核：缺有效期用途，暂不试算", out["message"])
+        self.assertNotIn("超1天", out["message"])
+        self.assertNotIn("余", out["message"])
+
     def test_verifier_uses_calendar_dates_not_elapsed_seconds(self):
         source = VERIFY.read_text(encoding="utf-8")
         tree = ast.parse(source)
