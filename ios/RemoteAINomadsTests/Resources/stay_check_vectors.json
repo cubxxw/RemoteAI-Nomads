@@ -1,0 +1,1390 @@
+{
+  "version": "1.0.0",
+  "contractVersion": "1",
+  "defaultYear": 2027,
+  "statusVocabulary": [
+    "invalid",
+    "needs_review",
+    "over",
+    "at_limit",
+    "within"
+  ],
+  "cases": [
+    {
+      "id": "S01",
+      "title": "固定总额上限内试算：超出所填上限1天并给出边界日",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-18",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "fixed_total",
+          "days": 14,
+          "used_days": 2,
+          "same_permission": true
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_complete",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S01",
+        "mode": "plan",
+        "status": "over",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-18",
+        "time_zone": "local",
+        "span_days": 13,
+        "remaining_days": 0,
+        "over_by_days": 1,
+        "latest_departure_date": "2027-03-17",
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "cap_exceeded"
+        ],
+        "conflicts": [
+          {
+            "date": "2027-03-18",
+            "reason": "cap_exceeded"
+          }
+        ],
+        "first_conflict_date": "2027-03-18",
+        "premise": "按你确认的条件试算：含首尾·固定总额上限14天·已用2天·历史已确认完整·不涉及有效期（非官方裁决）",
+        "message": "按你确认的条件试算：共13天，按所填上限超1天；按所填上限最晚离境日 2027-03-17。非官方裁决。",
+        "review": []
+      }
+    },
+    {
+      "id": "S02",
+      "title": "同上改到边界日：刚好用满所填剩余额度",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-17",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "fixed_total",
+          "days": 14,
+          "used_days": 2,
+          "same_permission": true
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_complete",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S02",
+        "mode": "plan",
+        "status": "at_limit",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-17",
+        "time_zone": "local",
+        "span_days": 12,
+        "remaining_days": 0,
+        "over_by_days": 0,
+        "latest_departure_date": "2027-03-17",
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "at_limit"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "按你确认的条件试算：含首尾·固定总额上限14天·已用2天·历史已确认完整·不涉及有效期（非官方裁决）",
+        "message": "按你确认的条件试算：共12天，已达所填上限（余0天）；按所填上限最晚离境日 2027-03-17。非官方裁决。",
+        "review": []
+      }
+    },
+    {
+      "id": "S03",
+      "title": "同上再提前一天：在所填天数内余1天，试改不累加",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-16",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "fixed_total",
+          "days": 14,
+          "used_days": 2,
+          "same_permission": true
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_complete",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S03",
+        "mode": "plan",
+        "status": "within",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-16",
+        "time_zone": "local",
+        "span_days": 11,
+        "remaining_days": 1,
+        "over_by_days": 0,
+        "latest_departure_date": "2027-03-17",
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "within_cap"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "按你确认的条件试算：含首尾·固定总额上限14天·已用2天·历史已确认完整·不涉及有效期（非官方裁决）",
+        "message": "按你确认的条件试算：共11天，在所填天数内，余1天；按所填上限最晚离境日 2027-03-17。非官方裁决。",
+        "review": []
+      }
+    },
+    {
+      "id": "S04",
+      "title": "单次1天且当天进出：当天算1天",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "07-02",
+          "exit": "07-02",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "single_entry",
+          "days": 1
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_not_applicable",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S04",
+        "mode": "plan",
+        "status": "at_limit",
+        "entry_date": "2027-07-02",
+        "exit_date": "2027-07-02",
+        "time_zone": "local",
+        "span_days": 1,
+        "remaining_days": 0,
+        "over_by_days": 0,
+        "latest_departure_date": "2027-07-02",
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "at_limit"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "按你确认的条件试算：含首尾·单次上限1天·单次不适用历史·不涉及有效期（非官方裁决）",
+        "message": "按你确认的条件试算：共1天，已达所填上限（余0天）；按所填上限最晚离境日 2027-07-02。非官方裁决。",
+        "review": []
+      }
+    },
+    {
+      "id": "S04a",
+      "title": "S04同日期记为实绩（actual）：模式分开建模，结果不写入计划历史",
+      "input": {
+        "mode": "actual",
+        "trip": {
+          "entry": "07-02",
+          "exit": "07-02",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "single_entry",
+          "days": 1
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_not_applicable",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S04a",
+        "mode": "actual",
+        "status": "at_limit",
+        "entry_date": "2027-07-02",
+        "exit_date": "2027-07-02",
+        "time_zone": "local",
+        "span_days": 1,
+        "remaining_days": 0,
+        "over_by_days": 0,
+        "latest_departure_date": "2027-07-02",
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "at_limit"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "按你确认的条件试算：含首尾·单次上限1天·单次不适用历史·不涉及有效期（非官方裁决）",
+        "message": "按你确认的条件试算：共1天，已达所填上限（余0天）；按所填上限最晚离境日 2027-07-02。非官方裁决。",
+        "review": []
+      }
+    },
+    {
+      "id": "S05",
+      "title": "单次30天跨整月：含首尾31天超1天",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "01-01",
+          "exit": "01-31",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "single_entry",
+          "days": 30
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_not_applicable",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S05",
+        "mode": "plan",
+        "status": "over",
+        "entry_date": "2027-01-01",
+        "exit_date": "2027-01-31",
+        "time_zone": "local",
+        "span_days": 31,
+        "remaining_days": 0,
+        "over_by_days": 1,
+        "latest_departure_date": "2027-01-30",
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "cap_exceeded"
+        ],
+        "conflicts": [
+          {
+            "date": "2027-01-31",
+            "reason": "cap_exceeded"
+          }
+        ],
+        "first_conflict_date": "2027-01-31",
+        "premise": "按你确认的条件试算：含首尾·单次上限30天·单次不适用历史·不涉及有效期（非官方裁决）",
+        "message": "按你确认的条件试算：共31天，按所填上限超1天；按所填上限最晚离境日 2027-01-30。非官方裁决。",
+        "review": []
+      }
+    },
+    {
+      "id": "S06",
+      "title": "闰年2028-02-28至03-01：含首尾3天",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "2028-02-28",
+          "exit": "2028-03-01",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "single_entry",
+          "days": 3
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_not_applicable",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S06",
+        "mode": "plan",
+        "status": "at_limit",
+        "entry_date": "2028-02-28",
+        "exit_date": "2028-03-01",
+        "time_zone": "local",
+        "span_days": 3,
+        "remaining_days": 0,
+        "over_by_days": 0,
+        "latest_departure_date": "2028-03-01",
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "at_limit"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "按你确认的条件试算：含首尾·单次上限3天·单次不适用历史·不涉及有效期（非官方裁决）",
+        "message": "按你确认的条件试算：共3天，已达所填上限（余0天）；按所填上限最晚离境日 2028-03-01。非官方裁决。",
+        "review": []
+      }
+    },
+    {
+      "id": "S07",
+      "title": "跨年少一天：2026-12-31至2027-01-02含首尾3天",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "2026-12-31",
+          "exit": "2027-01-02",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "single_entry",
+          "days": 3
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_not_applicable",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S07",
+        "mode": "plan",
+        "status": "at_limit",
+        "entry_date": "2026-12-31",
+        "exit_date": "2027-01-02",
+        "time_zone": "local",
+        "span_days": 3,
+        "remaining_days": 0,
+        "over_by_days": 0,
+        "latest_departure_date": "2027-01-02",
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "at_limit"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "按你确认的条件试算：含首尾·单次上限3天·单次不适用历史·不涉及有效期（非官方裁决）",
+        "message": "按你确认的条件试算：共3天，已达所填上限（余0天）；按所填上限最晚离境日 2027-01-02。非官方裁决。",
+        "review": []
+      }
+    },
+    {
+      "id": "S08",
+      "title": "纽约跨夏令时：当地日历日期含首尾仍3天",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "2027-03-13",
+          "exit": "2027-03-15",
+          "time_zone": "America/New_York"
+        },
+        "cap": {
+          "type": "single_entry",
+          "days": 3
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_not_applicable",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S08",
+        "mode": "plan",
+        "status": "at_limit",
+        "entry_date": "2027-03-13",
+        "exit_date": "2027-03-15",
+        "time_zone": "America/New_York",
+        "span_days": 3,
+        "remaining_days": 0,
+        "over_by_days": 0,
+        "latest_departure_date": "2027-03-15",
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "at_limit"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "按你确认的条件试算：含首尾·单次上限3天·单次不适用历史·不涉及有效期（非官方裁决）",
+        "message": "按你确认的条件试算：共3天，已达所填上限（余0天）；按所填上限最晚离境日 2027-03-15。非官方裁决。",
+        "review": []
+      }
+    },
+    {
+      "id": "S09a",
+      "title": "离境早于入境：拒绝且不残留先前结果",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-18",
+          "exit": "03-06",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "single_entry",
+          "days": 3
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_not_applicable",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S09a",
+        "mode": "plan",
+        "status": "invalid",
+        "entry_date": "2027-03-18",
+        "exit_date": "2027-03-06",
+        "time_zone": "local",
+        "span_days": null,
+        "remaining_days": null,
+        "over_by_days": null,
+        "latest_departure_date": null,
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "invalid_date_range"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "输入无效，不作试算（非官方裁决）",
+        "message": "无法计算：离境日期 2027-03-06 早于入境日期 2027-03-18，请检查日期顺序。",
+        "review": [
+          "检查入境与离境日期及公历有效性"
+        ]
+      }
+    },
+    {
+      "id": "S09b",
+      "title": "2027-02-29不是有效公历日期：拒绝且不残留先前结果",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "2027-02-29",
+          "exit": "03-05",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "single_entry",
+          "days": 3
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_not_applicable",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S09b",
+        "mode": "plan",
+        "status": "invalid",
+        "entry_date": null,
+        "exit_date": "2027-03-05",
+        "time_zone": "local",
+        "span_days": null,
+        "remaining_days": null,
+        "over_by_days": null,
+        "latest_departure_date": null,
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "invalid_calendar_date"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "输入无效，不作试算（非官方裁决）",
+        "message": "无法计算：2027-02-29 不是有效公历日期。",
+        "review": [
+          "检查入境与离境日期及公历有效性"
+        ]
+      }
+    },
+    {
+      "id": "S10",
+      "title": "固定总额已用等于上限再走一天：超1天且无可用日期",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-06",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "fixed_total",
+          "days": 14,
+          "used_days": 14,
+          "same_permission": true
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_complete",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S10",
+        "mode": "plan",
+        "status": "over",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-06",
+        "time_zone": "local",
+        "span_days": 1,
+        "remaining_days": 0,
+        "over_by_days": 1,
+        "latest_departure_date": null,
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "cap_exceeded"
+        ],
+        "conflicts": [
+          {
+            "date": "2027-03-06",
+            "reason": "cap_exceeded"
+          }
+        ],
+        "first_conflict_date": "2027-03-06",
+        "premise": "按你确认的条件试算：含首尾·固定总额上限14天·已用14天·历史已确认完整·不涉及有效期（非官方裁决）",
+        "message": "按你确认的条件试算：共1天，按所填上限超1天；当前已无可用日期，不输出入境前日期。非官方裁决。",
+        "review": []
+      }
+    },
+    {
+      "id": "S11a",
+      "title": "S02但有效期用途未确认：待核，不显示用尽或余量",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-17",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "fixed_total",
+          "days": 14,
+          "used_days": 2,
+          "same_permission": true
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_complete",
+          "validity_scope": "unconfirmed"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S11a",
+        "mode": "plan",
+        "status": "needs_review",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-17",
+        "time_zone": "local",
+        "span_days": 12,
+        "remaining_days": null,
+        "over_by_days": null,
+        "latest_departure_date": null,
+        "missing": [
+          "validity_scope"
+        ],
+        "unsupported": [],
+        "reasons": [
+          "missing_validity_scope"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "待核：条件未完整确认或规则不支持，仅给出已知跨度、缺项与复核入口，不作额度判断（非官方裁决）",
+        "message": "待核：缺有效期用途，暂不试算。已知含首尾跨度12天；请先确认有效期用途（仅限入境使用、已确认离境上限或不涉及有效期）。非官方裁决。",
+        "review": [
+          "确认有效期用途（仅限入境使用、已确认离境上限或不涉及有效期）"
+        ]
+      }
+    },
+    {
+      "id": "S11b",
+      "title": "S02但历史完整未确认：待核，不显示用尽或余量",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-17",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "fixed_total",
+          "days": 14,
+          "used_days": 2,
+          "same_permission": true
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "unconfirmed",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S11b",
+        "mode": "plan",
+        "status": "needs_review",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-17",
+        "time_zone": "local",
+        "span_days": 12,
+        "remaining_days": null,
+        "over_by_days": null,
+        "latest_departure_date": null,
+        "missing": [
+          "history"
+        ],
+        "unsupported": [],
+        "reasons": [
+          "missing_history"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "待核：条件未完整确认或规则不支持，仅给出已知跨度、缺项与复核入口，不作额度判断（非官方裁决）",
+        "message": "待核：缺历史完整确认，暂不试算。已知含首尾跨度12天；请确认历史完整（固定总额需已用天数及同一许可；单次明确不适用）。非官方裁决。",
+        "review": [
+          "确认历史完整（固定总额需已用天数及同一许可；单次明确不适用）"
+        ]
+      }
+    },
+    {
+      "id": "S11c",
+      "title": "S02但计日口径未确认：待核且不给天数结论",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-17",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "fixed_total",
+          "days": 14,
+          "used_days": 2,
+          "same_permission": true
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "unconfirmed",
+          "history": "confirmed_complete",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S11c",
+        "mode": "plan",
+        "status": "needs_review",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-17",
+        "time_zone": "local",
+        "span_days": null,
+        "remaining_days": null,
+        "over_by_days": null,
+        "latest_departure_date": null,
+        "missing": [
+          "day_counting"
+        ],
+        "unsupported": [],
+        "reasons": [
+          "missing_day_counting"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "待核：条件未完整确认或规则不支持，仅给出已知跨度、缺项与复核入口，不作额度判断（非官方裁决）",
+        "message": "待核：缺计日口径，暂不试算；日期区间已填，但入离境日是否都计入尚未确认，不给出天数和额度判断。非官方裁决。",
+        "review": [
+          "确认入离境日都计入"
+        ]
+      }
+    },
+    {
+      "id": "S12a",
+      "title": "仅限入境截止03-08：跨度5天按单次10天算，不截短停留",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-10",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "single_entry",
+          "days": 10
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_not_applicable",
+          "validity_scope": "entry_only"
+        },
+        "validity": {
+          "entry_deadline": "03-08",
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S12a",
+        "mode": "plan",
+        "status": "within",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-10",
+        "time_zone": "local",
+        "span_days": 5,
+        "remaining_days": 5,
+        "over_by_days": 0,
+        "latest_departure_date": "2027-03-15",
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "within_cap"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "按你确认的条件试算：含首尾·单次上限10天·单次不适用历史·有效期仅限入境使用（入境截止2027-03-08，不截短停留天数）（非官方裁决）",
+        "message": "按你确认的条件试算：共5天，在所填天数内，余5天；有效期截止 2027-03-08 仅用于入境核对（入境日 2027-03-06 在其内），不截短停留天数；按所填上限最晚离境日 2027-03-15。非官方裁决。",
+        "review": []
+      }
+    },
+    {
+      "id": "S12b",
+      "title": "仅限入境截止03-08且另有已确认离境上限03-09：独立冲突",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-10",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "single_entry",
+          "days": 10
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_not_applicable",
+          "validity_scope": "entry_only"
+        },
+        "validity": {
+          "entry_deadline": "03-08",
+          "exit_deadline": "03-09"
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S12b",
+        "mode": "plan",
+        "status": "over",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-10",
+        "time_zone": "local",
+        "span_days": 5,
+        "remaining_days": 5,
+        "over_by_days": 1,
+        "latest_departure_date": "2027-03-09",
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "exit_deadline_exceeded"
+        ],
+        "conflicts": [
+          {
+            "date": "2027-03-10",
+            "reason": "exit_deadline_exceeded"
+          }
+        ],
+        "first_conflict_date": "2027-03-10",
+        "premise": "按你确认的条件试算：含首尾·单次上限10天·单次不适用历史·有效期仅限入境使用（入境截止2027-03-08，不截短停留天数）·另有已确认离境上限2027-03-09（非官方裁决）",
+        "message": "按你确认的条件试算：共5天，单次上限内余5天，但已确认离境上限 2027-03-09 被超过1天（首次冲突日 2027-03-10）；受该上限约束最晚离境日 2027-03-09。非官方裁决。",
+        "review": []
+      }
+    },
+    {
+      "id": "S12c",
+      "title": "已确认离境上限冲突不被未知历史覆盖",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-10",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "single_entry",
+          "days": 10
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "unconfirmed",
+          "validity_scope": "entry_only"
+        },
+        "validity": {
+          "entry_deadline": "03-08",
+          "exit_deadline": "03-09"
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S12c",
+        "mode": "plan",
+        "status": "needs_review",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-10",
+        "time_zone": "local",
+        "span_days": 5,
+        "remaining_days": null,
+        "over_by_days": null,
+        "latest_departure_date": null,
+        "missing": [
+          "history"
+        ],
+        "unsupported": [],
+        "reasons": [
+          "missing_history",
+          "exit_deadline_exceeded"
+        ],
+        "conflicts": [
+          {
+            "date": "2027-03-10",
+            "reason": "exit_deadline_exceeded"
+          }
+        ],
+        "first_conflict_date": "2027-03-10",
+        "premise": "待核：条件未完整确认或规则不支持，仅给出已知跨度、缺项与复核入口，不作额度判断（非官方裁决）",
+        "message": "待核：缺历史完整确认，暂不试算。已知含首尾跨度5天；请确认历史完整（固定总额需已用天数及同一许可；单次明确不适用）。 同时已确认离境上限 2027-03-09 与离境日期 2027-03-10 存在独立冲突（首次冲突日 2027-03-10），未知项不掩盖该冲突。非官方裁决。",
+        "review": [
+          "确认历史完整（固定总额需已用天数及同一许可；单次明确不适用）"
+        ]
+      }
+    },
+    {
+      "id": "S13a",
+      "title": "滚动90/180不可当固定额度继续推算",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-18",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "rolling_window",
+          "days": 90,
+          "window_days": 180
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_not_applicable",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S13a",
+        "mode": "plan",
+        "status": "needs_review",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-18",
+        "time_zone": "local",
+        "span_days": 13,
+        "remaining_days": null,
+        "over_by_days": null,
+        "latest_departure_date": null,
+        "missing": [],
+        "unsupported": [
+          "rolling_window"
+        ],
+        "reasons": [
+          "unsupported_rolling_window"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "待核：条件未完整确认或规则不支持，仅给出已知跨度、缺项与复核入口，不作额度判断（非官方裁决）",
+        "message": "待核：滚动90/180规则不支持按固定额度继续推算；已知含首尾跨度13天。请按该规则官方口径另行核对。非官方裁决。",
+        "review": [
+          "按滚动窗口官方口径另行核对，不作固定额度推算"
+        ]
+      }
+    },
+    {
+      "id": "S13b",
+      "title": "不同辖区额度相加不可当固定额度继续推算",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-18",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "cross_jurisdiction_sum",
+          "days": 60,
+          "jurisdictions": [
+            "synthetic-a",
+            "synthetic-b"
+          ]
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_not_applicable",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S13b",
+        "mode": "plan",
+        "status": "needs_review",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-18",
+        "time_zone": "local",
+        "span_days": 13,
+        "remaining_days": null,
+        "over_by_days": null,
+        "latest_departure_date": null,
+        "missing": [],
+        "unsupported": [
+          "cross_jurisdiction_sum"
+        ],
+        "reasons": [
+          "unsupported_cross_jurisdiction_sum"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "待核：条件未完整确认或规则不支持，仅给出已知跨度、缺项与复核入口，不作额度判断（非官方裁决）",
+        "message": "待核：不同辖区额度不能相加后当作固定额度继续推算；已知含首尾跨度13天。请按各辖区规则分别核对。非官方裁决。",
+        "review": [
+          "不同辖区分别核对，不将额度相加"
+        ]
+      }
+    },
+    {
+      "id": "S13c",
+      "title": "延期仅申请不可当固定额度继续推算",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-18",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "pending_extension",
+          "days": 30,
+          "extension_status": "applied"
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_not_applicable",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S13c",
+        "mode": "plan",
+        "status": "needs_review",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-18",
+        "time_zone": "local",
+        "span_days": 13,
+        "remaining_days": null,
+        "over_by_days": null,
+        "latest_departure_date": null,
+        "missing": [],
+        "unsupported": [
+          "pending_extension"
+        ],
+        "reasons": [
+          "unsupported_pending_extension"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "待核：条件未完整确认或规则不支持，仅给出已知跨度、缺项与复核入口，不作额度判断（非官方裁决）",
+        "message": "待核：延期仅提交申请，不能把期望延期当作固定额度继续推算；已知含首尾跨度13天。请以获批结果为准。非官方裁决。",
+        "review": [
+          "延期以获批结果为准，申请中不计入额度"
+        ]
+      }
+    },
+    {
+      "id": "S14a",
+      "title": "既往记录重复：先核对不去重双计",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-18",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "fixed_total",
+          "days": 14,
+          "used_days": 2,
+          "same_permission": true
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_complete",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": [
+          {
+            "kind": "actual",
+            "entry": "01-10",
+            "exit": "01-12"
+          },
+          {
+            "kind": "actual",
+            "entry": "01-10",
+            "exit": "01-12"
+          }
+        ]
+      },
+      "expected": {
+        "id": "S14a",
+        "mode": "plan",
+        "status": "needs_review",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-18",
+        "time_zone": "local",
+        "span_days": 13,
+        "remaining_days": null,
+        "over_by_days": null,
+        "latest_departure_date": null,
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "history_duplicate"
+        ],
+        "conflicts": [
+          {
+            "date": "2027-01-10",
+            "reason": "history_duplicate"
+          }
+        ],
+        "first_conflict_date": "2027-01-10",
+        "premise": "待核：条件未完整确认或规则不支持，仅给出已知跨度、缺项与复核入口，不作额度判断（非官方裁决）",
+        "message": "待核：既往记录存在重复（首次冲突日 2027-01-10），请先核对并去重，不静默双计。已知含首尾跨度13天。非官方裁决。",
+        "review": [
+          "核对并去重既往记录后再试算"
+        ]
+      }
+    },
+    {
+      "id": "S14b",
+      "title": "既往记录日期重叠：先核对不去重双计",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-18",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "fixed_total",
+          "days": 14,
+          "used_days": 2,
+          "same_permission": true
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_complete",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": [
+          {
+            "kind": "actual",
+            "entry": "01-10",
+            "exit": "01-12"
+          },
+          {
+            "kind": "actual",
+            "entry": "01-12",
+            "exit": "01-14"
+          }
+        ]
+      },
+      "expected": {
+        "id": "S14b",
+        "mode": "plan",
+        "status": "needs_review",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-18",
+        "time_zone": "local",
+        "span_days": 13,
+        "remaining_days": null,
+        "over_by_days": null,
+        "latest_departure_date": null,
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "history_overlap"
+        ],
+        "conflicts": [
+          {
+            "date": "2027-01-12",
+            "reason": "history_overlap"
+          }
+        ],
+        "first_conflict_date": "2027-01-12",
+        "premise": "待核：条件未完整确认或规则不支持，仅给出已知跨度、缺项与复核入口，不作额度判断（非官方裁决）",
+        "message": "待核：既往记录日期重叠（首次重叠日 2027-01-12），请先核对并去重，不静默双计。已知含首尾跨度13天。非官方裁决。",
+        "review": [
+          "核对并去重既往记录后再试算"
+        ]
+      }
+    },
+    {
+      "id": "S14c",
+      "title": "仅接受一个历史汇总数且未确认已去重：待核提示确认",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-17",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "fixed_total",
+          "days": 14,
+          "used_days": 2,
+          "same_permission": true
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "summary_unconfirmed",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S14c",
+        "mode": "plan",
+        "status": "needs_review",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-17",
+        "time_zone": "local",
+        "span_days": 12,
+        "remaining_days": null,
+        "over_by_days": null,
+        "latest_departure_date": null,
+        "missing": [
+          "history"
+        ],
+        "unsupported": [],
+        "reasons": [
+          "history_dedup_unconfirmed"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "待核：条件未完整确认或规则不支持，仅给出已知跨度、缺项与复核入口，不作额度判断（非官方裁决）",
+        "message": "待核：仅填历史汇总数，无法替你查重；请确认该汇总数已去重，暂不试算。已知含首尾跨度12天。非官方裁决。",
+        "review": [
+          "确认历史汇总数已去重"
+        ]
+      }
+    },
+    {
+      "id": "S14d",
+      "title": "历史汇总数已确认去重：按确认后的汇总继续试算",
+      "input": {
+        "mode": "plan",
+        "trip": {
+          "entry": "03-06",
+          "exit": "03-17",
+          "time_zone": "local"
+        },
+        "cap": {
+          "type": "fixed_total",
+          "days": 14,
+          "used_days": 2,
+          "same_permission": true
+        },
+        "confirmations": {
+          "cap_basis": "confirmed",
+          "positive_integer_days": "confirmed",
+          "inclusive_entry_exit": "confirmed",
+          "history": "confirmed_deduplicated",
+          "validity_scope": "not_applicable"
+        },
+        "validity": {
+          "entry_deadline": null,
+          "exit_deadline": null
+        },
+        "history_records": []
+      },
+      "expected": {
+        "id": "S14d",
+        "mode": "plan",
+        "status": "at_limit",
+        "entry_date": "2027-03-06",
+        "exit_date": "2027-03-17",
+        "time_zone": "local",
+        "span_days": 12,
+        "remaining_days": 0,
+        "over_by_days": 0,
+        "latest_departure_date": "2027-03-17",
+        "missing": [],
+        "unsupported": [],
+        "reasons": [
+          "at_limit"
+        ],
+        "conflicts": [],
+        "first_conflict_date": null,
+        "premise": "按你确认的条件试算：含首尾·固定总额上限14天·已用2天·历史汇总已确认去重·不涉及有效期（非官方裁决）",
+        "message": "按你确认的条件试算：共12天，已达所填上限（余0天）；按所填上限最晚离境日 2027-03-17。非官方裁决。",
+        "review": []
+      }
+    }
+  ]
+}

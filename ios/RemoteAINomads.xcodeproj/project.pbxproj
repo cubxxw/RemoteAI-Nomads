@@ -1,0 +1,676 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		35325BB51072A18D5C21F948 /* stay_check_vectors.json in Resources */ = {isa = PBXBuildFile; fileRef = E8C0648D796226A14820771F /* stay_check_vectors.json */; };
+		3C97003FCCA7C626D748A7A3 /* StayCheckModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D9BE24CABB417816F16F26 /* StayCheckModels.swift */; };
+		3E7B7C59F2E5EEEBFCE0C90A /* RemoteAINomadsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C550686057886A429D713541 /* RemoteAINomadsUITests.swift */; };
+		4383DC0284CBE898289BECF2 /* GuideListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA3DEA9130ACFAE7947B50A3 /* GuideListView.swift */; };
+		4DFCF0BE699E33E2075EB825 /* GuideDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFE6F9A67015222ECBF56F62 /* GuideDetailView.swift */; };
+		7673EE1E76E4EA53775DE27F /* content.json in Resources */ = {isa = PBXBuildFile; fileRef = DA282918A3DFA18AAB6F7CCF /* content.json */; };
+		79F144EA00002A76B091DC3C /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 125E542AAD17D555690F2EFB /* Theme.swift */; };
+		8CF2D87692212D36D8F9515C /* StayCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E5FFDD5482628937C78DFC0 /* StayCheckView.swift */; };
+		930CD0005069E0270DBBCC21 /* StayCheckEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD55C65241D25618322CD844 /* StayCheckEngineTests.swift */; };
+		932CED81DF995680DE7B2267 /* StayCheckEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3224DC65DD128E880579C8CA /* StayCheckEngine.swift */; };
+		988A704BCE814BF214BD5835 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 33F680C36216981EA4CACC45 /* Assets.xcassets */; };
+		C0215DC1213D054D81B12F14 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2392780F55BA5A7EDFA873EF /* PrivacyInfo.xcprivacy */; };
+		C2675EFB7C3C6E488FDA0C0D /* CityDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1499E364441E59F261A5FDEA /* CityDetailView.swift */; };
+		CBA95675452CFD39DC03980A /* ContentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EED144226193DE5E8352730 /* ContentTests.swift */; };
+		D829BFE0D538F45E70FFC0C7 /* StayCheckFormState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B239BF600C27D906FE329455 /* StayCheckFormState.swift */; };
+		DA46AC972A8AFF08F197ED97 /* LocalDate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EF59558613483387085BC2C /* LocalDate.swift */; };
+		DB90D2993E4186C3F9DE6997 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C24F17471F5EA9BC2151877 /* RootView.swift */; };
+		DF91A1FE5DA1A84201CC8D60 /* CityListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334AC29518FCFBD1D0AD85C2 /* CityListView.swift */; };
+		EA6A04821DAD0BBB2D0C2D30 /* RemoteAINomadsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6054CCED0CE21342BA232EC5 /* RemoteAINomadsApp.swift */; };
+		EBFE1DFABC7162A60CC44768 /* StayCheckComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E7350E13B74A5D10251913B /* StayCheckComponents.swift */; };
+		EFB70D60FB39424DB2876FEA /* ContentModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EF181395D7E3A1627EF4AFF /* ContentModels.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0764520D9B5A100F56A78D86 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D0AFFCDCA3FE948A4857E39F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 17B7DBFB2422E6AA012B7CB6;
+			remoteInfo = RemoteAINomads;
+		};
+		9AC8F5451C4CD2B4E8771242 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D0AFFCDCA3FE948A4857E39F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 17B7DBFB2422E6AA012B7CB6;
+			remoteInfo = RemoteAINomads;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0E7350E13B74A5D10251913B /* StayCheckComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StayCheckComponents.swift; sourceTree = "<group>"; };
+		0EED144226193DE5E8352730 /* ContentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentTests.swift; sourceTree = "<group>"; };
+		125E542AAD17D555690F2EFB /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		1499E364441E59F261A5FDEA /* CityDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityDetailView.swift; sourceTree = "<group>"; };
+		1E5FFDD5482628937C78DFC0 /* StayCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StayCheckView.swift; sourceTree = "<group>"; };
+		2392780F55BA5A7EDFA873EF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		2EF181395D7E3A1627EF4AFF /* ContentModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentModels.swift; sourceTree = "<group>"; };
+		3224DC65DD128E880579C8CA /* StayCheckEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StayCheckEngine.swift; sourceTree = "<group>"; };
+		334AC29518FCFBD1D0AD85C2 /* CityListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityListView.swift; sourceTree = "<group>"; };
+		33F680C36216981EA4CACC45 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4C24F17471F5EA9BC2151877 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		4EF59558613483387085BC2C /* LocalDate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalDate.swift; sourceTree = "<group>"; };
+		6054CCED0CE21342BA232EC5 /* RemoteAINomadsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteAINomadsApp.swift; sourceTree = "<group>"; };
+		6FF8B6C10E36F25779EF205A /* RemoteAINomads.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RemoteAINomads.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B239BF600C27D906FE329455 /* StayCheckFormState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StayCheckFormState.swift; sourceTree = "<group>"; };
+		BD55C65241D25618322CD844 /* StayCheckEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StayCheckEngineTests.swift; sourceTree = "<group>"; };
+		C550686057886A429D713541 /* RemoteAINomadsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteAINomadsUITests.swift; sourceTree = "<group>"; };
+		D108FB31A4DF663C5D078C80 /* RemoteAINomadsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RemoteAINomadsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D4D9BE24CABB417816F16F26 /* StayCheckModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StayCheckModels.swift; sourceTree = "<group>"; };
+		DA282918A3DFA18AAB6F7CCF /* content.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = content.json; sourceTree = "<group>"; };
+		E08F2CE424C7956EC790E497 /* RemoteAINomadsUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RemoteAINomadsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E8C0648D796226A14820771F /* stay_check_vectors.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = stay_check_vectors.json; sourceTree = "<group>"; };
+		EA3DEA9130ACFAE7947B50A3 /* GuideListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideListView.swift; sourceTree = "<group>"; };
+		FFE6F9A67015222ECBF56F62 /* GuideDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideDetailView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0F6F5E73F5BABF2D432BFD31 /* StayCheck */ = {
+			isa = PBXGroup;
+			children = (
+				0E7350E13B74A5D10251913B /* StayCheckComponents.swift */,
+				B239BF600C27D906FE329455 /* StayCheckFormState.swift */,
+				1E5FFDD5482628937C78DFC0 /* StayCheckView.swift */,
+			);
+			path = StayCheck;
+			sourceTree = "<group>";
+		};
+		0F72E18B43612AAAA7625100 /* RemoteAINomads */ = {
+			isa = PBXGroup;
+			children = (
+				125E542AAD17D555690F2EFB /* Theme.swift */,
+				315FC178EF4DF3CFF4476D99 /* App */,
+				79CD1C747EFE7B95E64E9CA6 /* Models */,
+				670B2BEC1A49876363FA4250 /* Resources */,
+				A08709491FB49FF4611C1CE5 /* Services */,
+				B40F4010A2A3C2826876244D /* Views */,
+			);
+			path = RemoteAINomads;
+			sourceTree = "<group>";
+		};
+		29D1C7630EFC77F3BEAAE15C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6FF8B6C10E36F25779EF205A /* RemoteAINomads.app */,
+				D108FB31A4DF663C5D078C80 /* RemoteAINomadsTests.xctest */,
+				E08F2CE424C7956EC790E497 /* RemoteAINomadsUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		315FC178EF4DF3CFF4476D99 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6054CCED0CE21342BA232EC5 /* RemoteAINomadsApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		486CBA2FB21FC29A51F65468 = {
+			isa = PBXGroup;
+			children = (
+				0F72E18B43612AAAA7625100 /* RemoteAINomads */,
+				DE70C2A2A42C1121D44CA135 /* RemoteAINomadsTests */,
+				95022F46A4AA9760F9D25F06 /* RemoteAINomadsUITests */,
+				29D1C7630EFC77F3BEAAE15C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		670B2BEC1A49876363FA4250 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				33F680C36216981EA4CACC45 /* Assets.xcassets */,
+				DA282918A3DFA18AAB6F7CCF /* content.json */,
+				2392780F55BA5A7EDFA873EF /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		78B5966AAA194BFCBBC550F7 /* Cities */ = {
+			isa = PBXGroup;
+			children = (
+				1499E364441E59F261A5FDEA /* CityDetailView.swift */,
+				334AC29518FCFBD1D0AD85C2 /* CityListView.swift */,
+			);
+			path = Cities;
+			sourceTree = "<group>";
+		};
+		79CD1C747EFE7B95E64E9CA6 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				2EF181395D7E3A1627EF4AFF /* ContentModels.swift */,
+				4EF59558613483387085BC2C /* LocalDate.swift */,
+				D4D9BE24CABB417816F16F26 /* StayCheckModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		95022F46A4AA9760F9D25F06 /* RemoteAINomadsUITests */ = {
+			isa = PBXGroup;
+			children = (
+				C550686057886A429D713541 /* RemoteAINomadsUITests.swift */,
+			);
+			path = RemoteAINomadsUITests;
+			sourceTree = "<group>";
+		};
+		996A5E44B4CA43D051EBF6E7 /* Guides */ = {
+			isa = PBXGroup;
+			children = (
+				FFE6F9A67015222ECBF56F62 /* GuideDetailView.swift */,
+				EA3DEA9130ACFAE7947B50A3 /* GuideListView.swift */,
+			);
+			path = Guides;
+			sourceTree = "<group>";
+		};
+		A08709491FB49FF4611C1CE5 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				3224DC65DD128E880579C8CA /* StayCheckEngine.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A73AF39F13AD22F877752E3B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E8C0648D796226A14820771F /* stay_check_vectors.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B40F4010A2A3C2826876244D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				4C24F17471F5EA9BC2151877 /* RootView.swift */,
+				78B5966AAA194BFCBBC550F7 /* Cities */,
+				996A5E44B4CA43D051EBF6E7 /* Guides */,
+				0F6F5E73F5BABF2D432BFD31 /* StayCheck */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DE70C2A2A42C1121D44CA135 /* RemoteAINomadsTests */ = {
+			isa = PBXGroup;
+			children = (
+				0EED144226193DE5E8352730 /* ContentTests.swift */,
+				BD55C65241D25618322CD844 /* StayCheckEngineTests.swift */,
+				A73AF39F13AD22F877752E3B /* Resources */,
+			);
+			path = RemoteAINomadsTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		17B7DBFB2422E6AA012B7CB6 /* RemoteAINomads */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 205024B9A654DEBB818492E8 /* Build configuration list for PBXNativeTarget "RemoteAINomads" */;
+			buildPhases = (
+				99EF6AAC53747615192D1A17 /* Sources */,
+				F43310A0C70C9F03F3834DF6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RemoteAINomads;
+			packageProductDependencies = (
+			);
+			productName = RemoteAINomads;
+			productReference = 6FF8B6C10E36F25779EF205A /* RemoteAINomads.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6143CA2CC1A892632AC703D9 /* RemoteAINomadsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9345745FBCF166A8A0F804FE /* Build configuration list for PBXNativeTarget "RemoteAINomadsTests" */;
+			buildPhases = (
+				7FEFC66CD65564679494CCC9 /* Sources */,
+				FADB28E76AA21DD99498349A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E9B4BACC4F2F973FB3636079 /* PBXTargetDependency */,
+			);
+			name = RemoteAINomadsTests;
+			packageProductDependencies = (
+			);
+			productName = RemoteAINomadsTests;
+			productReference = D108FB31A4DF663C5D078C80 /* RemoteAINomadsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		CE71C1A5743E3B4151C81839 /* RemoteAINomadsUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0AAC72711561064EEED58489 /* Build configuration list for PBXNativeTarget "RemoteAINomadsUITests" */;
+			buildPhases = (
+				52264704CB50F7E8ACAE19A3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E73E97CB158B8F43E7426663 /* PBXTargetDependency */,
+			);
+			name = RemoteAINomadsUITests;
+			packageProductDependencies = (
+			);
+			productName = RemoteAINomadsUITests;
+			productReference = E08F2CE424C7956EC790E497 /* RemoteAINomadsUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D0AFFCDCA3FE948A4857E39F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					17B7DBFB2422E6AA012B7CB6 = {
+						DevelopmentTeam = 6RG2F8YY59;
+						ProvisioningStyle = Automatic;
+					};
+					6143CA2CC1A892632AC703D9 = {
+						DevelopmentTeam = 6RG2F8YY59;
+						ProvisioningStyle = Automatic;
+					};
+					CE71C1A5743E3B4151C81839 = {
+						DevelopmentTeam = 6RG2F8YY59;
+						ProvisioningStyle = Automatic;
+						TestTargetID = 17B7DBFB2422E6AA012B7CB6;
+					};
+				};
+			};
+			buildConfigurationList = 59859DCB82ED3A6525BD06C5 /* Build configuration list for PBXProject "RemoteAINomads" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 486CBA2FB21FC29A51F65468;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 29D1C7630EFC77F3BEAAE15C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				17B7DBFB2422E6AA012B7CB6 /* RemoteAINomads */,
+				6143CA2CC1A892632AC703D9 /* RemoteAINomadsTests */,
+				CE71C1A5743E3B4151C81839 /* RemoteAINomadsUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F43310A0C70C9F03F3834DF6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				988A704BCE814BF214BD5835 /* Assets.xcassets in Resources */,
+				C0215DC1213D054D81B12F14 /* PrivacyInfo.xcprivacy in Resources */,
+				7673EE1E76E4EA53775DE27F /* content.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FADB28E76AA21DD99498349A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				35325BB51072A18D5C21F948 /* stay_check_vectors.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		52264704CB50F7E8ACAE19A3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3E7B7C59F2E5EEEBFCE0C90A /* RemoteAINomadsUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7FEFC66CD65564679494CCC9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CBA95675452CFD39DC03980A /* ContentTests.swift in Sources */,
+				930CD0005069E0270DBBCC21 /* StayCheckEngineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		99EF6AAC53747615192D1A17 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C2675EFB7C3C6E488FDA0C0D /* CityDetailView.swift in Sources */,
+				DF91A1FE5DA1A84201CC8D60 /* CityListView.swift in Sources */,
+				EFB70D60FB39424DB2876FEA /* ContentModels.swift in Sources */,
+				4DFCF0BE699E33E2075EB825 /* GuideDetailView.swift in Sources */,
+				4383DC0284CBE898289BECF2 /* GuideListView.swift in Sources */,
+				DA46AC972A8AFF08F197ED97 /* LocalDate.swift in Sources */,
+				EA6A04821DAD0BBB2D0C2D30 /* RemoteAINomadsApp.swift in Sources */,
+				DB90D2993E4186C3F9DE6997 /* RootView.swift in Sources */,
+				EBFE1DFABC7162A60CC44768 /* StayCheckComponents.swift in Sources */,
+				932CED81DF995680DE7B2267 /* StayCheckEngine.swift in Sources */,
+				D829BFE0D538F45E70FFC0C7 /* StayCheckFormState.swift in Sources */,
+				3C97003FCCA7C626D748A7A3 /* StayCheckModels.swift in Sources */,
+				8CF2D87692212D36D8F9515C /* StayCheckView.swift in Sources */,
+				79F144EA00002A76B091DC3C /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E73E97CB158B8F43E7426663 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 17B7DBFB2422E6AA012B7CB6 /* RemoteAINomads */;
+			targetProxy = 0764520D9B5A100F56A78D86 /* PBXContainerItemProxy */;
+		};
+		E9B4BACC4F2F973FB3636079 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 17B7DBFB2422E6AA012B7CB6 /* RemoteAINomads */;
+			targetProxy = 9AC8F5451C4CD2B4E8771242 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0FDF9EA16A3D6D9A1214B7EF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 6RG2F8YY59;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		30D0B845F4A8BDDBC143F1A2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.remoteainomads.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RemoteAINomads;
+			};
+			name = Release;
+		};
+		4994198BEB4B3CD5FE08D4F2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.remoteainomads.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RemoteAINomads.app/RemoteAINomads";
+			};
+			name = Debug;
+		};
+		4FE0A7750A76133977202303 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDevelopmentRegion = "zh-Hans";
+				INFOPLIST_KEY_CFBundleDisplayName = "RemoteAI Nomads";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.remoteainomads.app;
+				PRODUCT_NAME = RemoteAINomads;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		549E1E3800D6A4F5098DFD4B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.remoteainomads.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RemoteAINomads;
+			};
+			name = Debug;
+		};
+		55A9E88DE569EC7C48DC907C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDevelopmentRegion = "zh-Hans";
+				INFOPLIST_KEY_CFBundleDisplayName = "RemoteAI Nomads";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.remoteainomads.app;
+				PRODUCT_NAME = RemoteAINomads;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6021997F37F9412D2A8F107E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 6RG2F8YY59;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D4184997D6EFFD7119748B80 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.remoteainomads.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RemoteAINomads.app/RemoteAINomads";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0AAC72711561064EEED58489 /* Build configuration list for PBXNativeTarget "RemoteAINomadsUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				549E1E3800D6A4F5098DFD4B /* Debug */,
+				30D0B845F4A8BDDBC143F1A2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		205024B9A654DEBB818492E8 /* Build configuration list for PBXNativeTarget "RemoteAINomads" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				55A9E88DE569EC7C48DC907C /* Debug */,
+				4FE0A7750A76133977202303 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		59859DCB82ED3A6525BD06C5 /* Build configuration list for PBXProject "RemoteAINomads" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6021997F37F9412D2A8F107E /* Debug */,
+				0FDF9EA16A3D6D9A1214B7EF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9345745FBCF166A8A0F804FE /* Build configuration list for PBXNativeTarget "RemoteAINomadsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4994198BEB4B3CD5FE08D4F2 /* Debug */,
+				D4184997D6EFFD7119748B80 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D0AFFCDCA3FE948A4857E39F /* Project object */;
+}
