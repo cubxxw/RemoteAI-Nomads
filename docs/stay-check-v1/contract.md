@@ -105,7 +105,7 @@ rm -rf "$tmp"
 - `python3 docs/stay-check-v1/verify.py`：`OK: 25 cases verified; version=1.0.0; contractVersion=1; vector_sha256=67d60a4c95aab6d608f86ca28f003a32a678ff3f0f22f7bc6a004de417a6bfc1`（退出码 0）。
 - `python3 docs/stay-check-v1/test_stay_check_v1.py -v`：26 项测试全部通过（退出码 0）。
 - 临时副本把 S01 期望 `span_days` 改为 12：退出码 1，输出 `FAIL S01: span_days: expected 12, computed 13 (off-by-one day)`，原件未动。
-- 仓库既有门禁：`unittest discover -s tests` 100 项通过，`check_data.py`、`check_links.py --exclude web`、`check_reading.py`、`git diff --check` 均通过。
+- 仓库既有门禁：`unittest discover -s tests` 100 项通过，`check_data.py`、`check_links.py --exclude web`、`check_reading.py --guide guides/destination-notes.md`、`git diff --check` 均通过。
 
 ## 校验边界
 

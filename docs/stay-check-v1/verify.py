@@ -755,6 +755,21 @@ def _needs_review_message(
     else:
         text = "待核：条件未完整确认，暂不试算。"
 
+    unsupported_notes = {
+        "unsupported_rolling_window": "滚动90/180规则不支持按固定额度继续推算",
+        "unsupported_cross_jurisdiction_sum": "不同辖区额度不能相加后当作固定额度继续推算",
+        "unsupported_pending_extension": "延期仅提交申请，不能把期望延期当作固定额度继续推算",
+    }
+    unsupported_in_reasons = [code for code in unsupported_notes if code in reasons]
+    already_unsupported_branch = any(
+        phrase in text for phrase in ("滚动90/180", "不同辖区额度", "延期仅提交申请")
+    )
+    if unsupported_in_reasons and not already_unsupported_branch:
+        notes = "；".join(unsupported_notes[code] for code in unsupported_in_reasons)
+        text = text.rstrip("。") + f"。 另：{notes}。"
+        if not text.endswith("。"):
+            text += "。"
+
     if exit_deadline_iso and "exit_deadline_exceeded" in reasons:
         conflict_first = first_conflict_date or exit_date_iso
         text += (

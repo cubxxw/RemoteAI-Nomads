@@ -364,6 +364,9 @@ class SemanticsTests(unittest.TestCase):
         self.assertIn("missing_validity_scope", out["reasons"])
         self.assertIsNone(out["remaining_days"])
         self.assertIsNone(out["latest_departure_date"])
+        self.assertIn("缺有效期用途", out["message"])
+        self.assertIn("滚动90/180", out["message"])
+        self.assertTrue(out["message"].endswith("非官方裁决。"))
 
     def test_confirmed_cap_over_is_withheld_when_condition_missing(self):
         inp = copy.deepcopy(case_by_id("S01", self.doc)["input"])
