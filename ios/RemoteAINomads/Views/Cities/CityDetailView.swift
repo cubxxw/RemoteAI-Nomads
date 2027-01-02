@@ -77,7 +77,8 @@ struct CityDetailView: View {
                                     Text(price.scope).font(.footnote).foregroundStyle(AppTheme.muted)
                                 }
                                 if !price.sourceDate.isEmpty {
-                                    Text("核读日：\(price.sourceDate)").font(.caption2).foregroundStyle(AppTheme.muted)
+                                    let dateLabel = price.sourceDateKind == "published_on" ? "发布日" : "核读日"
+                                    Text("\(dateLabel)：\(price.sourceDate)").font(.caption2).foregroundStyle(AppTheme.muted)
                                 }
                             }
                             .padding(.top, 6)

@@ -70,7 +70,7 @@ struct StayCheckFormState {
     var trialBaselineExit: String? = nil
 
     init(city: City? = nil) {
-        let today = LocalDate(date: Date()) ?? LocalDate(year: 2027, month: 3, day: 6)!
+        let today = LocalDate.today() ?? LocalDate(year: 2027, month: 3, day: 6)!
         self.entry = today.iso
         self.exit = (today.adding(days: 7) ?? today).iso
         if let city {

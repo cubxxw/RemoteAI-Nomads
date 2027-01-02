@@ -93,6 +93,45 @@ final class StayCheckEngineTests: XCTestCase {
         XCTAssertEqual(plan.status, .atLimit)
     }
 
+    func testExitDeadlineBeforeEntryMatchesContractPlaceholder() {
+        let input = StayCheckInput(
+            mode: .plan,
+            trip: StayTrip(entry: "2027-03-06", exit: "2027-03-15", timeZone: "local"),
+            cap: StayCap(type: .singleEntry, days: 14, usedDays: nil, samePermission: nil, windowDays: nil, jurisdictions: nil, extensionStatus: nil),
+            confirmations: StayConfirmations(
+                capBasis: .confirmed,
+                positiveIntegerDays: .confirmed,
+                inclusiveEntryExit: .confirmed,
+                history: .confirmedNotApplicable,
+                validityScope: .exitDeadline
+            ),
+            validity: StayValidity(entryDeadline: nil, exitDeadline: "2027-03-05"),
+            historyRecords: []
+        )
+        let result = StayCheckEngine.evaluate(id: "EARLY", input: input)
+        XCTAssertEqual(result.status, .over)
+        XCTAssertNil(result.latestDepartureDate)
+        XCTAssertEqual(result.reasons, ["exit_deadline_exceeded"])
+        XCTAssertEqual(
+            result.message,
+            "按你确认的条件试算：共10天，单次上限内余4天，但已确认离境上限 2027-03-05 被超过10天（首次冲突日 2027-03-06）；受该上限约束最晚离境日 None。非官方裁决。"
+        )
+        XCTAssertFalse(result.message.contains("nil"))
+    }
+
+    func testLocalDateUsesRequestedTimeZone() throws {
+        let date = try XCTUnwrap(ISO8601DateFormatter().date(from: "2027-01-01T23:30:00Z"))
+        XCTAssertEqual(LocalDate.localDate(from: date, timeZone: try XCTUnwrap(TimeZone(identifier: "Asia/Shanghai")))?.iso, "2027-01-02")
+        XCTAssertEqual(LocalDate.localDate(from: date, timeZone: try XCTUnwrap(TimeZone(identifier: "UTC")))?.iso, "2027-01-01")
+    }
+
+    func testOverStatusTitleReflectsConflictReason() {
+        XCTAssertEqual(StayDisplayText.statusTitle(status: .over, reasons: ["cap_exceeded"]), "超出所填上限")
+        XCTAssertEqual(StayDisplayText.statusTitle(status: .over, reasons: ["exit_deadline_exceeded"]), "超出已确认离境上限")
+        XCTAssertEqual(StayDisplayText.statusTitle(status: .over, reasons: ["entry_deadline_exceeded"]), "超过已确认入境截止")
+        XCTAssertEqual(StayDisplayText.statusTitle(status: .over, reasons: ["history_duplicate"]), "与已确认条件冲突")
+    }
+
     func testFormStateBuildsExpectedS01Input() {
         var state = StayCheckFormState()
         state.calculation = .quota

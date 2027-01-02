@@ -36,8 +36,12 @@ struct StayTextFieldRow: View {
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(AppTheme.ink)
                 .frame(width: 112, alignment: .leading)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+                .fixedSize(horizontal: false, vertical: true)
             TextField(placeholder, text: $text)
                 .font(.subheadline.monospacedDigit())
+                .accessibilityLabel(label)
                 .keyboardType(keyboard)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
@@ -91,12 +95,13 @@ struct MetricTile: View {
 
 struct StatusBadge: View {
     let status: StayStatus
+    var reasons: [String] = []
 
     var title: String {
         switch status {
         case .invalid: return "输入无效"
         case .needsReview: return "待核"
-        case .over: return "超出所填上限"
+        case .over: return StayDisplayText.statusTitle(status: status, reasons: reasons)
         case .atLimit: return "已达所填上限"
         case .within: return "在所填天数内"
         }
@@ -162,6 +167,20 @@ struct HistoryRecordRow: View {
 }
 
 enum StayDisplayText {
+    static func statusTitle(status: StayStatus, reasons: [String]) -> String {
+        switch status {
+        case .invalid: return "输入无效"
+        case .needsReview: return "待核"
+        case .over:
+            if reasons.contains("cap_exceeded") { return "超出所填上限" }
+            if reasons.contains("exit_deadline_exceeded") { return "超出已确认离境上限" }
+            if reasons.contains("entry_deadline_exceeded") { return "超过已确认入境截止" }
+            return "与已确认条件冲突"
+        case .atLimit: return "已达所填上限"
+        case .within: return "在所填天数内"
+        }
+    }
+
     static func missing(_ code: String) -> String {
         switch code {
         case "cap_basis": return "本次上限或同一许可内固定总额"

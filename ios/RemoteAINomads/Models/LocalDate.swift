@@ -59,6 +59,19 @@ struct LocalDate: Hashable, Comparable, Codable, CustomStringConvertible {
         self.init(year: year, month: month, day: day)
     }
 
+    /// Gregorian calendar date in the given time zone (used for UI defaults).
+    static func localDate(from date: Date, timeZone: TimeZone) -> LocalDate? {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        guard let year = parts.year, let month = parts.month, let day = parts.day else { return nil }
+        return LocalDate(year: year, month: month, day: day)
+    }
+
+    static func today(timeZone: TimeZone = .current) -> LocalDate? {
+        localDate(from: Date(), timeZone: timeZone)
+    }
+
     var date: Date? {
         var components = DateComponents()
         components.calendar = Self.gregorianUTC

@@ -67,6 +67,7 @@
           "currency": "USD",
           "period": "30晚折算",
           "sourceDate": "2026-09-02",
+          "sourceDateKind": "published_on",
           "scope": "老城酒店房间，原价14/晚；非现价",
           "isEstimate": true
         },
@@ -75,6 +76,7 @@
           "currency": "THB",
           "period": "月",
           "sourceDate": "2026-11-14",
+          "sourceDateKind": "checked_on",
           "scope": "Baannoi标准房11–2月旺季月租，页面适合1–2人；水200泰铢/人/月、电8泰铢/度、清洁洗衣早餐另计，押金一月房租，指定日期需询价",
           "isEstimate": true
         }
@@ -98,6 +100,7 @@
           "currency": "USD",
           "period": "月",
           "sourceDate": "2026-09-20",
+          "sourceDateKind": "published_on",
           "scope": "作者公寓支出，租期未知",
           "isEstimate": true
         }
@@ -121,6 +124,7 @@
           "currency": "THB",
           "period": "月",
           "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
           "scope": "仅办公会员，不含房",
           "isEstimate": true
         }
@@ -144,6 +148,7 @@
           "currency": "VND",
           "period": "月起",
           "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
           "scope": "Toong Phan Boi Chau工位，不含房",
           "isEstimate": true
         }
@@ -167,6 +172,7 @@
           "currency": "USD",
           "period": "月",
           "sourceDate": "2025-05-09",
+          "sourceDateKind": "published_on",
           "scope": "My An37层基础一居室旧短租",
           "isEstimate": true
         },
@@ -175,6 +181,7 @@
           "currency": "VND",
           "period": "月",
           "sourceDate": "2026-11-14",
+          "sourceDateKind": "checked_on",
           "scope": "Enosta共享工位月票起价，不含住宿；适用门店、税费与电话间另核，非24小时承诺",
           "isEstimate": true
         },
@@ -183,6 +190,7 @@
           "currency": "VND",
           "period": "月",
           "sourceDate": "2026-11-14",
+          "sourceDateKind": "checked_on",
           "scope": "Green Residence Villa单卧公寓最多2人，一月起租约1500万越南盾/月起；网络和周清洁含，水电另付；一月押金另备，最终价依日期",
           "isEstimate": true
         }
@@ -220,6 +228,7 @@
           "currency": "USD",
           "period": "月下沿",
           "sourceDate": "2026-09-21",
+          "sourceDateKind": "published_on",
           "scope": "作者一居室范围500–700；租期未知",
           "isEstimate": true
         }
@@ -243,6 +252,7 @@
           "currency": "MYR",
           "period": "月",
           "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
           "scope": "Settlements共享工位，不含房",
           "isEstimate": true
         }
@@ -266,6 +276,7 @@
           "currency": "MYR",
           "period": "月",
           "sourceDate": "2026-10-07",
+          "sourceDateKind": "checked_on",
           "scope": "LinQ-uP工位；旧一轮核价",
           "isEstimate": true
         }
@@ -303,6 +314,7 @@
           "currency": "USD",
           "period": "月",
           "sourceDate": "2026-09-20",
+          "sourceDateKind": "published_on",
           "scope": "一居bungalow含厨房，熟客优惠；不是公开房价",
           "isEstimate": true
         }
@@ -354,6 +366,7 @@
           "currency": "PHP",
           "period": "月",
           "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
           "scope": "Coco Space工位，不含住宿",
           "isEstimate": true
         }
@@ -377,6 +390,7 @@
           "currency": "EUR",
           "period": "月",
           "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
           "scope": "Soppa flex工位，不含房；175固定24h",
           "isEstimate": true
         }
@@ -400,6 +414,7 @@
           "currency": "EUR",
           "period": "白天工位",
           "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
           "scope": "官方Ponta do Sol09–18；不含房",
           "isEstimate": true
         }
@@ -423,6 +438,7 @@
           "currency": "EUR",
           "period": "日，住满月条件",
           "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
           "scope": "SunDesk Budget起价，含房/早餐/办公，不含午晚餐",
           "isEstimate": true
         }
@@ -446,6 +462,7 @@
           "currency": "EUR",
           "period": "月",
           "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
           "scope": "Cat and Mouse开放工位含VAT；固定162",
           "isEstimate": true
         }
@@ -511,6 +528,7 @@
           "currency": "EUR",
           "period": "月",
           "sourceDate": "2026-10-07",
+          "sourceDateKind": "checked_on",
           "scope": "Coolab共享工位；固定180公布24h",
           "isEstimate": true
         }
@@ -534,6 +552,7 @@
           "currency": "BRL",
           "period": "月",
           "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
           "scope": "Impact Hub flex工位；unlimited725，不含房",
           "isEstimate": true
         }
@@ -557,6 +576,7 @@
           "currency": "MXN",
           "period": "月",
           "sourceDate": "2026-10-14",
+          "sourceDateKind": "checked_on",
           "scope": "Gubixi工位，不含房",
           "isEstimate": true
         }
@@ -608,6 +628,7 @@
           "currency": "USD",
           "period": "月",
           "sourceDate": "2025-12-05",
+          "sourceDateKind": "published_on",
           "scope": "Palermo一居室Airbnb旧个案",
           "isEstimate": true
         }

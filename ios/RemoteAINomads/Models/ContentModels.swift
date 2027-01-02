@@ -17,6 +17,7 @@ struct PriceObservation: Codable, Equatable, Identifiable {
     let currency: String
     let period: String
     let sourceDate: String
+    let sourceDateKind: String
     let scope: String
     let isEstimate: Bool
 }

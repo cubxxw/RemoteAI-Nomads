@@ -235,6 +235,7 @@ def main():
                 "currency": price.get("currency", ""),
                 "period": price.get("period", ""),
                 "sourceDate": price.get("source_date", ""),
+                "sourceDateKind": price.get("source_date_kind", ""),
                 "scope": price.get("scope", ""),
                 "isEstimate": bool(price.get("not_a_city_average", False)),
             })

@@ -73,7 +73,7 @@ struct StayCheckEngine {
         result.review = [reviewText[reason] ?? "检查输入日期与上限"]
         switch reason {
         case "invalid_date_range":
-            result.message = "无法计算：离境日期 \(result.exitDate ?? "nil") 早于入境日期 \(result.entryDate ?? "nil")，请检查日期顺序。"
+            result.message = "无法计算：离境日期 \(result.exitDate ?? "None") 早于入境日期 \(result.entryDate ?? "None")，请检查日期顺序。"
         case "invalid_calendar_date":
             result.message = "无法计算：\(rawProblem ?? "") 不是有效公历日期。"
         case "invalid_date_format":
@@ -129,10 +129,10 @@ struct StayCheckEngine {
         case .notApplicable:
             parts.append("不涉及有效期")
         case .entryOnly:
-            parts.append("有效期仅限入境使用（入境截止\(entryDeadline ?? "nil")，不截短停留天数）")
+            parts.append("有效期仅限入境使用（入境截止\(entryDeadline ?? "None")，不截短停留天数）")
             if let exitDeadline { parts.append("另有已确认离境上限\(exitDeadline)") }
         case .exitDeadline:
-            parts.append("已确认离境上限\(exitDeadline ?? "nil")")
+            parts.append("已确认离境上限\(exitDeadline ?? "None")")
         case .unconfirmed:
             break
         }
@@ -524,24 +524,24 @@ struct StayCheckEngine {
             validityNote = "已确认离境上限 \(exitDeadlineISO) 未被超过；"
         }
         if status == .within {
-            return "\(prefix)共\(span)天，在所填天数内，余\(remaining)天；\(validityNote)按所填上限最晚离境日 \(latestISO ?? "nil")。非官方裁决。"
+            return "\(prefix)共\(span)天，在所填天数内，余\(remaining)天；\(validityNote)按所填上限最晚离境日 \(latestISO ?? "None")。非官方裁决。"
         }
         if status == .atLimit {
-            return "\(prefix)共\(span)天，已达所填上限（余0天）；\(validityNote)按所填上限最晚离境日 \(latestISO ?? "nil")。非官方裁决。"
+            return "\(prefix)共\(span)天，已达所填上限（余0天）；\(validityNote)按所填上限最晚离境日 \(latestISO ?? "None")。非官方裁决。"
         }
         let capName = cap.type == .fixedTotal ? "固定总额上限" : "单次上限"
         if conflictReasons.contains("exit_deadline_exceeded") && !conflictReasons.contains("cap_exceeded") {
-            return "\(prefix)共\(span)天，\(capName)内余\(remaining)天，但已确认离境上限 \(exitDeadlineISO ?? "nil") 被超过\(overBy)天（首次冲突日 \(firstConflictDate ?? "nil")）；受该上限约束最晚离境日 \(latestISO ?? "nil")。非官方裁决。"
+            return "\(prefix)共\(span)天，\(capName)内余\(remaining)天，但已确认离境上限 \(exitDeadlineISO ?? "None") 被超过\(overBy)天（首次冲突日 \(firstConflictDate ?? "None")）；受该上限约束最晚离境日 \(latestISO ?? "None")。非官方裁决。"
         }
         if conflictReasons.contains("entry_deadline_exceeded") && !conflictReasons.contains("cap_exceeded") {
-            return "\(prefix)共\(span)天，已确认入境截止 \(entryDeadlineISO ?? "nil") 被超过（首次冲突日 \(firstConflictDate ?? "nil")）。非官方裁决。"
+            return "\(prefix)共\(span)天，已确认入境截止 \(entryDeadlineISO ?? "None") 被超过（首次冲突日 \(firstConflictDate ?? "None")）。非官方裁决。"
         }
         if conflictReasons.contains("cap_exceeded") {
             if latestISO == nil {
                 return "\(prefix)共\(span)天，按所填上限超\(overBy)天；当前已无可用日期，不输出入境前日期。非官方裁决。"
             }
-            return "\(prefix)共\(span)天，按所填上限超\(overBy)天；按所填上限最晚离境日 \(latestISO ?? "nil")。非官方裁决。"
+            return "\(prefix)共\(span)天，按所填上限超\(overBy)天；按所填上限最晚离境日 \(latestISO ?? "None")。非官方裁决。"
         }
-        return "\(prefix)共\(span)天，与已确认条件存在冲突（首次冲突日 \(firstConflictDate ?? "nil")）。非官方裁决。"
+        return "\(prefix)共\(span)天，与已确认条件存在冲突（首次冲突日 \(firstConflictDate ?? "None")）。非官方裁决。"
     }
 }

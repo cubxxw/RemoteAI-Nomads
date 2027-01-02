@@ -3,6 +3,7 @@ import UIKit
 
 struct StayCheckView: View {
     @State private var state: StayCheckFormState
+    @ScaledMetric(relativeTo: .largeTitle) private var spanFontSize: CGFloat = 56
 
     init(city: City? = nil) {
         _state = State(initialValue: StayCheckFormState(city: city))
@@ -146,7 +147,7 @@ struct StayCheckView: View {
                     }
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         Text("\(span)")
-                            .font(.system(size: 56, weight: .bold, design: .rounded))
+                            .font(.system(size: spanFontSize, weight: .bold, design: .rounded))
                             .foregroundStyle(AppTheme.accent)
                             .accessibilityIdentifier("stay.span.days")
                         Text("天")
@@ -347,7 +348,7 @@ struct ResultCard: View {
         AppCard {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .center, spacing: 8) {
-                    StatusBadge(status: result.status)
+                    StatusBadge(status: result.status, reasons: result.reasons)
                     Spacer()
                     TagChip(text: result.mode == .plan ? "计划" : "实绩", color: result.mode == .plan ? AppTheme.accent : AppTheme.warm)
                 }

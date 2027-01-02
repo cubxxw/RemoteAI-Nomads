@@ -22,5 +22,6 @@ final class ContentTests: XCTestCase {
         XCTAssertFalse(chiangMai.budgetGap.isEmpty)
         XCTAssertFalse(chiangMai.prices.isEmpty)
         XCTAssertTrue(chiangMai.prices.contains { $0.currency == "THB" || $0.currency == "USD" })
+        XCTAssertTrue(chiangMai.prices.contains { $0.sourceDateKind == "published_on" })
     }
 }
